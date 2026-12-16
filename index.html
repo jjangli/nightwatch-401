@@ -23,7 +23,7 @@ for(const k in embedded){
 <div id="play" hidden><div id="hud"></div><div id="msg"></div>
 <div id="controls"><button id="openDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l9-2v20L6 20m9-16h4v17m-8-9h1"/></svg>开门</button><button id="closeDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-5-9h2"/></svg>关门</button><button id="next"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg><span>下一间</span></button></div></div>
 <dialog id="note"><h2>值班须知</h2><p>凌晨两点十七分，四号楼断了电。清点人数时，还有三到四名学生没能下楼。今晚你值班，得把他们带回来。</p><p>从 401 查到 412。开门后点白圈搜查，找到学生后，给对方三秒跑到门口。每间最多一人。</p><p>鬼会直接扑来。刚找到人时，留意眼睛有没有闪过冷光。伪人变形前还会突然停步，伴随一声杂音。此时就能关门，变形后还有 1.4 秒。<b>看到异常，立刻关门！</b>也可按空格关门。</p><p>关门后可以重开，进入下一间就不能回头。平安带回至少两人即为胜利。</p><button id="back">我知道了</button></dialog>
-<dialog id="pause"><h2>夜巡已暂停</h2><p>回到游戏后继续计时。</p><button id="resume">继续夜巡</button></dialog><dialog id="end"><small>四号楼　/　夜间值班记录</small><h2></h2><p></p><button id="again">重新夜巡</button><button id="home">返回首页</button></dialog></main><script>document.getElementById('logoImage').src=asset('title.png');document.getElementById('styles').textContent="*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}\nbody{margin:0;background:#020605;color:#e6e5d9;font:16px \"Songti SC\",\"SimSun\",\"Noto Serif CJK SC\",serif}\nmain{position:fixed;inset:0;overflow:hidden;--pad:clamp(12px,3vmin,36px);--gap:calc(var(--pad) + 2.4vmin)}\n#hall,#room,#shade,#door,#grain,#flash,#frame{position:absolute;inset:0;pointer-events:none}\n#hall{background:linear-gradient(90deg,#02060677,transparent 55%),url(hall.webp) center/cover;animation:flick 9s infinite}\n@keyframes flick{0%,76%,78%,80%,100%{filter:brightness(1)}77%,79%{filter:brightness(.67)}}\n#grain{background:url(grain.png),repeating-linear-gradient(#0000 0 2px,#0005 3px);opacity:.115;animation:noise .24s steps(4) infinite}\n@keyframes noise{to{background-position:73px -177px,0 0}}\n#shade{background:linear-gradient(#0009,transparent 20%,transparent 72%,#000c),radial-gradient(ellipse,transparent 42%,#01050466)}\n#frame{inset:var(--pad);opacity:.65}i{position:absolute;width:26px;height:26px;border:solid #dedfd2;border-width:2px 0 0 2px}i:nth-child(2){right:0;transform:rotate(90deg)}i:nth-child(3){bottom:0;transform:rotate(-90deg)}i:last-child{bottom:0;right:0;transform:rotate(180deg)}\nheader,footer{position:absolute;left:var(--gap);right:var(--gap);display:flex;align-items:center;justify-content:space-between;font:16px 'Courier New',monospace;letter-spacing:2px;text-shadow:0 1px 3px black}\nheader{top:calc(var(--gap) - 9px)}footer{bottom:var(--gap);opacity:.8}\n.rec{display:flex;align-items:center;gap:10px;font-weight:bold}em{width:11px;height:11px;background:#f34138;box-shadow:0 0 10px #e52b20aa;border-radius:100%;animation:blink 2s infinite}#timer{font-weight:400;opacity:.77}\n@keyframes blink{50%{opacity:.37}}\nbutton{cursor:pointer;color:inherit;border:1px solid #adbbb773;font:600 17px inherit;font-family:inherit;font-size:17px;background:#080e0dbb;letter-spacing:.14em;display:inline-flex;justify-content:center;align-items:center;gap:12px;height:54px;padding:0 22px;touch-action:manipulation}\nsvg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;flex:none}\n.tools{display:flex;gap:8px}.tools button{width:42px;height:42px;background:#0003;border:0;padding:0}.muted:after{position:absolute;content:'';width:30px;height:2px;transform:rotate(45deg);background:white;box-shadow:0 1px black}\n#menu{position:absolute;left:8%;top:50%;transform:translateY(-48%);width:min(28vw,57vh,460px)}\n.logo{display:flex;align-items:center;gap:5%}.logo img{width:84%}.logo strong{writing-mode:vertical-rl;color:#dd4434;border:2px solid;padding:.38em .14em;letter-spacing:.18em;font-size:min(1.65vw,3.4vh,27px);transform:rotate(4deg);text-shadow:0 0 7px #b5140f}\n.sub{margin:6% 0 16%;font-size:clamp(15px,1.32vw,23px);letter-spacing:.32em;color:#d3d2c4}\nnav{display:flex;flex-direction:column;gap:14px;align-items:flex-start}nav button{width:clamp(200px,17vw,265px);height:clamp(44px,6.8vh,62px);letter-spacing:.24em;font-weight:bold}\n#start,#again,#back,.danger #closeDoor{background:linear-gradient(105deg,#a72c23,#731810),url(grain.png);background-blend-mode:multiply;background-color:#cd3931;border-color:#d65744;color:#fff5e5}\nbutton:hover:enabled{border-color:white;filter:brightness(1.25)}button:active:enabled{transform:scale(.97)}button:disabled{opacity:.43;cursor:default}\ndialog{max-height:90dvh;width:min(90%,465px);padding:26px 30px;background:#101916;color:inherit;border:1px solid #787f71;box-shadow:0 18px 100px black}dialog::backdrop{background:#010504bf;backdrop-filter:blur(5px)}h2{letter-spacing:.18em;margin:10px 0}p{line-height:1.8;color:#d2d3c8}b{color:#ff8073}dialog button{width:100%;margin-top:10px}\n[hidden],.playing #menu,.playing footer,.playing #hall,main:not(.playing) #door,main:not(.playing) #room{display:none!important}\n#room{display:grid;place-items:center;background:#020706;overflow:hidden}\n#scene{width:min(100vw,200vh);position:relative;background-size:100% 100%;pointer-events:auto}\n#door{background-position:center;background-size:cover;transition:transform .42s ease-in;transform-origin:left;background-color:#101612}\n.inside #door{transform:perspective(1200px) rotateY(-100deg)}\n#plate{position:absolute}\n#hud,#msg,#controls{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 5px #000,0 0 10px #000}\n#hud{top:var(--gap);letter-spacing:.12em;font-weight:bold}\n#msg{bottom:calc(var(--gap) + 69px);background:#030707bb;padding:7px 16px}\n#controls{bottom:var(--gap);display:flex;gap:10px;width:min(90%,570px)}#controls button{flex:1;padding:0 4px;background-color:#0a1312ee}\n#actor{position:absolute;pointer-events:none;transform:translate(-50%,-50%);background:center/contain no-repeat;aspect-ratio:1;filter:brightness(.77) drop-shadow(0 8px 12px black)}\n.danger #flash{box-shadow:inset 0 0 22vmin #a00;animation:blink .32s infinite}.danger #msg{color:#ffd9ce;background:#7b100b}\n.spot{position:absolute;transform:translate(-50%,-50%);padding:0;width:48px;height:48px;border:0;background:none}\n.spot:before{content:\"\";width:21px;height:21px;border:1px solid #fff;border-radius:100%;background:radial-gradient(#fff 0 20%,#0005 25%);box-shadow:0 0 10px #fff6;animation:blink 2s infinite}\n.spot:active:enabled{transform:translate(-50%,-50%)}.spot:hover:before{background:#b63a28}\n@keyframes shake{20%,60%{translate:3px -2px}40%,80%{translate:-3px 2px}}\n@media(max-width:750px),(max-height:500px){header,footer{font-size:12px;letter-spacing:1px}.tools{gap:0}#hud{font-size:14px;letter-spacing:0}#controls button{font-size:15px;gap:5px;height:44px}#msg{bottom:calc(var(--gap) + 50px);font-size:14px}nav{gap:9px}nav button{font-size:15px;height:40px;width:175px}.sub{letter-spacing:.15em;margin-bottom:10%}}\n@media(max-aspect-ratio:1/1){#menu{width:67vw;top:47%}#hall{background-position:57% center}.logo strong{font-size:4vw}.sub{margin-bottom:18%;font-size:16px}nav button{width:205px;height:50px}#hud{top:13%}#scene{height:52dvh;width:100vw}#controls button{height:55px}#msg{bottom:calc(var(--gap) + 75px)}#controls{gap:5px}}\n#scene{aspect-ratio:1672/941;width:min(100vw,178vh)}\n#door{background:radial-gradient(ellipse,transparent 20%,#010404dc 70%),url(door.webp) center/auto 120% no-repeat,#030505}\n#plate{left:50%;top:26%;transform:translate(-45%,-50%) skewY(-9deg);background:linear-gradient(110deg,#b3b79d,#808574);font:bold 5vh Georgia,serif;border:2px solid #262d24;border-radius:3px;color:#101613;padding:.15em .32em;box-shadow:2px 3px 4px black}\nmain:not(.inside) #scene{pointer-events:none}\n.clean #frame,.clean .rec,.clean footer{display:none}\n#start,#again,#back,.danger #closeDoor{background:linear-gradient(110deg,#a22e24ef,#791c16ec),url(grain.png);background-blend-mode:normal}\n@media(max-aspect-ratio:1/1){#scene{width:100vw;height:49dvh;aspect-ratio:auto}#room{background:linear-gradient(#000,#0d1418,#000)}#hall{background-position:49% center}#plate{font-size:4.6vh}}\n#grain{opacity:.08}\n@media(max-height:500px) and (orientation:landscape){.playing .rec{font-size:11px}.playing #timer{display:none}#msg{font-size:13px;padding:5px 9px}#controls{width:min(72%,480px)}#hud{font-size:13px}.spot{width:38px;height:38px}.spot:before{width:17px;height:17px}}\n#detail{position:absolute;inset:0;background:#030504;display:grid;place-items:center;pointer-events:none;animation:approach .26s ease-out both}\n#detail.returning{animation:retreat .23s ease-in both}\n#closeup{width:min(100vw,190dvh);height:min(100dvh,72vw);position:relative;overflow:hidden;perspective:130vw;isolation:isolate}\n#closeup>*{position:absolute;inset:0;background:center/cover no-repeat}\n#closeup .interior{animation:breathe 2s ease-out both}\n.locker .interior{background-image:url(locker.webp)!important}\n.quilt .interior{background-image:url(quilt.webp)!important;scale:var(--direction) 1}\n.under .interior{background-image:url(under.webp)!important;scale:var(--direction) 1}\n.under #closeup{animation:duck .56s cubic-bezier(.18,.65,.33,1) both}\n#closeup .leaf,#closeup .fold{display:none}\n.locker #closeup .leaf{display:block;width:50.1%;background-image:url(wood.webp);background-size:200% 100%;transform-origin:0 50%;background-position:left;animation:swing .68s .18s cubic-bezier(.33,0,.16,1) both;--angle:-96deg;box-shadow:0 0 35px #000b}\n.locker #closeup .right{left:auto;background-position:right;transform-origin:right;--angle:96deg;animation-delay:.27s}\n.quilt #closeup .fold{display:block;inset:-12%;background-image:url(cloth.webp);scale:var(--direction) 1;transform-origin:center;animation:pull .68s .15s cubic-bezier(.3,.04,.18,.95) both;filter:drop-shadow(-10px 8px 22px #000b)}\n#closeup .beam{background:radial-gradient(ellipse 64% 77% at 48% 48%,#ffe1a40c 0%,#01111a11 46%,#010608bb 97%);animation:scan 1.8s ease-in-out both;inset:-10%}\n@keyframes approach{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}\n@keyframes retreat{from{opacity:1}to{opacity:0;filter:blur(3px)}}\n@keyframes breathe{from{transform:scale(1.08)}to{transform:scale(1.01)}}\n@keyframes swing{0%{transform:rotateY(0);filter:brightness(.95)}70%{filter:brightness(.56)}100%{transform:rotateY(var(--angle));filter:brightness(.28)}}\n@keyframes pull{\n0%{transform:translateX(0);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 75%,0 50%,0 25%)}\n34%{transform:translate(14%,-5%) rotate(-5deg);clip-path:polygon(0 0,100% 0,100% 100%,3% 100%,12% 75%,18% 50%,7% 25%)}\n78%{transform:translate(57%,-9%) rotate(9deg);clip-path:polygon(9% 0,100% 0,100% 100%,4% 100%,11% 75%,16% 50%,8% 25%)}\n100%{transform:translate(100%,-15%) rotate(13deg);clip-path:polygon(8% 0,100% 0,100% 100%,3% 100%,12% 75%,18% 50%,7% 25%)}}\n@keyframes duck{0%{transform:translateY(18%) rotate(-3deg)}48%{transform:translateY(-1%) rotate(.7deg)}65%{transform:translate(4px,3px)}76%{transform:translate(-3px,-1px)}100%{transform:none}}\n@keyframes scan{0%{transform:translate(-8%,6%)}70%{transform:translate(7%,-3%)}100%{transform:translate(2%,0)}}\n@media(max-aspect-ratio:1/1){#closeup{height:min(62dvh,106vw)}.locker #closeup .leaf{background-size:200% 100%}}\n\n@media(max-aspect-ratio:1/1){\n #closeup{height:min(59dvh,86vw)}\n .quilt .interior{background-position:37% center!important}\n #detail{background:radial-gradient(ellipse,#0d181c,#020405 75%)}\n}\n\n#closeup .interior{background-image:var(--scene)!important}\n#closeup #peek{inset:auto;bottom:6%;left:48%;height:58%;aspect-ratio:1;translate:-50% 0;background:center bottom/contain no-repeat;filter:brightness(.68) sepia(.18) drop-shadow(-8px 5px 9px #000c)}\n.haunted #closeup #peek{bottom:0;height:83%;filter:brightness(.46) drop-shadow(0px 4px 10px black)}\n.haunted.under #closeup #peek{height:57%;bottom:9%;mask-image:linear-gradient(black 65%,transparent)}\n.haunted.quilt #closeup #peek{height:70%;bottom:6%;mask-image:linear-gradient(black 70%,transparent)}\n#actor{width:auto;aspect-ratio:1.65;background-size:contain;background-position:center bottom;transform-origin:50% 88%;mask-image:linear-gradient(black 95%,transparent 100%)}\n.glint.locker #peek::after,.glint:not(.locker) .interior::after{\n content:\"\";position:absolute;inset:0;pointer-events:none;background-image:var(--eyes);\n background-position:inherit;background-size:inherit;background-repeat:no-repeat;\n animation:coldGlance .62s .56s both\n}\n.glint.locker #peek::after{filter:brightness(1.65)}\n.glint.under .interior::after{animation-delay:.29s}\n@keyframes coldGlance{0%,100%{opacity:0}18%,48%{opacity:.95}75%{opacity:.48}}\nhtml,body{overscroll-behavior:none;overflow:hidden;-webkit-text-size-adjust:100%}\nmain{height:100%;height:100dvh;--bottom:max(var(--gap),env(safe-area-inset-bottom));--side:max(var(--gap),env(safe-area-inset-left),env(safe-area-inset-right))}\nheader,footer{left:var(--side);right:var(--side)}\nheader{top:max(calc(var(--gap) - 9px),env(safe-area-inset-top))}\nfooter,#controls{bottom:var(--bottom)}\n#msg,#hud{pointer-events:none}\n#msg{max-width:96vw;white-space:normal;text-align:center;width:max-content}\n#controls{width:min(94vw,570px)}\n#controls button{min-height:44px}\ndialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contain}\n@media(pointer:coarse),(max-width:1024px){\n #grain{animation:none;opacity:.055}\n .spot{width:44px;height:44px}\n #actor{will-change:transform}\n .tools button{width:44px;height:44px}\n}\n@media(orientation:landscape) and (max-height:560px){\n #room{bottom:calc(var(--bottom) + 43px);top:16px}\n #scene{height:100%;width:min(100vw,205vh);max-height:100%;aspect-ratio:auto}\n #room{grid-template-rows:minmax(0,1fr)}\n #controls{width:min(76vw,490px)}\n #controls button{height:44px}\n #msg{bottom:calc(var(--bottom) + 47px);font-size:13px;padding:4px 9px}\n #hud{font-size:13px;letter-spacing:0;top:8px}\n .playing #timer{display:none}\n #menu{left:max(8%,env(safe-area-inset-left));width:min(29vw,48dvh)}\n .sub{font-size:13px;letter-spacing:.06em;white-space:nowrap;margin:4% 0 8%}\n nav button{height:41px}\n}\n@media(orientation:portrait){\n #msg{bottom:calc(var(--bottom) + 63px)}\n #hud{font-size:14px;letter-spacing:0}\n #scene{height:46vh;height:min(48dvh,99vw)}\n #controls button{font-size:15px;gap:4px;letter-spacing:0}\n #menu{width:min(72vw,53dvh)}\n}\n@media(max-height:340px){footer{display:none}nav{gap:5px}#menu{top:52%}.logo{width:79%}}\n".replace(/url\(([^)]+)\)/g,(_,k)=>'url('+asset(k)+')');
+<dialog id="pause"><h2>夜巡已暂停</h2><p>回到游戏后继续计时。</p><button id="resume">继续夜巡</button></dialog><dialog id="end"><small>四号楼　/　夜间值班记录</small><h2></h2><p></p><button id="again">重新夜巡</button><button id="home">返回首页</button></dialog></main><script>document.getElementById('logoImage').src=asset('title.png');document.getElementById('styles').textContent="*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}\nbody{margin:0;background:#020605;color:#e6e5d9;font:16px \"Songti SC\",\"SimSun\",\"Noto Serif CJK SC\",serif}\nmain{position:fixed;inset:0;overflow:hidden;--pad:clamp(12px,3vmin,36px);--gap:calc(var(--pad) + 2.4vmin)}\n#hall,#room,#shade,#door,#grain,#flash,#frame{position:absolute;inset:0;pointer-events:none}\n#hall{background:linear-gradient(90deg,#02060677,transparent 55%),url(hall.webp) center/cover;animation:flick 9s infinite}\n@keyframes flick{0%,76%,78%,80%,100%{filter:brightness(1)}77%,79%{filter:brightness(.67)}}\n#grain{background:url(grain.png),repeating-linear-gradient(#0000 0 2px,#0005 3px);opacity:.115;animation:noise .24s steps(4) infinite}\n@keyframes noise{to{background-position:73px -177px,0 0}}\n#shade{background:linear-gradient(#0009,transparent 20%,transparent 72%,#000c),radial-gradient(ellipse,transparent 42%,#01050466)}\n#frame{inset:var(--pad);opacity:.65}i{position:absolute;width:26px;height:26px;border:solid #dedfd2;border-width:2px 0 0 2px}i:nth-child(2){right:0;transform:rotate(90deg)}i:nth-child(3){bottom:0;transform:rotate(-90deg)}i:last-child{bottom:0;right:0;transform:rotate(180deg)}\nheader,footer{position:absolute;left:var(--gap);right:var(--gap);display:flex;align-items:center;justify-content:space-between;font:16px 'Courier New',monospace;letter-spacing:2px;text-shadow:0 1px 3px black}\nheader{top:calc(var(--gap) - 9px)}footer{bottom:var(--gap);opacity:.8}\n.rec{display:flex;align-items:center;gap:10px;font-weight:bold}em{width:11px;height:11px;background:#f34138;box-shadow:0 0 10px #e52b20aa;border-radius:100%;animation:blink 2s infinite}#timer{font-weight:400;opacity:.77}\n@keyframes blink{50%{opacity:.37}}\nbutton{cursor:pointer;color:inherit;border:1px solid #adbbb773;font:600 17px inherit;font-family:inherit;font-size:17px;background:#080e0dbb;letter-spacing:.14em;display:inline-flex;justify-content:center;align-items:center;gap:12px;height:54px;padding:0 22px;touch-action:manipulation}\nsvg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;flex:none}\n.tools{display:flex;gap:8px}.tools button{width:42px;height:42px;background:#0003;border:0;padding:0}.muted:after{position:absolute;content:'';width:30px;height:2px;transform:rotate(45deg);background:white;box-shadow:0 1px black}\n#menu{position:absolute;left:8%;top:50%;transform:translateY(-48%);width:min(28vw,57vh,460px)}\n.logo{display:flex;align-items:center;gap:5%}.logo img{width:84%}.logo strong{writing-mode:vertical-rl;color:#dd4434;border:2px solid;padding:.38em .14em;letter-spacing:.18em;font-size:min(1.65vw,3.4vh,27px);transform:rotate(4deg);text-shadow:0 0 7px #b5140f}\n.sub{margin:6% 0 16%;font-size:clamp(15px,1.32vw,23px);letter-spacing:.32em;color:#d3d2c4}\nnav{display:flex;flex-direction:column;gap:14px;align-items:flex-start}nav button{width:clamp(200px,17vw,265px);height:clamp(44px,6.8vh,62px);letter-spacing:.24em;font-weight:bold}\n#start,#again,#back,.danger #closeDoor{background:linear-gradient(105deg,#a72c23,#731810),url(grain.png);background-blend-mode:multiply;background-color:#cd3931;border-color:#d65744;color:#fff5e5}\nbutton:hover:enabled{border-color:white;filter:brightness(1.25)}button:active:enabled{transform:scale(.97)}button:disabled{opacity:.43;cursor:default}\ndialog{max-height:90dvh;width:min(90%,465px);padding:26px 30px;background:#101916;color:inherit;border:1px solid #787f71;box-shadow:0 18px 100px black}dialog::backdrop{background:#010504bf;backdrop-filter:blur(5px)}h2{letter-spacing:.18em;margin:10px 0}p{line-height:1.8;color:#d2d3c8}b{color:#ff8073}dialog button{width:100%;margin-top:10px}\n[hidden],.playing #menu,.playing footer,.playing #hall,main:not(.playing) #door,main:not(.playing) #room{display:none!important}\n#room{display:grid;place-items:center;background:#020706;overflow:hidden}\n#scene{width:min(100vw,200vh);position:relative;background-size:100% 100%;pointer-events:auto}\n#door{background-position:center;background-size:cover;transition:transform .42s ease-in;transform-origin:left;background-color:#101612}\n.inside #door{transform:perspective(1200px) rotateY(-100deg)}\n#plate{position:absolute}\n#hud,#msg,#controls{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 1px 5px #000,0 0 10px #000}\n#hud{top:var(--gap);letter-spacing:.12em;font-weight:bold}\n#msg{bottom:calc(var(--gap) + 69px);background:#030707bb;padding:7px 16px}\n#controls{bottom:var(--gap);display:flex;gap:10px;width:min(90%,570px)}#controls button{flex:1;padding:0 4px;background-color:#0a1312ee}\n#actor{position:absolute;pointer-events:none;transform:translate(-50%,-50%);background:center/contain no-repeat;aspect-ratio:1;filter:brightness(.77) drop-shadow(0 8px 12px black)}\n.danger #flash{box-shadow:inset 0 0 22vmin #a00;animation:blink .32s infinite}.danger #msg{color:#ffd9ce;background:#7b100b}\n.spot{position:absolute;transform:translate(-50%,-50%);padding:0;width:48px;height:48px;border:0;background:none}\n.spot:before{content:\"\";width:21px;height:21px;border:1px solid #fff;border-radius:100%;background:radial-gradient(#fff 0 20%,#0005 25%);box-shadow:0 0 10px #fff6;animation:blink 2s infinite}\n.spot:active:enabled{transform:translate(-50%,-50%)}.spot:hover:before{background:#b63a28}\n@keyframes shake{20%,60%{translate:3px -2px}40%,80%{translate:-3px 2px}}\n@media(max-width:750px),(max-height:500px){header,footer{font-size:12px;letter-spacing:1px}.tools{gap:0}#hud{font-size:14px;letter-spacing:0}#controls button{font-size:15px;gap:5px;height:44px}#msg{bottom:calc(var(--gap) + 50px);font-size:14px}nav{gap:9px}nav button{font-size:15px;height:40px;width:175px}.sub{letter-spacing:.15em;margin-bottom:10%}}\n@media(max-aspect-ratio:1/1){#menu{width:67vw;top:47%}#hall{background-position:57% center}.logo strong{font-size:4vw}.sub{margin-bottom:18%;font-size:16px}nav button{width:205px;height:50px}#hud{top:13%}#scene{height:52dvh;width:100vw}#controls button{height:55px}#msg{bottom:calc(var(--gap) + 75px)}#controls{gap:5px}}\n#scene{aspect-ratio:1672/941;width:min(100vw,178vh)}\n#door{background:radial-gradient(ellipse,transparent 20%,#010404dc 70%),url(door.webp) center/auto 120% no-repeat,#030505}\n#plate{left:50%;top:26%;transform:translate(-45%,-50%) skewY(-9deg);background:linear-gradient(110deg,#b3b79d,#808574);font:bold 5vh Georgia,serif;border:2px solid #262d24;border-radius:3px;color:#101613;padding:.15em .32em;box-shadow:2px 3px 4px black}\nmain:not(.inside) #scene{pointer-events:none}\n.clean #frame,.clean .rec,.clean footer{display:none}\n#start,#again,#back,.danger #closeDoor{background:linear-gradient(110deg,#a22e24ef,#791c16ec),url(grain.png);background-blend-mode:normal}\n@media(max-aspect-ratio:1/1){#scene{width:100vw;height:49dvh;aspect-ratio:auto}#room{background:linear-gradient(#000,#0d1418,#000)}#hall{background-position:49% center}#plate{font-size:4.6vh}}\n#grain{opacity:.08}\n@media(max-height:500px) and (orientation:landscape){.playing .rec{font-size:11px}.playing #timer{display:none}#msg{font-size:13px;padding:5px 9px}#controls{width:min(72%,480px)}#hud{font-size:13px}.spot{width:38px;height:38px}.spot:before{width:17px;height:17px}}\n#detail{position:absolute;inset:0;background:#030504;display:grid;place-items:center;pointer-events:none;animation:approach .26s ease-out both}\n#detail.returning{animation:retreat .23s ease-in both}\n#closeup{width:min(100vw,190dvh);height:min(100dvh,72vw);position:relative;overflow:hidden;perspective:130vw;isolation:isolate}\n#closeup>*{position:absolute;inset:0;background:center/cover no-repeat}\n#closeup .interior{animation:breathe 2s ease-out both}\n.locker .interior{background-image:url(locker.webp)!important}\n.quilt .interior{background-image:url(quilt.webp)!important;scale:var(--direction) 1}\n.under .interior{background-image:url(under.webp)!important;scale:var(--direction) 1}\n.under #closeup{animation:duck .56s cubic-bezier(.18,.65,.33,1) both}\n#closeup .leaf,#closeup .fold{display:none}\n.locker #closeup .leaf{display:block;width:50.1%;background-image:url(wood.webp);background-size:200% 100%;transform-origin:0 50%;background-position:left;animation:swing .68s .18s cubic-bezier(.33,0,.16,1) both;--angle:-96deg;box-shadow:0 0 35px #000b}\n.locker #closeup .right{left:auto;background-position:right;transform-origin:right;--angle:96deg;animation-delay:.27s}\n.quilt #closeup .fold{display:block;inset:-12%;background-image:url(cloth.webp);scale:var(--direction) 1;transform-origin:center;animation:pull .68s .15s cubic-bezier(.3,.04,.18,.95) both;filter:drop-shadow(-10px 8px 22px #000b)}\n#closeup .beam{background:radial-gradient(ellipse 64% 77% at 48% 48%,#ffe1a40c 0%,#01111a11 46%,#010608bb 97%);animation:scan 1.8s ease-in-out both;inset:-10%}\n@keyframes approach{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}\n@keyframes retreat{from{opacity:1}to{opacity:0;filter:blur(3px)}}\n@keyframes breathe{from{transform:scale(1.08)}to{transform:scale(1.01)}}\n@keyframes swing{0%{transform:rotateY(0);filter:brightness(.95)}70%{filter:brightness(.56)}100%{transform:rotateY(var(--angle));filter:brightness(.28)}}\n@keyframes pull{\n0%{transform:translateX(0);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 75%,0 50%,0 25%)}\n34%{transform:translate(14%,-5%) rotate(-5deg);clip-path:polygon(0 0,100% 0,100% 100%,3% 100%,12% 75%,18% 50%,7% 25%)}\n78%{transform:translate(57%,-9%) rotate(9deg);clip-path:polygon(9% 0,100% 0,100% 100%,4% 100%,11% 75%,16% 50%,8% 25%)}\n100%{transform:translate(100%,-15%) rotate(13deg);clip-path:polygon(8% 0,100% 0,100% 100%,3% 100%,12% 75%,18% 50%,7% 25%)}}\n@keyframes duck{0%{transform:translateY(18%) rotate(-3deg)}48%{transform:translateY(-1%) rotate(.7deg)}65%{transform:translate(4px,3px)}76%{transform:translate(-3px,-1px)}100%{transform:none}}\n@keyframes scan{0%{transform:translate(-8%,6%)}70%{transform:translate(7%,-3%)}100%{transform:translate(2%,0)}}\n@media(max-aspect-ratio:1/1){#closeup{height:min(62dvh,106vw)}.locker #closeup .leaf{background-size:200% 100%}}\n\n@media(max-aspect-ratio:1/1){\n #closeup{height:min(59dvh,86vw)}\n .quilt .interior{background-position:37% center!important}\n #detail{background:radial-gradient(ellipse,#0d181c,#020405 75%)}\n}\n\n#closeup .interior{background-image:var(--scene)!important}\n#closeup #peek{inset:auto;bottom:6%;left:48%;height:58%;aspect-ratio:1;translate:-50% 0;background:center bottom/contain no-repeat;filter:brightness(.68) sepia(.18) drop-shadow(-8px 5px 9px #000c)}\n.haunted #closeup #peek{bottom:0;height:83%;filter:brightness(.46) drop-shadow(0px 4px 10px black)}\n.haunted.under #closeup #peek{height:57%;bottom:9%;mask-image:linear-gradient(black 65%,transparent)}\n.haunted.quilt #closeup #peek{height:70%;bottom:6%;mask-image:linear-gradient(black 70%,transparent)}\n#actor{width:auto;aspect-ratio:1.65;background-size:contain;background-position:center bottom;transform-origin:50% 88%;mask-image:linear-gradient(black 95%,transparent 100%)}\n.glint.locker #peek::after,.glint:not(.locker) .interior::after{\n content:\"\";position:absolute;inset:0;pointer-events:none;background-image:var(--eyes);\n background-position:inherit;background-size:inherit;background-repeat:no-repeat;\n animation:coldGlance .62s .56s both\n}\n.glint.locker #peek::after{filter:brightness(1.65)}\n.glint.under .interior::after{animation-delay:.29s}\n@keyframes coldGlance{0%,100%{opacity:0}18%,48%{opacity:.95}75%{opacity:.48}}\nhtml,body{overscroll-behavior:none;overflow:hidden;-webkit-text-size-adjust:100%}\nmain{height:100%;height:100dvh;--bottom:max(var(--gap),env(safe-area-inset-bottom));--side:max(var(--gap),env(safe-area-inset-left),env(safe-area-inset-right))}\nheader,footer{left:var(--side);right:var(--side)}\nheader{top:max(calc(var(--gap) - 9px),env(safe-area-inset-top))}\nfooter,#controls{bottom:var(--bottom)}\n#msg,#hud{pointer-events:none}\n#msg{max-width:96vw;white-space:normal;text-align:center;width:max-content}\n#controls{width:min(94vw,570px)}\n#controls button{min-height:44px}\ndialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contain}\n@media(pointer:coarse),(max-width:1024px){\n #grain{animation:none;opacity:.055}\n .spot{width:44px;height:44px}\n #actor{will-change:transform}\n .tools button{width:44px;height:44px}\n}\n@media(orientation:landscape) and (max-height:560px){\n #room{bottom:calc(var(--bottom) + 43px);top:16px}\n #scene{height:100%;width:min(100vw,205vh);max-height:100%;aspect-ratio:auto}\n #room{grid-template-rows:minmax(0,1fr)}\n #controls{width:min(76vw,490px)}\n #controls button{height:44px}\n #msg{bottom:calc(var(--bottom) + 47px);font-size:13px;padding:4px 9px}\n #hud{font-size:13px;letter-spacing:0;top:8px}\n .playing #timer{display:none}\n #menu{left:max(8%,env(safe-area-inset-left));width:min(29vw,48dvh)}\n .sub{font-size:13px;letter-spacing:.06em;white-space:nowrap;margin:4% 0 8%}\n nav button{height:41px}\n}\n@media(orientation:portrait){\n #msg{bottom:calc(var(--bottom) + 63px)}\n #hud{font-size:14px;letter-spacing:0}\n #scene{height:46vh;height:min(48dvh,99vw)}\n #controls button{font-size:15px;gap:4px;letter-spacing:0}\n #menu{width:min(72vw,53dvh)}\n}\n@media(max-height:340px){footer{display:none}nav{gap:5px}#menu{top:52%}.logo{width:79%}}\n/* Project a contact shadow under the feet without darkening the face. */\n#actor{transform-origin:50% 99%;mask-image:none;pointer-events:none}\n#actor.grounded::before{content:\"\";position:absolute;left:32%;width:36%;height:8%;bottom:-3%;background:radial-gradient(ellipse,#000a,transparent 70%);z-index:-1}\n@media(orientation:portrait){#scene{height:min(48dvh,72vw)}}\n@media(orientation:landscape){#msg.walking{visibility:hidden}}\n".replace(/url\(([^)]+)\)/g,(_,k)=>'url('+asset(k)+')');
 const $=id=>document.getElementById(id),game=$('game'),scene=$('scene'),actor=$('actor'),msg=$('msg'),closeBtn=$('closeDoor'),openBtn=$('openDoor'),nextBtn=$('next')
 let ctx,master,bus,noise,mute=false,beat=0,mode='quiet',musicTimer
 function audio(){
@@ -60,7 +60,7 @@ function music(m){
  }pulse()
 }
 function fx(k){
- audio();tone(740,290,.065,.06)
+ audio();if(k!=='step')tone(740,290,.065,.06)
  if(k=='open'||k=='柜'){tone(2400,200,.33,.27,'noise');tone(185,460,.79,.05,'triangle',.07);tone(120,65,.41,.25,'sine',.12)}
  if(k=='slam'){tone(105,30,.79,.64);tone(2200,80,.66,.56,'noise');tone(166,47,.4,.23,'triangle',.1)}
  if(k=='被'){tone(450,4600,.55,.2,'noise',0,master,.22);tone(1500,130,.35,.16,'noise',.26)}
@@ -92,7 +92,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()
 window.addEventListener('pagehide',pauseGame)
 let total,rooms,index,saved,r,state='menu',tick,run=0,deadline=0
 function status(s,message){
- state=s;msg.textContent=message
+ state=s;msg.textContent=message;msg.classList.toggle('walking',s==='walk')
  openBtn.disabled=s!='closed'||r.done
  closeBtn.disabled=!['search','inspect','walk','warning','attack','clear'].includes(s)
  nextBtn.disabled=!['closed','clear'].includes(s)
@@ -134,7 +134,9 @@ function castRooms(){
  let expression=historyCast[id]==null?Math.floor(Math.random()*2):1-historyCast[id]
  room.expression=expression
  const offset=expression*8
- room.frames=[0,1,2,3,4,5,3,4].map((pose,j)=>'cast/s'+id+'-'+((j<6?offset:8-offset)+pose)+'.webp')
+ const source=room.spots[room.target][0]
+ const poses=source.includes('上铺')?[0,2,1,3,4,5,3,4]:source.endsWith('床')?[1,1,2,3,4,5,3,4]:[0,1,2,3,4,5,3,4]
+ room.frames=poses.map((pose,j)=>'cast/s'+id+'-'+((j<6?offset:8-offset)+pose)+'.webp')
  if(kind=='f'){
  room.form=fakes.pop();room.name=mimicNames[room.form]
  room.attack='cast/d'+room.form+'-'+id+'.webp'
@@ -217,16 +219,16 @@ function glint(view){
  closeup.style.setProperty('--eyes','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")')
 }
 
-let earlyMimic=false,inspectId=0,actionTimer,exitTimer,soundTimer
+let dangerVisible=false,inspectId=0,actionTimer,exitTimer,soundTimer
 function cancelInspection(){
- earlyMimic=false;inspectId++;clearTimeout(actionTimer);clearTimeout(exitTimer);clearTimeout(soundTimer)
+ dangerVisible=false;inspectId++;clearTimeout(actionTimer);clearTimeout(exitTimer);clearTimeout(soundTimer)
  detail.className='';detail.hidden=true
  scene.getAnimations().forEach(a=>a.cancel())
 }
 async function inspect(i){
  if(state!='search'||r.checked.has(i))return
  const spot=r.spots[i],name=spot[0],k=name.at(-1),view=views[k],occupied=r.kind!='e'&&r.target==i
- earlyMimic=false
+ dangerVisible=false
  const id=++inspectId
  status('inspect',k=='柜'?'拉开柜门……':k=='床'?'俯身查看床底……':'掀开棉被……')
  fx()
@@ -249,9 +251,9 @@ async function inspect(i){
  scene.getAnimations().forEach(a=>a.cancel())
  fx(k);resolveSpot(i,spot);return
  }
- earlyMimic=occupied&&r.kind=='f'
- if(earlyMimic)glint(view)
- detail.hidden=false;detail.className=view+(earlyMimic?' glint':'')+(occupied?' occupied':'')+(occupied&&r.kind=='g'?' haunted':'')
+ dangerVisible=occupied&&r.kind!='s'
+ if(dangerVisible&&r.kind=='f')glint(view)
+ detail.hidden=false;detail.className=view+(dangerVisible&&r.kind=='f'?' glint':'')+(occupied?' occupied':'')+(occupied&&r.kind=='g'?' haunted':'')
  closeup.style.setProperty('--direction',spot[1]>50?'-1':'1')
  soundTimer=setTimeout(()=>fx(k),205)
  const back=occupied?(r.kind=='g'?930:1380):1760
@@ -280,23 +282,49 @@ function resolveSpot(i,spot){
  scene.querySelectorAll('button').forEach(b=>b.remove())
  if(r.frames){historyCast[r.student]=r.expression;try{localStorage.setItem('night.cast.3',JSON.stringify(historyCast))}catch{}}
  const xx=(spot[1]+spot[3]/2)/100,yy=(spot[2]+spot[4]/2)/100
- earlyMimic=r.kind=='f'
+ dangerVisible=r.kind=='f'
  const mimic=r.kind=='f',turn=2000,grace=1400
  let t0=gameTime(),ghost=r.kind=='g',last=-1,period=ghost?1500+Math.random()*500:mimic?turn+grace:3000
  deadline=t0+period
  if(ghost)alarm();else{music('warm');status('walk','有人走出来了……')}
  const side=xx<.5?-1:1
 
- const path=[0,.27,.56,.8,.93,.98,1,1]
- const sizes=[.18,.235,.30,.34,.38,.415,.45,.49]
- function show(src,x,bottom,height,tilt,light){
- Object.assign(actor.style,{display:'block',height:height+'px',left:x+'px',top:bottom+'px',opacity:1,backgroundImage:'url('+asset(src)+')',transform:'translate(-50%,-100%) rotate('+tilt+'deg)',filter:'brightness('+light+') saturate(.78) drop-shadow(0 5px 10px #000b)'})
+ const from=spot[0],upper=from.includes('上铺'),under=from.endsWith('床'),locker=from.endsWith('柜')
+ // The floor projection follows the window's vanishing point. Crouching
+ // changes silhouette height, not distance from the camera.
+ const horizon=[.455,.46,.445][r.layout]
+ const edge=side<0?[.29,.31,.36][r.layout]:[.72,.665,.68][r.layout]
+ const depth=locker?[.753,.87,.87][r.layout]:upper?[.775,.78,.723][r.layout]:under ? .835:.805
+ const exit=side*(r.student%2?-1:1)
+ const gates=upper?[0,320,680,1040,1390,1790,2160,2550]:
+   under?[0,350,790,1110,1440,1780,2120,2520]:[0,300,660,1000,1340,1700,2060,2480]
+ function stride(i){
+ const start=locker?[.329,.79,.216][r.layout]:edge
+ const lane=[start,start+(.5-start)*(locker?.32:upper?.05:.19),edge+(.5-edge)*.40,.5+side*.052,.5+side*.014,.5,.5+exit*.05,.5+exit*.141]
+ const floor=depth+(.922-depth)*[0,0,.05,.18,.34,.53,.74,1][i]
+ let foot=floor,pose=[.54,.65,.85,1,1,.99,1,1][i],angle=0,clip=0
+ if(upper&&i<3){
+ // Sit on the rail, descend at the ladder, then land on bent knees.
+ foot=[yy+.078,(yy+.078+depth)/2,depth][i]
+ pose=[.55,.77,.65][i]
+ angle=side*[0,5,-3][i]
+ }else if(under&&i<2){
+ pose=[.59,.67][i];angle=side*[7,3][i];clip=i?0:22
+ }else if(!locker&&i===0){
+ foot=yy+.042;pose=.55
+ }else if(locker&&i===0)clip=21
+ return {x:lane[i],foot,size:(floor-horizon)*1.02*pose,angle,clip}
+ }
+ function show(src,x,bottom,height,tilt,light,opacity=1,clip=0){
+ const motion='translate(-50%,-100%) rotate('+tilt+'deg)'
+ const inset=clip?'inset(0 '+(side>0?20+clip:0)+'% 0 '+(side<0?20+clip:0)+'%)':'none'
+ Object.assign(actor.style,{display:'block',height:height+'px',left:x+'px',top:bottom+'px',opacity,clipPath:inset,backgroundImage:'url('+asset(src)+')',transform:motion,filter:'brightness('+light+') saturate(.78)'})
  }
  let lastWidth,lastHeight
  function move(now){
  if(paused){tick=requestAnimationFrame(move);return}
  const t=Math.max(0,now-offset-t0),p=Math.min(1,t/period),w=innerWidth,h=innerHeight
- const box=scene.getBoundingClientRect(),sx=box.x+box.width*xx,sy=box.y+box.height*yy
+ const box=scene.getBoundingClientRect(),sx=box.x+box.width*stride(0).x
  if(mimic&&t>=turn&&state!='attack')alarm()
  else if(mimic&&state=='walk'&&t>=turn-500){
  status('warning','脚步声停了……')
@@ -311,7 +339,7 @@ function resolveSpot(i,spot){
  const near=!ghost||q>=pivot
  const u=near?(q-pivot)/(1-pivot):q/pivot
  let progress=near?u*u:u
- let x=w/2+(ghost?(sx-w/2)*(1-Math.min(1,q*2))**2:side*w*.045*(1-q))
+ let x=box.x+box.width*.5+(ghost?(sx-box.x-box.width*.5)*(1-Math.min(1,q*2))**2:box.width*side*.014*(1-q))
  let tilt=0,drop=0,light=near?1:.83
  const steps=Math.floor(q*8)
  switch(type){
@@ -329,24 +357,41 @@ function resolveSpot(i,spot){
  case 11:progress=Math.floor(u*4)/4;light=1.08-.33*Math.sin(q*21);break
  case 12:tilt=side*(q<.25?16:-10)*(1-q);break
  }
- const height=!ghost?h*(.55+.29*Math.min(1,q*3)+progress*.51):near?h*(.85+progress*.51):h*(.32+.52*progress)
- const feet=(near?h*(1.025+progress*.46):sy+(h*.95-sy)*progress)+h*drop-(ghost?0:h*.2*Math.max(0,1-q*3))
- show(near?r.attack:r.far,x,feet,height,tilt,light)
+ // Blend between full figure and bust by matching visible head scale.
+ // Keep the charge centered on the room even on tall phone displays.
+ const unit=Math.min(box.height*1.43,box.width*1.08,h)
+ const focus=box.y+box.height*.47
+ const launch=stride(4)
+ const base=ghost?(depth-horizon)*box.height:launch.size*box.height
+ const low=[1,3,5,9].includes(type)
+ const initialH=ghost?base*(low?.76:1):base*([.74,.35,.94,.4][r.form])
+ const initialY=ghost?box.y+box.height*(depth+(stride(0).foot-depth)*Math.max(0,1-q*4)):box.y+box.height*launch.foot-base+initialH
+ const endH=unit*([1,2,4,7,8,11,13,15].includes(type)?.91:1.16)
+ const startH=ghost?unit*.57:initialH
+ const startY=ghost?focus+unit*.34:initialY
+ const rise=near?progress:1-(1-progress)**1.45
+ const height=near?startH+(endH-startH)*rise:initialH+(unit*.81-initialH)*rise
+ const feet=(near?startY+(focus+endH*.61-startY)*rise:initialY+(focus+unit*.48-initialY)*rise)+unit*drop
+
+ const fade=ghost?Math.min(1,Math.abs(q-pivot)*32+.28):1
+ show(near?r.attack:r.far,x,feet,height,tilt,light,fade)
  }else{
  const warning=state=='warning'
- let frame=warning?4:Math.min(7,Math.floor(t/375))
+ const frame=warning?4:gates.reduce((a,g,i)=>t>=g?i:a,0)
  if(last!==frame||w!==lastWidth||h!==lastHeight){
- lastWidth=w;lastHeight=h
- last=frame
- if(!warning&&frame>0&&frame<7)fx('step')
- const x=sx+(w/2-sx)*path[frame]
- const floor=box.y+box.height*.72
- const foot=Math.min(sy+.09*box.height,box.y+.8*box.height)
- const bottom=[foot,foot+(floor-foot)*.64,floor,floor+.017*box.height,floor+.035*box.height,floor+.05*box.height,floor+.07*box.height,floor+.09*box.height][frame]
- const size=box.height*sizes[frame]
- show(r.frames[frame],x,bottom,size,warning?side*6:0,warning?.68:.74+frame*.035)
- if(frame===7)actor.style.opacity=.92
+ const changed=last!==frame
+ lastWidth=w;lastHeight=h;last=frame
+ if(changed&&!warning&&frame>0){
+ if(frame<2)tone(480,110,.24,.08,'noise')
+ else if(frame===2&&upper)tone(116,42,.28,.26)
+ else fx('step')
  }
+ const step=stride(frame)
+ const x=box.x+box.width*step.x,bottom=box.y+box.height*step.foot
+ show(r.frames[frame],x,bottom,box.height*step.size,warning?side*6:step.angle,warning?.68:.74+frame*.035,1,step.clip)
+ actor.classList.toggle('grounded',frame>=2||under||locker)
+ }
+ if(frame===7)actor.style.opacity=Math.max(0,Math.min(1,(period-t)/200))
  }
  if(p<1){tick=requestAnimationFrame(move);return}
  if(fear){finish(true);return}
@@ -357,7 +402,7 @@ function resolveSpot(i,spot){
  tick=requestAnimationFrame(move)
 }
 function alarm(){
- music('panic');status('attack','立刻关门！')
+ actor.classList.remove('grounded');music('panic');status('attack','立刻关门！')
  const effect=r.kind=='f'?r.form:r.form%4
  if(effect===0){tone(430,65,.25,.17,'triangle',0,bus);tone(270,52,.27,.1,'triangle',.07,bus)}
  if(effect===1)for(let i=0;i<6;i++)tone(780+120*i,185,.085,.075,'sine',i*.055,bus)
@@ -369,7 +414,7 @@ function shut(){
  if(closeBtn.disabled||!game.classList.contains('inside'))return
  if(paused)return
  if(state=='attack'&&gameTime()>=deadline)return finish(true)
- const safe=earlyMimic||state=='attack'||state=='warning'
+ const safe=dangerVisible||state=='attack'||state=='warning'
  cancelInspection();cancelAnimationFrame(tick);run++;actor.style.display='none';music('quiet');fx('slam')
  game.classList.remove('inside')
  if(safe)r.done=true
