@@ -549,6 +549,44 @@ main:not(.playing.inside) #points44{display:none}
 #game.fall44 #room{filter:grayscale(1) brightness(.52) blur(3px)}
 #game.fall44 #intruder,#game.fall44 #hud,.fall44 header{visibility:hidden}
 #face44{position:absolute;top:49%;left:50%;width:min(112vw,95vh);height:min(112vw,95vh);background:center center/contain no-repeat;filter:grayscale(1) contrast(.85) brightness(.78) blur(clamp(4px,1.35vmin,12px));mask-image:radial-gradient(ellipse,#000 36%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse,#000 36%,transparent 72%)}
+#prologue[data-shot=desk]:before{background:#000 url(office45.webp) center/contain no-repeat;animation:desk45 10s ease-out both}
+@keyframes desk45{from{transform:scale(1.04);filter:brightness(.76)}to{transform:scale(1.24) translateX(6%);filter:brightness(.58)}}
+#flight .steps{background-image:url(stairs45.webp);animation-duration:5.5s;left:50%;translate:-50% 0;filter:brightness(.66) saturate(.72)}
+#flight.low .steps{filter:brightness(.45) saturate(.54) hue-rotate(30deg)}
+#landing{display:none}
+#floor45,#sub45{position:absolute;left:0;width:100%;text-align:center;top:61%;font:22px "Songti SC",serif;letter-spacing:.19em;text-shadow:0 1px 6px black}
+#sub45{top:72%;font-size:15px;letter-spacing:.05em}
+#skip45{padding:12px;background:#0008;bottom:5%;right:5%}
+#game[data-floor="2"] #panel{filter:brightness(.87) hue-rotate(20deg) saturate(.53)}
+#game[data-dread="1"] #shade43,#game.danger #shade43{display:none}
+#game[data-phase="walk"] #shade43,#game[data-phase="calm"] #shade43,#game[data-phase="handover"] #shade43{display:none}
+#game .spot45{position:fixed;z-index:17;translate:-50% -50%;width:48px;height:48px;padding:12px;border:0;background:none;display:grid;place-items:center;touch-action:manipulation}
+.spot45 .ring44{display:block;box-sizing:border-box;width:24px;height:24px;border:2px solid white;border-radius:50%;background:#041110aa;box-shadow:0 0 6px #000}
+#secret45{position:fixed;z-index:21;inset:0;display:grid;place-items:center;background:black;color:#ebe3cb;transition:background-color .7s;font:16px/1.85 "Songti SC",serif;overflow:auto}
+#secret45.return45,#secret45.bend45{background-color:transparent}
+#time45{position:absolute;top:13%;font-size:13px;letter-spacing:.12em;text-shadow:0 1px 4px black}
+#secret45.visit45{background:#000 url(secret45.webp) center/min(100vw,100dvh) auto no-repeat}
+#secret45 button:not(.spot45){position:absolute;bottom:8%;width:180px;height:50px;font:17px serif;letter-spacing:.16em;border:1px solid #98a59766;color:#e3e6d4;background:#12322f}
+#secret45.visit45 #find45{left:calc(50% - min(6vw,6vh));top:calc(50% + min(40vw,40vh))}
+#secret45 article{display:none}
+#secret45.file45{background:linear-gradient(#020909ba,#020909d6),url(secret45.webp) center/cover;padding:30px 0;align-content:center}
+#secret45.file45 article{display:block;background:#e3d7b9;color:#2d2b25;width:min(88vw,420px);padding:25px;box-shadow:5px 4px #8c7046;max-height:65dvh;overflow:auto}
+#secret45.file45 button:not(.spot45){position:static;margin-top:20px}
+#secret45 b{color:#70241c}
+#game:has(.bend45:not([hidden])) #panel{animation:loss45 5.5s ease-in both!important}
+@keyframes loss45{25%{transform:skewX(2deg)}50%{transform:scale(1.09) rotate(-4deg);filter:brightness(.5)}73%{transform:scale(1.2,.97) skewY(6deg);filter:brightness(1)}100%{transform:scale(.68,1.4) rotate(9deg);filter:blur(6px) brightness(0)}}
+#game[data-phase=handover] #door{transition:none}
+@media(prefers-reduced-motion:reduce){#game #panel,#prologue:before,#flight .steps{animation:none!important}}
+#game[data-phase=handover] #panel{filter:brightness(1.05) saturate(.81)}
+#game[data-phase=handover] #veil43,#game[data-phase=handover] #shade43{display:none}
+#game[data-phase=handover] header{visibility:hidden}
+#game[data-phase="search"] #scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 52% 52%,transparent 52%,#05040455);pointer-events:none}
+@media(max-width:365px){.playing #ledger{padding:0 4px;font-size:11px;letter-spacing:0}#kit{gap:1px}}
+#game .spot45{min-height:44px;min-width:44px}
+#game .spot45[hidden]{display:none!important}
+#game #prologue #introLines{font-family:"Songti SC","Noto Serif CJK SC",serif}
+#game[data-floor="3"] #room{background:radial-gradient(ellipse,#1f3b3c,#030707)}
+#game[data-floor="2"] #room{background:radial-gradient(ellipse,#17202b,#010204)}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"><div id="intruder" aria-hidden="true"></div></div></div>
@@ -569,7 +607,8 @@ main:not(.playing.inside) #points44{display:none}
 <button id="story" class="mode"><span>剧情版</span><small>24 间</small></button>
 <button id="returnCover">‹ 返回</button></nav></section>
 <footer><span>SP &nbsp; ▷ &nbsp; CAM 04</span><span>2000.09.14 &nbsp; 02:17</span></footer>
-<div id="play" hidden><div id="points44" hidden></div><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span><span id="sanity43"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
+<button class="spot45" id="bait45" aria-label="查看指引" hidden><span class="ring44"></span></button>
+<section id="secret45" hidden><span id="time45"></span><article><b>四号楼　／　异常个体观察记录</b><p>编号　07　　观察对象　楼内留存个体</p>1999 年 9 月 14 日，门外人员经核实为王建国本人。楼内个体取走钥匙，沿原路线逐间清点人数。<p>每夜 02:17 重复巡查。无人指派，仍主动搜救六名学生。未见伤人行为。</p>该个体尚未意识到自己并非人类。<p><b>它似乎真的认为，自己有责任把他们带出去。</b></p></article><button id="find45" hidden>开门</button></section><div id="play" hidden><div id="points44" hidden></div><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span><span id="sanity43"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
 <div id="change43" role="status" hidden></div><div id="controls"><button id="calm43" hidden>安抚</button><button id="openDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l9-2v20L6 20m9-16h4v17m-8-9h1"/></svg><span id="openLabel">开门</span></button><button id="closeDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-5-9h2"/></svg>关门</button><button id="next"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg><span>下一间</span></button></div></div>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <linearGradient id="metal" x2="0.2" y2="1"><stop stop-color="#665843"/><stop offset=".3" stop-color="#edd29b"/><stop offset=".57" stop-color="#a28354"/><stop offset="1" stop-color="#523d2a"/></linearGradient>
@@ -582,7 +621,7 @@ main:not(.playing.inside) #points44{display:none}
 <button id="answer" hidden>接听内线</button>
 <div id="take" hidden><svg><use id="illustration"/></svg><span id="itemTitle"></span></div>
 <div id="broken" hidden><div></div><div></div></div>
-<button id="flight" hidden aria-label="跳过下楼动画"><span class="steps"><span id="landing"></span></span><small>轻触跳过</small></button>
+<button id="flight" hidden aria-label="跳过下楼动画"><span class="steps"><span id="landing"></span></span><span id="floor45"></span><span id="sub45"></span><small id="skip45">跳过　›</small></button>
 <section id="prep" hidden tabindex="-1" aria-label="夜巡准备">
  <div class="keyTray">
  <svg viewBox="0 0 112 118" width="106" height="112" aria-hidden="true">
@@ -611,7 +650,7 @@ main:not(.playing.inside) #points44{display:none}
 <div class="stereoWave"><b style="--i:0;height:3%"></b><b style="--i:1;height:5%"></b><b style="--i:2;height:9%"></b><b style="--i:3;height:5%"></b><b style="--i:4;height:13%"></b><b style="--i:5;height:8%"></b><b style="--i:6;height:17%"></b><b style="--i:7;height:29%"></b><b style="--i:8;height:14%"></b><b style="--i:9;height:10%"></b><b style="--i:10;height:24%"></b><b style="--i:11;height:46%"></b><b style="--i:12;height:18%"></b><b style="--i:13;height:28%"></b><b style="--i:14;height:68%"></b><b style="--i:15;height:43%"></b><b style="--i:16;height:20%"></b><b style="--i:17;height:36%"></b><b style="--i:18;height:15%"></b><b style="--i:19;height:8%"></b><b style="--i:20;height:4%"></b></div></div>
 <div id="stereoText">佩戴耳机以获得最佳游戏体验</div>
 <div class="stereoSub" aria-hidden="true">L　 ───　 S T E R E O　 ───　 R</div></div><button id="skipIntro" type="button" aria-label="跳过开场">跳过  ›</button></section><dialog id="photo"><div id="print"><span id="exposure"></span></div><div id="caption"></div><button id="stow">收起照片</button></dialog><dialog id="note"><h2>值班须知</h2><p>你是今晚的值班宿管。逐间检查宿舍，把学生安全带下楼。</p><p>开门后，点白圈搜查。有人蹲下时，按提示安抚，等他走出房门。</p><p>每间门锁只能关三次，留意剩余耐久。敲门后别久留。</p><p><b>遇险及时关门。过早关门会消耗理智，理智耗尽则迷失。</b></p><button id="back">我知道了</button></dialog>
-<dialog id="reader" aria-label="宿舍拾遗"><div id="volume"><div class="binding" aria-hidden="true"></div><section id="sheet"></section><div class="ribbon" aria-hidden="true"></div></div><div class="paging"><button id="older">上一页</button><button id="putAway">收好</button><button id="newer">下一页</button></div></dialog><dialog id="pause"><h2>夜巡已暂停</h2><p>回到游戏后继续计时。</p><button id="resume">继续夜巡</button><button id="exitPaused">退出到主页</button></dialog><dialog id="end"><small>四号楼　/　夜间值班记录</small><h2></h2><p></p><div id="nightStats"></div><button id="replay">回放结局</button><button id="review" hidden></button><button id="again">重新夜巡</button><button id="home">返回首页</button><button id="reel" hidden aria-label="跳过结局演出"><span id="footage"><span class="watchman"></span><span class="watchman second"></span><span class="exitDoor"></span><svg><use href="#art-key"/></svg></span><span id="counter"></span><span id="line"></span><small>轻触跳过</small></button>
+<dialog id="reader" aria-label="宿舍拾遗"><div id="book45"></div><div hidden id="volume"><div class="binding" aria-hidden="true"></div><section id="sheet"></section><div class="ribbon" aria-hidden="true"></div></div><div class="paging"><button id="older">上一页</button><button id="putAway">收好</button><button id="newer">下一页</button></div></dialog><dialog id="pause"><h2>夜巡已暂停</h2><p>回到游戏后继续计时。</p><button id="resume">继续夜巡</button><button id="exitPaused">退出到主页</button></dialog><dialog id="end"><small>四号楼　/　夜间值班记录</small><h2></h2><p></p><div id="nightStats"></div><button id="replay">回放结局</button><button id="review" hidden></button><button id="again">重新夜巡</button><button id="home">返回首页</button><button id="reel" hidden aria-label="跳过结局演出"><span id="footage"><span class="watchman"></span><span class="watchman second"></span><span class="exitDoor"></span><svg><use href="#art-key"/></svg></span><span id="counter"></span><span id="line"></span><small>轻触跳过</small></button>
 </dialog></main><script>const $=id=>document.getElementById(id),game=$('game'),scene=$('scene'),actor=$('actor'),msg=$('msg'),closeBtn=$('closeDoor'),openBtn=$('openDoor'),nextBtn=$('next')
 let ctx,master,bus,noise,mute=false,beat=0,mode='quiet',musicTimer
 // Decode once, on the first user gesture. Keep oscillator fallbacks for older devices.
@@ -735,6 +774,25 @@ function fx(k,pan=0){
 }
 function ambience(out,j){
  if(!ctx||!['closed','search','inspect','clear'].includes(state))return
+ if(storyMode&&r&&j%3===1){
+ if(index<8)tone(107,106,3,.041,'sine',0,out)
+ else if(index<16)tone(1460,420,.34,.047,'noise',.45,out)
+ else tone(64,41,1.8,.09,'sine',.18,out)
+ if(sanity<75)tone(126,49,.24,.09,'triangle',1.2,out)
+ if(sanity<50&&!paused&&j%2&&state==='search'&&!reader.open&&!reduced()){
+  scene.querySelector('.viewGlass')?.classList.add('passer')
+  tone(230,72,.2,.065,'triangle',.43,out)
+ }
+ if(sanity<30&&!paused&&state==='closed'&&!reader.open){
+ if(index&&!r.event){$('plate').textContent=rooms[index-1].number;plateTimer=setTimeout(()=>{$('plate').textContent=r.number},580)}
+ const a=rooms.find(x=>x.rescued)
+ if(a&&!reduced()){
+ const silhouette=$('echoActor')
+ Object.assign(silhouette.style,{display:'block',height:'26vh',top:'58%',left:'19%',backgroundImage:'url('+picture(a.frames[4])+')',opacity:0})
+ silhouette.animate([{opacity:0},{opacity:.29},{opacity:0}],{duration:860})
+ }
+ }
+ }
  const inside=game.classList.contains('inside')
  const s=layer(out,inside?.27:-.24)
  // Window draft indoors, distant plumbing in the corridor.
@@ -808,7 +866,7 @@ const safeRoom=a=>a.kind==='e'||(a.kind==='s'&&!a.double)
 const roll=n=>Math.floor(Math.random()*n)
 const choose=a=>a[roll(a.length)]
 function supply(){
- bag={instant:storyMode?1:0,film:0,key:0,bolt:0,lamp:0};aiming=false
+ bag={instant:storyMode?1:0,film:storyMode?2:0,key:0,bolt:0,lamp:0};aiming=false
  for(const a of rooms){
   a.locks=3
   a.disturbed=a.kind!=='e'&&Math.random()<.2
@@ -816,22 +874,14 @@ function supply(){
   a.seed=roll(10000)
  }
  if(storyMode){
-  const early=rooms.slice(0,16),calm=shuffle(early.filter(safeRoom)),risks=shuffle(early.filter(a=>!safeRoom(a)&&!a.loop))
-  const mode=roll(3),goods=shuffle(['film','film','film','key',...(mode!==1?['bolt']:[]),...(mode!==0?['lamp']:[])])
-  const n=Math.floor(goods.length/2),loose=1+roll(2)
-  const ground=shuffle(calm.filter(a=>a.kind==='e')).slice(0,loose)
-  const quiet=calm.filter(a=>!ground.includes(a)).sort((a,b)=>Number(a.kind==='e')-Number(b.kind==='e')).slice(0,n)
-  const hidden=risks.slice(0,goods.length-n-loose)
-  const selected=[...quiet,...ground,...hidden].sort((a,b)=>a.number-b.number)
-  // Give each roll of film its own room, with one early in the route.
-  const first=goods.indexOf('film')
-  ;[goods[0],goods[first]]=[goods[first],goods[0]]
+  const early=rooms.slice(0,16),calm=shuffle(early.filter(safeRoom)),risks=shuffle(early.filter(a=>a.kind==='g'&&!a.loop&&a.clue==null))
+  const mode=roll(3),goods=shuffle(['film','key',...(mode!==1?['bolt']:[]),...(mode!==0?['lamp']:[])])
+  const n=Math.round(goods.length/2),loose=1+roll(Math.min(2,goods.length-n))
+  const selected=[...calm.slice(0,n),...risks.slice(0,goods.length-n)]
   selected.forEach((a,i)=>{
-   a.item=goods[i];a.loose=ground.includes(a)
+   a.item=goods[i];a.loose=i>=n&&i<n+loose;a.quantity=a.item==='film'?2+roll(2):1
    if(!a.loose)a.slot=choose(a.spots.map((_,j)=>j).filter(j=>a.kind==='e'||j!==a.target))
   })
-  const safe=rooms.map((_,i)=>i).filter(i=>safeRoom(rooms[i]))
-  due=Array.from({length:5},(_,k)=>choose(safe.slice(Math.floor(k*safe.length/5),Math.floor((k+1)*safe.length/5))))
  }
  if(Math.random()<1/3){
   const pool=shuffle(rooms.filter(a=>a.kind!=='e'&&!a.loop&&!a.double&&(!a.item||safeRoom(a))))
@@ -841,7 +891,7 @@ function supply(){
 function giveItem(){
  const k=r.item
  if(!k)return
- bag[k]++;r.item=null;hideItems();pickupUI(k)
+ bag[k]+=r.quantity||1;r.item=null;hideItems();pickupUI(k)
  tone(592,592,.15,.09);tone(888,888,.25,.08,'sine',.1)
 }
 function sealRoom(){
@@ -866,7 +916,7 @@ function clearPassage(){
  music('quiet')
 }
 function canWalk(){
- return state==='search'&&(r.rescued||(!r.locks&&(safeRoom(r)||r.done)))
+ return state==='search'&&(r.rescued||!r.locks)
 }
 function showPickup(){
  if(!r.loose||!r.item)return
@@ -896,9 +946,9 @@ function clearTrap(){
 }
 function armTrap(){
  clearTrap()
+ if(r.trapChecked||r.loop||!['g','f'].includes(r.kind)||r.clue!=null||r.guide)return
  const id=trapId,begin=gameTime(),strike=Math.random()<.4
- if(!strike)return
- const shape='cast/b2-6.webp',near='cast/b2-7.webp'
+ const shape=r.far||r.frames[4],near=r.attack
  $('intruder').style.backgroundImage='';$('intruder').classList.add('waiting44')
  $('face44').style.backgroundImage=''
  preload(near).then(ok=>{if(ok&&trapId===id&&!r.breached)$('face44').style.backgroundImage='url('+picture(near)+')'})
@@ -914,7 +964,7 @@ function armTrap(){
   }else if(state!=='closed'||reader.open||$('photo').open)return
   else if(!stage&&now-begin>=5000){
    if(!r.sceneReady){if(now-begin<8000)trapFrame=requestAnimationFrame(check);return}
-   stage=1;game.classList.add('omen')
+   r.trapChecked=true;if(!strike)return;stage=1;game.classList.add('omen')
    if(ctx){trapBus=ctx.createGain();trapBus.connect(master)
     tone(107,57,.8,.27,'sine',0,trapBus,.22);tone(254,960,.74,.045,'triangle',0,trapBus,.18)
     tone(340,2750,.7,.18,'noise',0,trapBus,.36)
@@ -922,7 +972,7 @@ function armTrap(){
    doorMotion('lever',650)
    breachEnd=now+760
   }else if(stage===1&&now>=breachEnd){
-   stage=2;status('breach','');game.classList.remove('omen');game.classList.add('breaching')
+   stage=2;changeMind(-30);status('breach','');game.classList.remove('omen');game.classList.add('breaching')
    $('emergency').style.setProperty('--clock','1');$('emergency').hidden=false;breachEnd=gameTime()+500;trapWatch44(breachEnd,failTrap44)
    fx('slam');tone(118,43,.45,.32)
   }
@@ -958,7 +1008,7 @@ function failTrap44(){
 function saveDoor(e){
  if(state!=='breach'||paused||e?.isPrimary===false)return
  if(r.breached||gameTime()>=breachEnd)return failTrap44()
- if(breachEnd-gameTime()<=300)changeMind(2)
+ if(!sanity){clearTrap();return finish(true)}
  clearTrap();sealRoom();wear();fx('slam')
  status('closed','已封门　·　请继续夜巡')
 }
@@ -1060,7 +1110,7 @@ function arrangeNight(){
  if(!types.includes(event))continue
  const candidates=rooms.map((a,i)=>i).filter(i=>{
  const a=rooms[i],n=rooms[i+1]
- if(i<1||a.event||a.loop||a.double)return false
+ if(a.guide||a.clue!=null||i<1||a.event||a.loop||a.double)return false
  if(event==='steps'&&i<8)return false
  if(event==='plate'&&storyMode&&i%8===0)return false
  if(['tip','call','phone'].includes(event)&&(!n||(storyMode&&(i+1)%8===0)))return false
@@ -1076,14 +1126,14 @@ function arrangeNight(){
 let sanity=100,panicCount=0,calmTask=null,mindTimer
 function assignCalm(){
  const singles=shuffle(rooms.filter(a=>a.kind==='s'&&!a.double))
- const fake=storyMode||roll(2)?[choose(rooms.filter(a=>a.kind==='f'))]:[]
+ const fake=[]
  for(const a of [...singles.slice(0,(storyMode?2:1)+roll(2)),...fake]){
   a.need=2+roll(2)
   a.crouch='cast/s'+a.student+'-8.webp'
  }
 }
 function mindUI(){
- const tier=sanity<15?3:sanity<30?2:sanity<50?1:0
+ const tier=sanity<30?3:sanity<50?2:sanity<75?1:0
  game.dataset.dread=tier
  game.style.setProperty('--veil',((100-sanity)*.0046).toFixed(3))
  $('sanity43').textContent='理智 '+sanity
@@ -1104,7 +1154,7 @@ function resetMind(){
 }
 function pressure(ms,n){
  if(ms<1000){
- const high=n<4?13:8
+ const high=[14,14,14,14,10,9,8,7,6,4][Math.min(9,n)]
  return -Math.round(high-(high-4)*Math.max(0,ms-250)/750)
  }
  if(ms<1500)return -Math.ceil((1500-ms)*3/500)
@@ -1117,7 +1167,7 @@ function assessDoor(left){
  const attacking=state==='attack'
  const edge=attacking&&left>0&&left<=300
  if(r.double){if(edge)changeMind(2);return}
- const elapsed=attacking?(r.kind==='f'?2000-Math.min(1000,left):r.duration-left):
+ const elapsed=attacking?(r.kind==='f'?2000-Math.min(1000,left):(r.duration-left)*2000/r.duration):
    state==='inspect'?0:state==='calm'?500:Math.min(1000,Math.max(0,gameTime()-r.walkStart))
  const delta=pressure(elapsed,panicCount)
  if(elapsed<1000)panicCount++
@@ -1201,10 +1251,11 @@ function openingEvent(){
  tone(1500,130,.36,.06,'noise');tone(88,61,.6,.05)
 }
 function farewell(){
+ if(r.guide){msg.textContent=(storyMode?roster45:names)[r.student]+' 已获救　「老师，看看那边。」';return}
  const n=rooms[index+1]
- if(r.event!=='tip'||!n){msg.textContent=names[r.student]+' 已获救　「'+thanks[r.student]+'」';return}
+ if(r.event!=='tip'||!n){msg.textContent=(storyMode?roster45:names)[r.student]+' 已获救　「'+thanks[r.student]+'」';return}
  const words=n.kind==='e'?n.number+' 已经撤空了。':n.double?'隔壁有两个人，长得一模一样。':n.kind==='s'?n.number+' 还有同学没出来。':'别信隔壁的声音。'
- msg.textContent=names[r.student]+'　「'+words+'」'
+ msg.textContent=(storyMode?roster45:names)[r.student]+'　「'+words+'」'
 
 }
 function stairwell(){
@@ -1213,25 +1264,76 @@ function stairwell(){
  $('landing').textContent=floor+' 楼'
  $('flight').hidden=false
  $('flight').className=index===16?'descending low':'descending'
- for(let i=0;i<5;i++)tread(radioBus,i,i*.32,true)
- interlude=setTimeout(enterFloor,1950)
+ for(let i=0;i<5;i++)tread(radioBus,i,i*.66,true)
+ $('floor45').textContent=index===8?'三楼　·　它在学习':'二楼　·　去年的夜巡'
+ $('sub45').textContent=index===8?(found.includes(0)?'照片上有七个人。':'楼下也有脚步声。'):(found.includes(2)?'练习本最后几行，换了笔迹。':'楼下的钟，也停在两点十七分。')
+ const began=gameTime()
+ function descend(){if(state!=='stairs')return;if(gameTime()-began>=5500&&!paused)return enterFloor();interlude=setTimeout(descend,110)}
+ descend()
 }
 function enterFloor(){
- if($('flight').hidden)return
+ if($('flight').hidden||paused)return
  clearTimeout(interlude);$('flight').hidden=true
  if(state==='stairs')arrive()
 }
-$('flight').onclick=enterFloor
+$('skip45').onclick=enterFloor
+function qualified45(){
+ return storyMode&&saved===6&&ordinary45()>=5&&keys45()===3&&perfect>=5&&sanity>0&&index===23
+}
+let finale45=false
+function handover45(){
+ if(!qualified45())return finish(false)
+ leaveDoor();clearTrap();stopKnocking();cancelInspection();hideItems();clearAward();music('off')
+ const id=++run,at=gameTime(),layer=$('secret45'),btn=$('find45'),label=$('time45')
+ state='handover';game.dataset.phase=state;sync44();game.classList.remove('inside');$('play').hidden=true
+ layer.hidden=false;layer.className='';btn.hidden=true;label.textContent='四号楼　 /　 交班'
+ $('plate').textContent='401';$('panel').getAnimations().forEach(a=>a.cancel())
+ tone(1811,1705,.29,.057);tone(140,40,.35,.18,'triangle',.4)
+ let last=-1
+ function frame(){
+ if(id!==run||state!=='handover')return
+ if(paused){tick=requestAnimationFrame(frame);return}
+ let t=gameTime()-at,phase=t<2100?0:t<5500?1:t<11000?2:t<12900?3:4
+ if(last!==phase){
+ last=phase
+ if(phase===1){
+ layer.className='return45';label.textContent='2000.09.14　 02:17　 /　 已到 6 人'
+ for(const d of [0,.125,.25,.375,.5,.95,1.075,1.2,1.325]){tone(864,858,.3,.046,'sine',d);tone(1135,1122,.23,.028,'sine',d+.03)}
+ }
+ if(phase===2){
+ layer.className='bend45';label.textContent=''
+ for(let j=0;j<7;j++)tone(130,46,.33,.19,'triangle',j*.7)
+ tone(54,118,5.3,.11,'sine',0,master,1)
+ }
+ if(phase===3){layer.className='';label.textContent=''}
+ if(phase===4){
+ $('plate').textContent='409';layer.className='return45';btn.hidden=false;btn.textContent='开 门'
+ btn.onclick=()=>{
+ if(paused||id!==run)return
+ fx('open');layer.className='visit45';btn.className='spot45';btn.innerHTML='<span class="ring44"></span>';btn.setAttribute('aria-label','翻阅桌上档案')
+ btn.onclick=()=>{
+ if(paused||id!==run)return
+ tone(1250,194,.36,.12,'noise');layer.className='file45';btn.className='';btn.textContent='合上档案';btn.setAttribute('aria-label','合上档案')
+ btn.onclick=()=>{if(!paused&&id===run){finale45=true;layer.hidden=true;$('play').hidden=false;finish(false)}}
+ }
+ }
+ return
+ }
+ }
+ tick=requestAnimationFrame(frame)
+ }
+ frame()
+}
+
 function endingFor(dead){
- if(sanity<=0)return 'drift'
+ if(dead&&r.breached)return 'lost';if(sanity<=0)return 'drift'
  if(dead)return 'lost'
  if(saved<targetCount())return 'short'
- if(storyMode&&perfect*3>=rooms.length)return 'zero'
- if(storyMode&&found.length===5)return 'other'
+ if(finale45)return 'seven'
  return saved===total?'all':'dawn'
 }
-const titles={drift:'迷失',lost:'夜巡中断',short:'失职',dawn:'天亮之前',all:'一个都没少',other:'多出来的一个人',zero:'第零号宿管'}
-const reels={
+const titles={seven:'第七个人',drift:'迷失',lost:'夜巡中断',short:'失职',dawn:'天亮之前',all:'一个都没少',other:'多出来的一个人',zero:'第零号宿管'}
+const reels={seven:['玻璃门外，王建国正走向校门。','玻璃门内的你，拿起了他的钥匙。','「老师，我们寝室好像多了一个人。」'],
  drift:['你往楼下跑了很久。','拐过楼梯，又是 401 室。','门里传出你的声音。「老师，我们寝室好像多了一个人。」'],
  lost:['画面停在最后一扇门前。','值班室的电话一直在响。','没有人接。'],
  short:['天亮了，楼门口还站着几个学生。','他们在等没下楼的舍友。','交班簿上，几个名字依旧空着。'],
@@ -1268,7 +1370,7 @@ function stopReel(){
 }
 $('reel').onclick=stopReel
 $('replay').onclick=()=>playReel(endingCode)
-try{if(localStorage.getItem('night.zero.v1')==='yes')$('seal').textContent='零号楼'}catch{}
+$('seal').textContent='四号楼'
 
 let takeTimer,breakTimer
 function hideItems(){
@@ -1278,7 +1380,7 @@ function hideItems(){
 function pickupUI(key){
  $('take').className='pickup-'+key
  if(key!=='film')$('illustration').setAttribute('href','#art-'+key)
- $('itemTitle').textContent=key==='film'?'相纸 +1　·　现有 '+bag.film+' 张':items[key]
+ $('itemTitle').textContent=key==='film'?'相纸 +'+r.quantity+'　·　现有 '+bag.film+' 张':items[key]
  $('take').hidden=false
  takeTimer=setTimeout(()=>$('take').hidden=true,1350)
 }
@@ -1289,7 +1391,7 @@ function status(s,message){
  }
  ask.hidden=s!=='closed'||r.done||r.visited||r.asked
  ask.disabled=ask.hidden
- state=s;if(s!=="search")aiming=false;equipment();refreshLedger();msg.textContent=message;msg.classList.toggle('walking',s==='walk')
+ state=s;game.dataset.phase=s;if(s!=="search")aiming=false;equipment();refreshLedger();msg.textContent=message;msg.classList.toggle('walking',s==='walk')
  openBtn.disabled=s!='closed'||inaccessible(r)
  $('openLabel').textContent=r.sealed?'已封门':'开门'
  closeBtn.disabled=!['search','inspect','walk','calm','warning','attack','clear'].includes(s)
@@ -1315,6 +1417,7 @@ let historyCast={}
 try{historyCast=JSON.parse(localStorage.getItem('night.cast.3')||'{}')||{}}catch{}
 const cache=new Map()
 const frameInfo={"cast/s0-0.webp":["student0",0,11852],"cast/s0-1.webp":["student0",11852,13200],"cast/s0-2.webp":["student0",25052,13092],"cast/s0-3.webp":["student0",38144,10198],"cast/s0-4.webp":["student0",48342,10502],"cast/s0-5.webp":["student0",58844,8900],"cast/s0-8.webp":["student0",67744,13164],"cast/s0-9.webp":["student0",80908,13082],"cast/s0-10.webp":["student0",93990,14334],"cast/s0-11.webp":["student0",108324,10310],"cast/s0-12.webp":["student0",118634,9836],"cast/s0-13.webp":["student0",128470,9780],"cast/d0-0.webp":["form0",0,19524],"cast/d1-0.webp":["form0",19524,39980],"cast/d2-0.webp":["form0",59504,34466],"cast/d3-0.webp":["form0",93970,36856],"cast/under-0.webp":["still0",0,56188],"cast/quilt-0.webp":["still0",56188,43132],"cast/s1-0.webp":["student1",0,12058],"cast/s1-1.webp":["student1",12058,14192],"cast/s1-2.webp":["student1",26250,11132],"cast/s1-3.webp":["student1",37382,10732],"cast/s1-4.webp":["student1",48114,10402],"cast/s1-5.webp":["student1",58516,11538],"cast/s1-8.webp":["student1",70054,12980],"cast/s1-9.webp":["student1",83034,15454],"cast/s1-10.webp":["student1",98488,14882],"cast/s1-11.webp":["student1",113370,11262],"cast/s1-12.webp":["student1",124632,10802],"cast/s1-13.webp":["student1",135434,11514],"cast/d0-1.webp":["form1",0,22662],"cast/d1-1.webp":["form1",22662,38232],"cast/d2-1.webp":["form1",60894,44526],"cast/d3-1.webp":["form1",105420,40230],"cast/under-1.webp":["still1",0,58620],"cast/quilt-1.webp":["still1",58620,42988],"cast/s2-0.webp":["student2",0,11610],"cast/s2-1.webp":["student2",11610,14082],"cast/s2-2.webp":["student2",25692,12404],"cast/s2-3.webp":["student2",38096,10486],"cast/s2-4.webp":["student2",48582,9796],"cast/s2-5.webp":["student2",58378,8862],"cast/s2-8.webp":["student2",67240,11390],"cast/s2-9.webp":["student2",78630,14290],"cast/s2-10.webp":["student2",92920,13264],"cast/s2-11.webp":["student2",106184,10006],"cast/s2-12.webp":["student2",116190,10286],"cast/s2-13.webp":["student2",126476,11896],"cast/d0-2.webp":["form2",0,19678],"cast/d1-2.webp":["form2",19678,40600],"cast/d2-2.webp":["form2",60278,40700],"cast/d3-2.webp":["form2",100978,38644],"cast/under-2.webp":["still2",0,56158],"cast/quilt-2.webp":["still2",56158,42654],"cast/s3-0.webp":["student3",0,12072],"cast/s3-1.webp":["student3",12072,13190],"cast/s3-2.webp":["student3",25262,12376],"cast/s3-3.webp":["student3",37638,11590],"cast/s3-4.webp":["student3",49228,11096],"cast/s3-5.webp":["student3",60324,10354],"cast/s3-8.webp":["student3",70678,12208],"cast/s3-9.webp":["student3",82886,16014],"cast/s3-10.webp":["student3",98900,16124],"cast/s3-11.webp":["student3",115024,11338],"cast/s3-12.webp":["student3",126362,12860],"cast/s3-13.webp":["student3",139222,13564],"cast/d0-3.webp":["form3",0,24032],"cast/d1-3.webp":["form3",24032,39230],"cast/d2-3.webp":["form3",63262,39114],"cast/d3-3.webp":["form3",102376,38742],"cast/under-3.webp":["still3",0,57594],"cast/quilt-3.webp":["still3",57594,45696],"cast/s4-0.webp":["student4",0,8846],"cast/s4-1.webp":["student4",8846,10248],"cast/s4-2.webp":["student4",19094,13864],"cast/s4-3.webp":["student4",32958,10280],"cast/s4-4.webp":["student4",43238,10490],"cast/s4-5.webp":["student4",53728,10876],"cast/s4-8.webp":["student4",64604,9328],"cast/s4-9.webp":["student4",73932,11408],"cast/s4-10.webp":["student4",85340,12976],"cast/s4-11.webp":["student4",98316,12028],"cast/s4-12.webp":["student4",110344,10156],"cast/s4-13.webp":["student4",120500,11644],"cast/d0-4.webp":["form4",0,18482],"cast/d1-4.webp":["form4",18482,39956],"cast/d2-4.webp":["form4",58438,36770],"cast/d3-4.webp":["form4",95208,37078],"cast/under-4.webp":["still4",0,56128],"cast/quilt-4.webp":["still4",56128,42144],"cast/s5-0.webp":["student5",0,11130],"cast/s5-1.webp":["student5",11130,14056],"cast/s5-2.webp":["student5",25186,15656],"cast/s5-3.webp":["student5",40842,13224],"cast/s5-4.webp":["student5",54066,12974],"cast/s5-5.webp":["student5",67040,12660],"cast/s5-8.webp":["student5",79700,11226],"cast/s5-9.webp":["student5",90926,14630],"cast/s5-10.webp":["student5",105556,14686],"cast/s5-11.webp":["student5",120242,12582],"cast/s5-12.webp":["student5",132824,12780],"cast/s5-13.webp":["student5",145604,12122],"cast/d0-5.webp":["form5",0,21794],"cast/d1-5.webp":["form5",21794,37938],"cast/d2-5.webp":["form5",59732,44458],"cast/d3-5.webp":["form5",104190,37334],"cast/under-5.webp":["still5",0,55768],"cast/quilt-5.webp":["still5",55768,44666],"cast/s6-0.webp":["student6",0,14740],"cast/s6-1.webp":["student6",14740,14424],"cast/s6-2.webp":["student6",29164,16346],"cast/s6-3.webp":["student6",45510,12424],"cast/s6-4.webp":["student6",57934,12426],"cast/s6-5.webp":["student6",70360,12228],"cast/s6-8.webp":["student6",82588,13422],"cast/s6-9.webp":["student6",96010,15364],"cast/s6-10.webp":["student6",111374,13568],"cast/s6-11.webp":["student6",124942,12056],"cast/s6-12.webp":["student6",136998,11942],"cast/s6-13.webp":["student6",148940,13516],"cast/d0-6.webp":["form6",0,22526],"cast/d1-6.webp":["form6",22526,48442],"cast/d2-6.webp":["form6",70968,49522],"cast/d3-6.webp":["form6",120490,42154],"cast/under-6.webp":["still6",0,59420],"cast/quilt-6.webp":["still6",59420,44772],"cast/s7-0.webp":["student7",0,8832],"cast/s7-1.webp":["student7",8832,10798],"cast/s7-2.webp":["student7",19630,11384],"cast/s7-3.webp":["student7",31014,9430],"cast/s7-4.webp":["student7",40444,10496],"cast/s7-5.webp":["student7",50940,10040],"cast/s7-8.webp":["student7",60980,8456],"cast/s7-9.webp":["student7",69436,12232],"cast/s7-10.webp":["student7",81668,11032],"cast/s7-11.webp":["student7",92700,9992],"cast/s7-12.webp":["student7",102692,11322],"cast/s7-13.webp":["student7",114014,11202],"cast/d0-7.webp":["form7",0,22162],"cast/d1-7.webp":["form7",22162,44896],"cast/d2-7.webp":["form7",67058,44758],"cast/d3-7.webp":["form7",111816,42596],"cast/under-7.webp":["still7",0,55252],"cast/quilt-7.webp":["still7",55252,43704],"cast/b0-0.webp":["shadow0",0,35342],"cast/b0-1.webp":["shadow0",35342,57776],"cast/b0-2.webp":["shadow1",0,38510],"cast/b0-3.webp":["shadow1",38510,58516],"cast/b0-4.webp":["shadow2",0,30920],"cast/b0-5.webp":["shadow2",30920,58092],"cast/b0-6.webp":["shadow3",0,33072],"cast/b0-7.webp":["shadow3",33072,54578],"cast/b1-0.webp":["shadow4",0,47714],"cast/b1-1.webp":["shadow4",47714,78608],"cast/b1-2.webp":["shadow5",0,46942],"cast/b1-3.webp":["shadow5",46942,63120],"cast/b1-4.webp":["shadow6",0,46898],"cast/b1-5.webp":["shadow6",46898,81772],"cast/b1-6.webp":["shadow7",0,49130],"cast/b1-7.webp":["shadow7",49130,73226],"cast/b2-0.webp":["shadow8",0,23938],"cast/b2-1.webp":["shadow8",23938,53860],"cast/b2-2.webp":["shadow9",0,32592],"cast/b2-3.webp":["shadow9",32592,51014],"cast/b2-4.webp":["shadow10",0,31666],"cast/b2-5.webp":["shadow10",31666,56786],"cast/b2-6.webp":["shadow11",0,37760],"cast/b2-7.webp":["shadow11",37760,51482],"cast/b3-0.webp":["shadow12",0,27194],"cast/b3-1.webp":["shadow12",27194,44950],"cast/b3-2.webp":["shadow13",0,28028],"cast/b3-3.webp":["shadow13",28028,62824],"cast/b3-4.webp":["shadow14",0,60814],"cast/b3-5.webp":["shadow14",60814,75332],"cast/b3-6.webp":["shadow15",0,41662],"cast/b3-7.webp":["shadow15",41662,50670],"cast/b4-0.webp":["shadow16",0,50178],"cast/b4-1.webp":["shadow16",50178,63994],"cast/b4-2.webp":["shadow17",0,83184],"cast/b4-3.webp":["shadow17",83184,65986],"cast/b4-4.webp":["shadow18",0,38682],"cast/b4-5.webp":["shadow18",38682,57598],"cast/b4-6.webp":["shadow19",0,32512],"cast/b4-7.webp":["shadow19",32512,50884],"cast/b5-0.webp":["shadow20",0,54916],"cast/b5-1.webp":["shadow20",54916,70838],"cast/b5-2.webp":["shadow21",0,70806],"cast/b5-3.webp":["shadow21",70806,59578],"cast/b5-4.webp":["shadow22",0,38060],"cast/b5-5.webp":["shadow22",38060,46632],"cast/b5-6.webp":["shadow23",0,40040],"cast/b5-7.webp":["shadow23",40040,43474],"cast/b6-0.webp":["shadow24",0,31064],"cast/b6-1.webp":["shadow24",31064,46792],"cast/b6-2.webp":["shadow25",0,26436],"cast/b6-3.webp":["shadow25",26436,42404]}
+Object.assign(frameInfo,{"p00.webp": ["year45", 0, 15198], "p01.webp": ["year45", 15198, 16094], "p02.webp": ["year45", 31292, 22876], "p03.webp": ["year45", 54168, 15128], "p04.webp": ["year45", 69296, 18344], "p10.webp": ["year45", 87640, 14074], "p11.webp": ["year45", 101714, 14876], "p12.webp": ["year45", 116590, 26934], "p13.webp": ["year45", 143524, 16042], "p14.webp": ["year45", 159566, 18594], "p20.webp": ["year45", 178160, 15606], "p21.webp": ["year45", 193766, 15398], "p22.webp": ["year45", 209164, 23056], "p23.webp": ["year45", 232220, 14056], "p24.webp": ["year45", 246276, 18292], "p30.webp": ["year45", 264568, 17638], "p31.webp": ["year45", 282206, 17314], "p32.webp": ["year45", 299520, 24862], "p33.webp": ["year45", 324382, 15732], "p34.webp": ["year45", 340114, 19576], "p40.webp": ["year45", 359690, 17120], "p41.webp": ["year45", 376810, 15996], "p42.webp": ["year45", 392806, 24216], "p43.webp": ["year45", 417022, 14780], "p44.webp": ["year45", 431802, 18272], "p50.webp": ["year45", 450074, 16288], "p51.webp": ["year45", 466362, 16872], "p52.webp": ["year45", 483234, 22732], "p53.webp": ["year45", 505966, 14190], "p54.webp": ["year45", 520156, 19096]})
 const packs=new Map(),pictures=new Map()
 const picture=src=>pictures.get(src)||src
 async function unpack(src){
@@ -1351,7 +1454,7 @@ function preload(src){
  cache.set(src,ready);return ready
 }
 function castRooms(){
- const students=pick(8),beasts=beastNames.map((_,id)=>({id,key:Math.random()**(id===25?2:1)})).sort((a,b)=>a.key-b.key).map(a=>a.id),fakes=pick(4)
+ const students=pick(storyMode?6:8),beasts=beastNames.map((_,id)=>({id,key:Math.random()**(id===25?2:1)})).sort((a,b)=>a.key-b.key).map(a=>a.id),fakes=pick(4)
  const ghosts=shuffle(rooms.filter(a=>a.kind==='g'))
  const routes=shuffle(['spider','feint','blink']).slice(0,Math.random()<.55?1:2)
  ghosts.forEach((room,i)=>room.route=routes[i]||'normal')
@@ -1362,7 +1465,7 @@ function castRooms(){
  if(total<students.length&&savedChoices.every(id=>historyCast.ids?.includes(id)))[students[0],students[total]]=[students[total],students[0]]
  historyCast.ids=students.slice(0,total)
  // The long route can use all eight student portraits. Draw disguises separately.
- const disguises=storyMode?pick(8):students.slice(total)
+ const disguises=storyMode?pick(6):students.slice(total)
  let person=0,disguise=0
  for(let room of rooms){
  let {kind}=room
@@ -1410,11 +1513,11 @@ function rollSecrets({walls,pairs}){
 }
 function prepare(room){
  if(!room||room.kind=='e')return
- if(room.student!=null){
+ if(!storyMode&&room.student!=null){
  const kind=views[room.spots[room.target][0].at(-1)]
  if(kind!=='locker')preload('cast/'+kind+'-'+room.student+'.webp')
  }
- const imgs=[...(room.frames||[]),room.far,room.attack,room.crouch].filter(Boolean)
+ const imgs=[...(room.frames||[]),room.far,room.attack,room.crouch,room.point].filter(Boolean)
  room.ready=Promise.all(imgs.map(preload))
 }
 
@@ -1447,49 +1550,73 @@ function paperFor(i){
 let found=[],due=[],page=0,extra=false
 const ledger=$('ledger'),reader=$('reader')
 function distribute(){
+ finale45=false;$('find45').className='';$('find45').setAttribute('aria-label','开门')
  found=[];page=0;extra=false
  due=[]
 }
+const docs=[
+['寝室合照','photo','<img alt="四号楼前的合影" src="photo45.webp">','<small>1999 年 9 月 1 日　晴</small><p>终于搬到一起了！</p>陈浩、林远、周明、徐磊、许文博、沈川。<p>四号楼 401 全体留念。</p><aside><span class="print">东门彩扩　99 09 03</span></aside>'],
+['入住登记表','list','<div class=line>后勤管理处<span>宿字第 0401 号</span></div><h2>学生宿舍入住登记表</h2><small>四号楼 401 室　　核定床位　6 张</small><table>'+['床号 姓名 出生年 籍贯','01 陈浩 1979 江苏南通','02 林远 1980 浙江嘉兴','03 周明 1980 安徽芜湖','04 徐磊 1979 江苏徐州','05 许文博 1979 上海','06 沈川 1980 江苏扬州'].map(r=>'<tr><td>'+r.split(' ').join('</td><td>')+'</td></tr>').join('')+'</table><p class=ink>9 月 8 日，401 室申请增领一套床上用品。实住人数与核定人数相符，未予批准。</p><aside><span class=seal>后勤管理处</span></aside>'],
+['许文博的练习本','book','<div class=line>英语练习　许文博<span>第 17 页</span></div><p>Friday, September 10th, 1999</p>remember　记得<br>forget　　　忘记<br>imitate　　 模仿<br>fear　　　　恐惧<p style="margin-top:2em">人害怕的时候会发抖。<br>人害怕的时候会哭。<br>人害怕的时候会躲起来。</p><p style="color:#292d30;letter-spacing:.09em">人害怕的时候，会笑吗？</p>','<div class=line>英语练习<span>第 18 页</span></div><aside style="padding:8em 0 4em">今天学会了。</aside>'],
+['心理咨询记录','blue','<div class=line>校心理咨询室<span>第二联　留存</span></div><h2>学生心理咨询记录</h2>林远　　1999 年 9 月 11 日<p>来访原因　连续失眠、夜间惊醒</p><p>自述搬入新寝室后，常觉得有人盯着他。近三日反复梦见一张布满眼睛的脸。</p><p>昨夜，同寝一名学生画出了相同的面孔。林远称自己从未向他提起这个梦。</p><p>建议暂时调寝，继续观察。</p><aside>9 月 13 日补记　调寝未获批准。</aside>'],
+['旧值班记录','log','<div class=line>四号楼<span>一九九九年九月十四日　星期二</span></div><h2>夜间值班记录</h2><p>01:40　检查楼道照明，正常。<br>02:05　三楼反映楼上有拖拽声。<br>02:17　401 来电，称寝室多出一人。<br>02:24　上楼核查，未见陌生人。<br>02:31　学生情绪异常，开始疏散。<br>02:46　返回值班室。</p><p class=ink>02:47　有人敲值班室的门。<br>　　　 他说他是来接班的。</p><aside class=ink>值班员　王建国</aside>'],
+['失踪人员通报','notice','<h2>寻人通报</h2><p>各系、各有关单位：</p><p>　　九月十四日凌晨，我校四号学生宿舍楼有七人失联。经核实，以下人员至今未归。</p><p>学生　陈浩、林远、周明、徐磊、许文博、沈川。</p><p>教职工　王建国，男，四十二岁，四号楼宿舍管理员。</p><p>　　如有线索，请速与校保卫处联系。</p><aside>校保卫处<br>一九九九年九月十四日</aside>'],
+['封存的实验报告','key','<div class=line>心理学系　睡眠研究组<span class=seal>封　存</span></div><h2>集体记忆实验报告</h2><small>一九九七年九月十四日　　第六次</small><p>地点　四号楼 401 室<br>受试者　六人，分室访谈。</p><p>醒来后，请各人画出昨夜的座次。六张图上，靠窗的位置都多了一把椅子。</p><p>六人都说，椅子上那个人替他们点过名。没人记得他的名字。</p><p>复核原始录像，靠窗处仅有一面墙。</p><aside><b>即日起中止实验，原件封存。</b></aside>'],
+['咨询录音转写稿','key tape','<div class=line>咨询室　附件 11-B<span class=seal>限阅</span></div><h2>谈话录音转写稿</h2><div class=cass><div>B　 09.13　　C–60<i></i></div></div><small>1999 年 9 月 13 日　林远复访</small><p>问　你室友画的那张脸，后来还看见过吗？</p><p>答　看见了。白天，在床底下。可他往里一看，说那是他小时候最怕的纸人。</p><p>问　后来呢？</p><p>答　我哭了。它也跟着哭。<br>　　老师，我停了，它还在学。</p>'],
+['被撤回的事故调查报告','key report','<div class=line>校保卫处　保字〔1999〕14 号<span class=seal>撤回</span></div><h2>四号楼事故调查报告</h2><small>九月十五日　录像复核摘录</small><p>02:46　王建国返回值班室，将钥匙搁在桌上。</p><p>02:47　门外有人敲门。王建国起身开门。</p><p>02:48　门外人员抬头。两人的面部、衣着均一致，左袖口有同一处补丁。</p><p>02:49　一人走出楼门，一人拿起钥匙，沿楼梯上行。</p><aside><b>原结论撤回。两人身份待核。</b></aside>']
+]
+
+const paperStyle="article{width:95%;position:relative;background:linear-gradient(106deg,#fffaeb44,#89643d22),#ded4b8;color:#302e24;box-shadow:0 17px 30px #0009,inset 0 0 22px #70431722;padding:8%;font-size:clamp(14px,3.95vw,18px);line-height:1.78;transform:rotate(-.65deg);animation:lift .45s ease-out}article:after{content:\"\";pointer-events:none;position:absolute;inset:0;background:url(\"data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23a)' opacity='.44' d='M0 0h170v170H0z'/%3E%3C/svg%3E\") 0 0/150px;mix-blend-mode:multiply}\n@keyframes lift{from{opacity:0;translate:0 14px}}h2{font-size:1.31em;letter-spacing:.11em;text-align:center;margin:.52em 0 .9em}p{margin:.7em 0}small,.line{font-size:.81em;letter-spacing:.04em}aside{text-align:right;font-size:.86em}b{color:#882e23}.ink{color:#2d4562}.photo{width:100%;padding:2.3% 2.3% 5%;background:#eee8d7;transform:rotate(-2deg)}img{width:100%;display:block}.reverse{padding:7%;color:#364759;transform:rotate(1deg)}.print{display:inline-block;transform:rotate(-7deg);border:2px solid;padding:1px 7px;color:#42668399;font:12px monospace}.list{background:radial-gradient(circle at 4% 23%,#15211c 4px,transparent 5px),radial-gradient(circle at 4% 76%,#14201b 4px,transparent 5px),#e2dac3}table{width:100%;border-collapse:collapse;margin:10px 0;text-align:center;font-size:.88em}td{border:1px solid #5f5b4b99;padding:1px}.seal{display:inline-block;transform:rotate(-9deg);color:#993f30cc;border:3px double;padding:1px 6px;letter-spacing:.16em}\n.book,.log{border-radius:3px 8px 7px 3px;background:linear-gradient(90deg,#735a364d,transparent 6%),#e8dfc6;box-shadow:2px 3px #bdb698,4px 5px #dfd7bf,5px 7px #aba58d,0 0 0 11px #497769,-8px 0 #25352d,2px 20px 30px #000a}.book{color:#294362}.log{box-shadow:3px 4px #afa386,4px 6px #ded3b6,0 0 0 11px #622d29,2px 20px 30px #000a}.log p{font-size:.94em}.blue{background:#bfced0;color:#2b435a;border-left:6px dotted #455858}.notice{background:linear-gradient(178deg,transparent 49%,#80684020 50%,#ffffff55 50.4%,transparent 52%),#dedace}.notice:before{position:absolute;content:'';width:27%;height:25px;background:#d6c28e88;top:-10px;left:36%;transform:rotate(-4deg)}\n.key{box-shadow:-6px 6px #967644,3px 9px #6a4d2c,0 22px 38px #000b}.tag{position:absolute;top:-26px;right:4%;background:#782b24;color:#f2dfbf;padding:4px 13px;font-size:12px;letter-spacing:3px}.key h2{color:#62251c}.key .seal{animation:stamp .6s ease-out}.tape{background:#d7dacb}.tape h2{color:#253f3c}.cass{width:145px;margin:-5px auto 12px;background:#282b29;border:4px solid #393a36;padding:5px;border-radius:5px;box-shadow:2px 4px 5px #0005}.cass div{font:bold 10px monospace;letter-spacing:1px;color:#252523;background:#d4c5a2;padding:4px;border-top:4px solid #993f29}.cass i{display:block;width:78px;height:20px;margin:3px auto;border-radius:16px;background:radial-gradient(circle at 11px,#bcae8a 4px,#101615 5px,#515551 9px,transparent 10px),radial-gradient(circle at 67px,#bcae8a 4px,#101615 5px,#515551 9px,transparent 10px),#202422}.report{background:#d8ccba;transform:rotate(.8deg)}\n@keyframes stamp{0%,60%{opacity:0;scale:1.55}90%{scale:.94}}\n:host{display:block;background:#132422;color:#e0d9bc;font:15px \"Songti SC\",serif;padding:16px;border:1px solid #9d9164}\n*{box-sizing:border-box}header,.line{display:flex;justify-content:space-between}header{margin-bottom:20px}\narticle{width:98%;margin:10px auto 18px;font-size:15px;line-height:1.65;padding:7%}.photo{padding:8px}\nbutton{display:block;width:100%;border:none;background:#213b37;color:#f1e6c6;min-height:42px;font:15px serif;margin:3px auto}\n.register{display:grid;grid-template-columns:1fr 1fr;gap:15px 2px;background:#dcd4ba;padding:14px;color:#24312b;font-size:14px}\n.reward{padding:10px 5px;background:#702920;color:#ffdfa0;letter-spacing:2px;text-align:center;margin-bottom:22px}\n.pop{animation:stamp .52s ease-out}@keyframes stamp{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:none}}\n"
+function ordinary45(){return found.filter(i=>i<6).length}
+function keys45(){return found.length-ordinary45()}
 function refreshLedger(){
- ledger.hidden=!found.length||!['closed','search','clear'].includes(state)
- ledger.textContent='拾遗　'+found.length+' / 5'
+ ledger.hidden=!storyMode||!['closed','search','clear'].includes(state)
+ ledger.textContent='手记 '+ordinary45()+'/6'+(keys45()?' ◆'+keys45():'')
 }
-function readPaper(i){
- if(paused||!['closed','search','clear','end'].includes(state)||i<0||i>=found.length+Number(extra))return
+function readPaper(i=-1,reverse=false,fresh=false){
+ if(paused||!['closed','search','clear','end'].includes(state))return
+ clearTrap()
+ const host=$('book45'),root=host.shadowRoot||host.attachShadow({mode:'open'})
+ const id=found[i],paper=docs[id]
  page=i
- const [title,date,object,body]=paperFor(i)
- $('volume').className=['cashbook','carbon','exercise','letter','memo','cashbook'][i]
- $('sheet').dataset.page=i
- $('sheet').innerHTML='<div class="fileline">'+(i===5?'值班室':found[i]+' 室拾得')+'　·　'+date+'<span>0'+(i+1)+'</span></div><h2>'+title+'</h2><article>'+body+'</article>'
- $('older').disabled=!i;$('newer').disabled=i===found.length-1+Number(extra)
- $('putAway').textContent=state==='end'?'合上':'收好'
+ const note=['照片里站了七个人。','第七套被褥是给谁的？','这几行是谁写的？','他们做过同一个梦？','他说他是来接班的。','我的名字也在上面。','两年前，还是这间寝室。','每个人看见的都不一样。','谁拿走了钥匙？']
+ const title=state==='end'?'巡查记录':Math.floor(r.number/100)+' 楼　·　夜巡手记'
+ let content='<header>'+title+'<span>已到 '+saved+' / 6</span></header>'
+ if(!paper){
+  content+='<div class="register">'+roster45.map((name,n)=>'<div>'+name+'　'+(rooms.some(a=>a.rescued&&a.student===n&&a.kind==="s")?'<b class="seal">已到</b>':'<small>待查</small>')+'</div>').join('')+'</div><p>普通物证　'+ordinary45()+' / 6　　关键物证　'+('◆'.repeat(keys45())+'◇'.repeat(3-keys45()))+'</p>'
+  content+=found.map((j,k)=>'<button data-i="'+k+'">'+(j>=6?'◆　':'　　')+docs[j][0]+'</button>').join('')||'<small>尚未找到物证</small>'
+ }else{
+  if(id>=6)content+='<div class="reward '+(fresh?'pop':'')+'">'+(fresh?'发现关键物证':'关键物证')+'　'+('◆ '.repeat(keys45())+'◇ '.repeat(3-keys45()))+'</div>'
+  content+='<article class="'+(reverse&&id===0?'reverse':paper[1])+'">'+paper[reverse?3:2]+'</article>'
+  if(paper[3])content+='<button id="flip">'+(reverse?'翻回正面':'翻看背面　↻')+'</button>'
+  content+='<p>'+note[id]+'</p><button data-i="-1">查看手记　·　'+ordinary45()+' / 6</button>'
+ }
+ root.innerHTML='<style>'+paperStyle+'</style>'+content
+ for(const b of root.querySelectorAll('[data-i]'))b.onclick=()=>readPaper(+b.dataset.i)
+ if(root.querySelector('#flip'))root.querySelector('#flip').onclick=()=>readPaper(i,!reverse)
+ $('older').disabled=i<=0;$('newer').disabled=i>=found.length-1
  if(!reader.open)reader.showModal()
- reader.scrollTop=0
- tone(1450,270,.25,.095,'noise')
+ reader.scrollTop=0;tone(1450,270,.25,.095,'noise')
+ if(fresh&&id>=6){
+  if(bus&&ctx){bus.gain.setTargetAtTime(.19,ctx.currentTime,.05);bus.gain.setTargetAtTime(1,ctx.currentTime+1.2,.25)}
+  tone(110,38,.32,.24);[587,880,1174].forEach((f,j)=>tone(f,f*.998,1,.07,'sine',.1+j*.14))
+ }
 }
 $('older').onclick=()=>readPaper(page-1)
 $('newer').onclick=()=>readPaper(page+1)
 $('putAway').onclick=()=>reader.close()
-ledger.onclick=()=>readPaper(found.length-1)
-$('review').onclick=()=>readPaper(extra?5:0)
-// An ordinary search can uncover paper only after the hiding place is exposed.
-function paperHere(i){
- if(!storyMode||!safeRoom(r)||found.length>=5||index<due[found.length]||r.paperTaken)return false
- if(r.paperSlot===undefined){
- const slots=r.spots.map((_,j)=>j).filter(j=>j!==r.slot&&!r.checked.has(j)&&(r.kind==='e'||r.target!==j))
- r.paperSlot=shuffle(slots)[0]
- }
- return i===r.paperSlot
-}
+ledger.onclick=$('review').onclick=()=>readPaper()
+reader.onclose=()=>{if(state==='search'&&r.clueTaken&&!r.knocked45&&r.kind==='g'){r.knocked45=true;tone(160,51,.22,.17,'triangle',.25)}}
+function paperHere(i){return storyMode&&(r.paperSlot===i&&!r.paperTaken||r.clueSlot===i&&!r.clueTaken)}
 function pocket(i){
  if(!paperHere(i))return false
- r.paperTaken=true
- found.push(r.number)
- tone(1200,285,.29,.08,'noise')
+ if(r.clueSlot===i){r.clueTaken=true;found.push(r.clue)}
+ else{r.paperTaken=true;found.push(r.paper)}
  return true
 }
+
 let bag,aiming=false
-const items={film:'相纸 ×1',key:'备用钥匙',bolt:'铁门栓',lamp:'强光手电'}
+const items={film:'备用相纸',key:'备用钥匙',bolt:'铁门栓',lamp:'强光手电'}
 const useNotes={film:'点「拍照」，再选白圈',key:'关门后可返回上一间未查完的宿舍',bolt:'门栓已装好',lamp:'手电已接通'}
 
 function equipment(){
@@ -1540,7 +1667,7 @@ function snap(i){
 }
 $('stow').onclick=()=>$('photo').close()
 function safeguard(){
- if(!bag.bolt||!r.locks)return finish(true)
+ if(!bag.bolt)return finish(true);if(!r.locks){r.locks=1;closeBtn.disabled=false}
  bag.bolt=0;shut(true);$('broken').hidden=false;breakTimer=setTimeout(()=>$('broken').hidden=true,980)
  tone(1200,240,.26,.18,'triangle');tone(1600,120,.35,.16,'noise')
  msg.textContent='门栓挡住了撞击，已经断了'
@@ -1554,7 +1681,7 @@ function belongings(){
  const places=[
  [[34,79],[73,94],[23,95]],[[69,81],[29,89],[76,94]],[[36,82],[70,94],[30,95]],
  [[72,75],[36,87],[63,97]],[[35,75],[69,93],[28,95]],[[65,79],[36,92],[73,96]]
- ][r.view]
+ ][r.view%6]
  const side=r.spots[r.target][1]<50?-1:1
  const n=r.seed
  function prop(tile,pos,size,turn=0){
@@ -1567,11 +1694,15 @@ function belongings(){
  }
  const loose=r.disturbed
  const k=r.spots[r.target][0]
- if(r.view<3||n%2){
+ if(r.clue!=null&&r.kind==='g'){
+  const x=r.spots[r.target][1]+r.spots[r.target][3]/2
+  places[0]=[side<0?Math.max(16,x):Math.min(83,x),86];places[1]=[side<0?22:78,92]
+  prop(1,1,14,side*59);prop(4,1,11,-side*32);prop(3,0,16,side*81)
+ }else if(r.view<3||n%2){
   const flask=prop(n%2?3:0,0,18)
   if(loose&&k.endsWith('柜'))flask.classList.add(side<0?'downLeft':'downRight')
  }
- if(r.view<3||n%3===0)prop(n%3?1:4,1,13,loose&&k.endsWith('床')?side*43:n%17-8)
+ if(r.clue==null&&(r.view<3||n%3===0))prop(n%3?1:4,1,13,loose&&k.endsWith('床')?side*43:n%17-8)
  if(n%4!==0||r.view>=3)prop(n%3?2:5,2,n%3?15:23,n%9-4)
  if(loose&&k.endsWith('被')){
   const [_,x,y,w,h]=r.spots[r.target]
@@ -1623,8 +1754,74 @@ function start(full=false,planned=false){
  stopReel();$('flight').hidden=true;clearTimeout(interlude);audio();music('quiet');fx('next');$('end').close();epoch=Date.now()
  resetMind();game.className='playing';$('play').hidden=false;arrive(true)
 }
+const roster45=['陈浩','林远','许文博','周明','徐磊','沈川']
+function sprite(a,p){return 'p'+a.student+p+'.webp'}
+function planner45(c){
+ total=6
+ const empty=2+roll(2),safe=6-c.pairs+empty
+ const safes=[2,2,2];if(safe>6)safes[0]++;if(safe===8)safes[roll(2)]++
+ let order
+ for(let tries=0;tries<1200;tries++){
+  const quiet=shuffle([...'s'.repeat(6-c.pairs)+'e'.repeat(empty)])
+  const harsh=shuffle([...'d'.repeat(c.pairs)+'w'.repeat(c.walls)+'ffff'+'g'.repeat(14-empty-c.walls)])
+  order=safes.map(n=>shuffle(quiet.splice(0,n).concat(harsh.splice(0,8-n))).join('')).join('')
+  if(/ss|ee|dd|ww|ffff|gggg/.test(order)||!order.slice(0,2).match(/[se]/)||!order.slice(0,16).includes('s'))continue
+  if(![0,8,16].every(i=>order.slice(i,i+8).includes('g')))continue
+  if(![...order].some((v,i)=>v==='s'&&order.indexOf('f',i+3)>0))continue
+  break
+ }
+ if(/ss|ee|dd|ww|ffff|gggg/.test(order)||![0,8,16].every(i=>order.slice(i,i+8).includes('g'))||order.lastIndexOf('f')-order.indexOf('s')<3)return planner45(c)
+ const layouts=[]
+ while(layouts.length<24){let pack=pick(9);if(pack[0]===layouts.at(-1))pack.reverse();layouts.push(...pack)}
+ rooms=[...order].map((k,i)=>{
+  const view=layouts[i],spots=shuffle([...maps[view]]).slice(0,3+roll(3))
+  return {number:roomNumber(i),view,layout:view%3,kind:k==='d'?'s':k==='w'?'g':k,double:k==='d',loop:k==='w',spots,target:roll(spots.length),checked:new Set(),done:false}
+ })
+ rooms.forEach(assignReply);castRooms()
+ const solo=rooms.filter(a=>a.kind==='s'&&!a.double)
+ const eligibleGuide=solo.filter(a=>rooms.slice(rooms.indexOf(a)+3).some(b=>b.kind==='f'))
+ const guide=choose(eligibleGuide)
+ const candidates=rooms.slice(rooms.indexOf(guide)+3).filter(a=>a.kind==='f')
+ const fake=choose(candidates.filter(a=>a.number<400).length?candidates.filter(a=>a.number<400):candidates)
+ for(const a of rooms){
+  if(a.loop){a.name='鬼打墙';a.route='normal'}
+  if(a.double){a.name='重影';a.attack='cast/d'+roll(4)+'-'+a.student+'.webp'}
+  if(a.frames)a.frames=[3,4,0,1,0,1,0,1].map(j=>sprite(a,j))
+  if(a.kind==='e')a.draftAt=1+roll(a.spots.length-1)
+ }
+ for(const a of [guide,fake]){
+  a.guide=true;a.point=sprite(a,2)
+  const rest=shuffle(maps[a.view].filter(p=>!a.spots.includes(p)))
+  if(a.spots.length===3)a.spots.push(rest.pop())
+  a.hint=rest.pop()||['床头小柜',43,53,10,14]
+ }
+ const draw=roll(10)
+ for(const a of shuffle(solo.filter(a=>!a.guide)).slice(0,draw<2?0:draw<7?1:2)){
+  const behavior=choose(['hht','ccch','chhh','tttc','cch','hhhc'][a.student].split(''))
+  if(behavior==='h')a.hesitate=800+roll(501)
+  else {a.fall=behavior==='t';a.need=a.fall?1:2+roll(2);a.crouch=sprite(a,a.fall?4:3)}
+ }
+ const keys=shuffle([6,7,8])
+ for(let f=0;f<3;f++){
+  const floor=rooms.slice(f*8,f*8+8)
+  shuffle(floor.filter(safeRoom)).slice(0,2).sort((a,b)=>a.number-b.number).forEach((a,j)=>a.paper=f*2+j)
+  const carrier=floor.includes(guide)?guide:choose(floor.filter(a=>a.kind==='g'&&!a.loop))
+  carrier.clue=keys.pop()
+ }
+ supply()
+ for(const a of rooms){
+  if(a.guide||a.clue!=null||a.need||a.hesitate)delete a.reply
+  if(a.clue!=null&&!a.guide)a.disturbed=true
+  const slots=shuffle(a.spots.map((_,j)=>j).filter(j=>a.slot!==j&&(a.kind==='e'||j!==a.target)))
+  if(a.paper!=null)a.paperSlot=slots.pop()
+  if(a.clue!=null&&!a.guide)a.clueSlot=slots.pop()
+  if(a.number>=400&&a.kind==='g'&&a.route!=='normal'&&roll(3))a.route='normal'
+ }
+ arrangeNight();index=saved=0
+}
+
 function planRooms(full){
- storyMode=full;distribute()
+ storyMode=full;distribute();if(full)return planner45(secretCounts())
  const size=storyMode?24:12
  const layouts=[]
  while(layouts.length<size){
@@ -1662,6 +1859,8 @@ function planRooms(full){
  rooms.forEach(assignReply);castRooms();rollSecrets(counts);assignCalm();supply();arrangeNight();index=0;saved=0
 }
 function arrive(first=false){
+ $('bait45').hidden=true
+ $('play').hidden=false
  game.classList.remove("inside","danger");points.hidden=true;scene.getAnimations().forEach(a=>a.cancel());scene.style.setProperty("--dim","0")
  endCalm()
  clearAward()
@@ -1670,10 +1869,10 @@ function arrive(first=false){
  r=rooms[index];const here=r;preload('room'+r.view+'.webp').then(ok=>here.sceneReady=ok);prepare(r);prepare(rooms[index+1]);scene.replaceChildren($('intruder'));$('plate').textContent=r.number
  scene.style.backgroundImage='url(room'+r.view+'.webp)';scene.style.transform=''
  if(first)for(const file of ['locker','quilt','under','wood','cloth'])preload(file+'.webp')
- if(storyMode&&[6,14].includes(index))preload('landing.webp')
- belongings();if(rooms[index+1])preload('room'+rooms[index+1].view+'.webp')
+ if(storyMode&&[6,14].includes(index))preload('stairs45.webp')
+ belongings();if(storyMode)preload('photo45.webp');if(rooms[index+1])preload('room'+rooms[index+1].view+'.webp')
  game.dataset.floor=Math.floor(r.number/100)
- scene.style.filter=(storyMode?['','', 'sepia(.23) saturate(.82) ','saturate(.74) hue-rotate(14deg) ',''][game.dataset.floor]:'')+'brightness(1.1) hue-rotate('+((index%4-2)*8)+'deg)'
+ scene.style.filter=(storyMode?['','','brightness(.72) saturate(.51) hue-rotate(20deg) ','brightness(.84) saturate(.69) hue-rotate(12deg) ','brightness(.92) sepia(.13) '][game.dataset.floor]:'')+'brightness(1.1) hue-rotate('+((index%4-2)*8)+'deg)'
  $('door').animate([{opacity:.05,scale:1.16},{opacity:1,scale:1}],{duration:650})
  status('closed',index?(storyMode?['四楼','三楼','二楼'][Math.floor(index/8)]+'　·　':'')+'第 '+(index+1)+' / '+rooms.length+' 间　·　开门检查':'至少救出 '+targetCount()+' 人　·　遇到异常立即关门')
  corridor();playDoorEvent()
@@ -1755,6 +1954,7 @@ openBtn.onclick=()=>{
  })
  return
  }
+ if(r.resume)r.rush=true
  if(r.rush&&!r.directReady){
  const here=r
  status('loading','门后有动静……')
@@ -1775,11 +1975,11 @@ openBtn.onclick=()=>{
  r.rush=false
  status('opening','门后有动静……')
  const id=++inspectId
- const startAt=gameTime()+360
+ const startAt=gameTime()+460
  function enter(){
  if(id!==inspectId||state!=='opening')return
  if(paused||gameTime()<startAt){tick=requestAnimationFrame(enter);return}
- resolveSpot(r.target,r.spots[r.target])
+ r.resume=false;resolveSpot(r.target,r.spots[r.target])
  }
  tick=requestAnimationFrame(enter)
  }
@@ -1804,6 +2004,7 @@ function expressionCue(view){
 }
 let dangerVisible=false,inspectId=0,actionTimer,exitTimer,soundTimer
 function cancelInspection(){
+ $('bait45').hidden=true
  endCalm()
  $('echoActor').style.display='none'
  dangerVisible=false;inspectId++;clearTimeout(actionTimer);clearTimeout(exitTimer);clearTimeout(soundTimer)
@@ -1821,7 +2022,7 @@ async function inspect(i){
  status('inspect',k=='柜'?'拉开柜门……':k=='床'?'俯身查看床底……':'掀开棉被……')
  scene.style.transformOrigin=(spot[1]+spot[3]/2)+'% '+(spot[2]+spot[4]/2)+'%'
  scene.animate([{scale:'1'},{scale:'1.24',filter:'brightness(.72) blur(2px)'}],{duration:350,fill:'forwards',easing:'ease-out'})
- const portrait=occupied&&view!='locker'&&r.kind!='g'?'cast/'+view+'-'+r.student+'.webp':null
+ const portrait=!storyMode&&occupied&&view!='locker'&&r.kind!='g'?'cast/'+view+'-'+r.student+'.webp':null
  if(occupied)prepare(r)
  const waiting=setTimeout(()=>{if(id===inspectId&&state==='inspect')msg.textContent='正在加载画面……'},850)
  const loaded=await Promise.all([preload(view+'.webp'),preload(k=='柜'?'wood.webp':'cloth.webp'),occupied?r.ready:null,portrait?preload(portrait):false])
@@ -1833,9 +2034,9 @@ async function inspect(i){
  if(id!=inspectId)return
  const scrap=!occupied&&paperHere(i)
  const figure=$('peek')
- const seated=occupied&&!r.loop&&r.kind!=='g'&&view==='locker'
+ const seated=occupied&&!r.loop&&r.kind!=='g'&&(storyMode||view==='locker')
  figure.style.display=seated?'block':'none'
- figure.style.backgroundImage=seated?'url('+picture(r.kind=='g'?r.attack:r.frames[0])+')':'none'
+ figure.style.backgroundImage=seated?'url('+picture(r.kind=='g'?r.attack:storyMode?sprite(r,3):r.frames[0])+')':'none'
  closeup.style.setProperty('--scene',portrait&&loaded[3]?'url('+picture(portrait)+')':'url('+view+'.webp)')
  if(!loaded[0]){
  scene.getAnimations().forEach(a=>a.cancel())
@@ -1843,7 +2044,7 @@ async function inspect(i){
  }
  dangerVisible=occupied&&r.kind==='f'
  if(dangerVisible)r.revealed=true
- if(dangerVisible&&r.kind=='f')expressionCue(view)
+ if(!storyMode&&dangerVisible&&r.kind=='f')expressionCue(view)
  detail.hidden=false;detail.className=view+(scrap?' scrap':'')+(dangerVisible&&r.kind=='f'?' offbeat':'')+(occupied?' occupied':'')+(occupied&&r.kind=='g'?' haunted':'')
  closeup.style.setProperty('--direction',spot[1]>50?'-1':'1')
  soundTimer=setTimeout(()=>fx(k,spot[1]>50?.32:-.32),205)
@@ -1900,15 +2101,16 @@ function resolveSpot(i,spot){
  if(r.kind=='e'||r.target!=i){
  const loot=r.slot===i&&r.item
  if(loot){
- bag[loot]++;r.item=null;pickupUI(loot)
+ bag[loot]+=r.quantity||1;r.item=null;pickupUI(loot)
  tone(592,592,.15,.09);tone(888,888,.25,.08,'sine',.1)
  }
  const picked=pocket(i)
  r.checked.add(i);r.done=r.checked.size==r.spots.length;markers()
  const breeze=!loot&&!picked&&r.kind==='e'&&r.checked.size===r.draftAt
  if(breeze)draft()
- const note=breeze?['窗帘动了一下，是风','窗框轻响了两声','风吹动了蚊帐','风掠过窗台','阳台门响了一下','窗玻璃轻轻震动'][r.view]:'这里没人'
- status(r.done?'clear':'search',loot?itemText44(loot):picked?'收进了拾遗簿　·　'+(r.done?'本间已查完':'还剩 '+(r.spots.length-r.checked.size)+' 处'):r.done?'已经查完，是空房。':note+'　·　还剩 '+(r.spots.length-r.checked.size)+' 处')
+ const note=breeze?['窗帘动了一下，是风','窗框轻响了两声','风吹动了蚊帐','风掠过窗台','阳台门响了一下','窗玻璃轻轻震动'][r.view%6]:'这里没人'
+ status(r.done?'clear':'search',loot?itemText44(loot):picked?'收进了手记　·　'+(r.done?'本间已查完':'还剩 '+(r.spots.length-r.checked.size)+' 处'):r.done?'已经查完，是空房。':note+'　·　还剩 '+(r.spots.length-r.checked.size)+' 处')
+ if(picked)readPaper(found.length-1,false,true)
  return
  }
  scene.querySelectorAll('button').forEach(b=>b.remove())
@@ -1916,8 +2118,10 @@ function resolveSpot(i,spot){
  const xx=(spot[1]+spot[3]/2)/100,yy=(spot[2]+spot[4]/2)/100
  dangerVisible=r.kind=='f'
  if(dangerVisible||r.kind==='g')r.revealed=true
- const mimic=r.kind=='f',turn=1000,grace=1000,freeze=mimic&&bag.lamp?1000:0
- let t0=gameTime(),ghost=r.kind=='g',last=-1,period=ghost?r.duration:mimic?turn+freeze+grace:2000
+ let mimic=r.kind=='f',turn=r.guide?1500:1000,grace=1000,freeze=mimic&&bag.lamp?1000:0
+ let t0=gameTime()-(r.elapsed||0),ghost=r.kind=='g',last=-1,period=ghost?r.duration:mimic?turn+freeze+grace:2000
+ if(r.hesitate)period+=r.hesitate
+ r.gate=r.fall?800:500
  r.walkStart=t0;r.span=period;deadline=t0+period
  if(ghost&&!r.loop)alarm();else if(!ghost){music('warm');status('walk','有人走出来了……')}
  const side=xx<.5?-1:1
@@ -2029,7 +2233,7 @@ function resolveSpot(i,spot){
   $('echoActor').style.display='none'
   const out=gameTime(),hold=bag.lamp?1000:0
   r.span=2000+hold;deadline=out+1000+hold;dangerVisible=true
-  music('panic');status('attack',names[r.student]+' 已出门　·　关门！')
+  music('panic');status('attack',(storyMode?roster45:names)[r.student]+' 已出门　·　关门！')
   if(hold){bag.lamp=0;flashLamp()}
   tone(229,78,.36,.15,'triangle',.025,bus)
   function chase(){
@@ -2110,26 +2314,26 @@ function resolveSpot(i,spot){
  }
  let comforted=false
  function cower(){
-  let remaining=r.need
+  let remaining=r.need-(r.helped||0)
   const pose=stride(2),here=r
   function drawCrouch(){
    const box=scene.getBoundingClientRect()
    show(here.crouch,box.x+pose.x*box.width,box.y+pose.foot*box.height,box.height*(pose.foot-horizon)*.59,0,.9)
    actor.classList.add('grounded')
   }
-  status('calm','「我……走不动了。」')
+  status('calm',r.fall?'「扶我一下……」':'「我……走不动了。」')
   drawCrouch();tone(128,64,.36,.08,'sine')
   openBtn.hidden=true;$('calm43').hidden=false
-  const update=()=>$('calm43').textContent='安抚 '+(here.need-remaining)+'/'+here.need
+  const update=()=>$('calm43').textContent=here.fall?'搀扶':'安抚 '+(here.need-remaining)+'/'+here.need
   update()
   calmTask=()=>{
    if(r!==here||remaining<=0)return
-   remaining--;update()
+   remaining--;here.helped=(here.helped||0)+1;update()
    tone(remaining?352:528,remaining?396:660,.21,.055,'sine')
    if(!reduced())actor.animate([{translate:'0 1px'},{translate:'0 -4px'},{translate:'0 0'}],{duration:210})
    if(remaining){msg.textContent=remaining===1?'「别丢下我。」':'「我害怕……」';return}
-   endCalm();comforted=true;last=-1
-   t0=gameTime()-500;deadline=t0+period;r.walkStart=t0
+   endCalm();r.need=0;comforted=true;last=-1
+   t0=gameTime()-r.gate;deadline=t0+period;r.walkStart=t0
    status('walk','「我跟你走。」')
    tick=requestAnimationFrame(move)
   }
@@ -2138,10 +2342,35 @@ function resolveSpot(i,spot){
  let lastWidth,lastHeight
  function move(now){
  if(paused){tick=requestAnimationFrame(move);return}
- const t=Math.max(0,now-offset-t0),p=Math.min(1,t/period),w=innerWidth,h=innerHeight
+ let t=Math.max(0,now-offset-t0),p=Math.min(1,t/period),w=innerWidth,h=innerHeight
  const box=scene.getBoundingClientRect(),sx=box.x+box.width*stride(0).x
- if(r.need&&!comforted&&t>=500){cower();return}
+ if(r.need&&!comforted&&t>=r.gate){cower();return}
+ if(r.hesitate&&t>=960){
+  if(t<960+r.hesitate){
+   const z=stride(3);show(r.frames[4],box.x+z.x*box.width,box.y+z.foot*box.height,z.size*box.height,side*7,.83)
+   actor.style.transform+=' scaleX(-1)';last=-1;tick=requestAnimationFrame(move);return
+  }
+  t-=r.hesitate;period=2000;p=t/2000
+ }
+ if(r.guide&&state!=='attack'&&t>=(mimic?0:480)&&t<(mimic?turn:1330)){
+  const z=stride(mimic?2:3),dir=r.hint[1]+r.hint[3]/2<50?-1:1
+  show(r.point,box.x+box.width*(z.x+.048*dir),box.y+box.height*z.foot,box.height*.385,0,.87)
+  if(dir<0)actor.style.transform+=' scaleX(-1)'
+  last=-1
+  if(mimic&&t>=1000){
+   const bait=$('bait45');bait.hidden=false
+   bait.style.left=(box.x+box.width*(dir<0?.2:.8))+'px';bait.style.top=(box.y+box.height*.56)+'px'
+   bait.onclick=()=>{
+    if(paused||state!=='walk'||bait.hidden)return
+    bait.hidden=true;turn=gameTime()-t0;deadline=gameTime()+freeze+grace;period=turn+freeze+grace
+    cancelAnimationFrame(tick);move(performance.now())
+   }
+  }
+  tick=requestAnimationFrame(move);return
+ }
+ $('bait45').hidden=true
  if(mimic&&t>=turn&&state!='attack'){
+ t=turn;t0=gameTime()-turn;deadline=gameTime()+freeze+grace;p=turn/period
  alarm()
  if(freeze){
  bag.lamp=0;flashLamp()
@@ -2227,21 +2456,26 @@ function resolveSpot(i,spot){
  else fx('step')
  }
  const step=stride(frame)
+ if(storyMode&&frame===0&&upper)step.foot=Math.max(step.foot,.36)
  const x=box.x+box.width*step.x,bottom=box.y+box.height*step.foot
  show(r.frames[frame],x,bottom,box.height*step.size,warning?side*6:step.angle,warning?.68:.74+frame*.035,1,step.clip)
+ if(storyMode&&r.expression&&frame>1)actor.style.transform+=' scaleX(-1)'
+ if(storyMode&&mimic&&r.form%2===0)actor.style.transform+=' rotate('+(side*2)+'deg)'
  actor.classList.toggle('grounded',frame>=2||under||locker)
  }
  if(frame===7)actor.style.opacity=Math.max(0,Math.min(1,(period-t)/200))
  }
  if(p<1){tick=requestAnimationFrame(move);return}
  if(fear){safeguard();return}
- saved++;r.done=true;actor.style.display='none';if(!r.double){tone(784,784,1.5,.16);tone(988,988,1.3,.12,'sine',.17)}
+ saved++;r.done=true;r.rescued=true
+ if(r.guide){r.clueSlot=r.spots.length;r.spots.push(r.hint)}
+ actor.style.display='none';if(!r.double){tone(784,784,1.5,.16);tone(988,988,1.3,.12,'sine',.17)}
  if(r.double){follow();return}
  r.rescued=true;r.checked.add(r.target)
  if(storyMode&&r.checked.size<r.spots.length){
- r.done=false;markers();status('search',names[r.student]+' 已获救　·　可继续搜查');farewell()
+ r.done=false;markers();status('search',(storyMode?roster45:names)[r.student]+' 已获救　·　可继续搜查');farewell()
  }else{
- status('clear',names[r.student]+' 已获救　·　可以去下一间了');farewell()}
+ status('clear',(storyMode?roster45:names)[r.student]+' 已获救　·　可以去下一间了');farewell()}
  let id=++run;setTimeout(()=>{if(id==run)music('quiet')},1050)
  }
  tick=requestAnimationFrame(move)
@@ -2300,11 +2534,14 @@ function shut(auto=false){
  scoreDoor(left)
  }
  hideItems()
- const safe=dangerVisible||state=='attack'||state=='warning'
+ const safe=state==='attack'||r.kind==='g'&&dangerVisible
+ if(!safe&&['walk','calm','warning'].includes(state)&&r.frames){
+  r.resume=true;r.elapsed=state==='calm'?r.gate:Math.max(0,gameTime()-r.walkStart)
+ }
  if(safe&&auto!==true)assessDoor(left)
  cancelInspection();cancelAnimationFrame(tick);run++;actor.style.display='none';music('quiet');fx('slam')
  game.classList.remove('inside');wear();clearTimeout(fallTimer)
- if(safe||r.revealed)sealRoom()
+ if(safe)sealRoom()
  if(!sanity){clearAward();return finish(true)}
  if(safe)behindDoor()
  status('closed',r.sealed?'已封门　·　请继续夜巡':r.done?'本间已查完':'门已关上　·　可以重新检查')
@@ -2320,7 +2557,7 @@ nextBtn.onclick=()=>{
  if(r.locks)shut()
  else clearPassage()
  }
- if(index===rooms.length-1)return finish(false)
+ if(index===rooms.length-1)return handover45()
  const previous=r,stairs=downstairs()
  if(!stairs)fx('next');index++
  if(stairs){leaveDoor();stopKnocking();status('stairs','');stairwell();return}
@@ -2340,9 +2577,11 @@ function finish(dead){
  e.querySelector('p').textContent='获救 '+saved+' / '+total+' 人。'+(dead?(r.breached?'走廊里的东西撞开了 '+r.number+' 的门。':(r.number)+' 室的「'+r.name+'」闯了出来。'):saved===total?'值班簿上的名字都打上了勾。天亮时，学生们把一封联名感谢信塞进了值班室。今晚你做得很好。':saved>=targetCount()?'你把他们平安带到了楼下。值班簿上还有 '+(total-saved)+' 个名字没能划去。':'带回的学生不足一半。楼上又响起了敲门声。')
  if(code==='drift')e.querySelector('p').textContent='理智耗尽。你带出了 '+saved+' 名学生，却没能走出四号楼。'
  refreshLedger()
- extra=!dead&&found.length===5
+ extra=false
+ if(code==='seven')e.querySelector('p').textContent='六个人都出去了。值班簿上，只有你的名字没有划掉。'
+ if(perfect>=8)$('nightStats').textContent+='　·　毫厘之间'
  $('review').hidden=!found.length
- $('review').textContent=extra?'翻开值班室留底':'回看拾遗　'+found.length+' / 5'
+ $('review').textContent='回看手记　'+ordinary45()+' / 6　◆ '+keys45()
  e.showModal();playReel(code);let id=run;setTimeout(()=>{if(run==id)music('off')},3000)
 }
 $('end').oncancel=e=>{e.preventDefault();stopReel()}
@@ -2386,8 +2625,8 @@ async function loadNight(full,replay=false,retry=false){
  $('try38').hidden=true;$('prepText').textContent=($('seal').textContent||'四号楼')+'　·　夜巡准备'
  if(!retry)planRooms(full)
  const a=rooms[0],assets=new Set(['door.webp','objects.webp','hall.webp','room'+a.view+'.webp',...(a.frames||[]),a.far,a.attack,a.crouch].filter(Boolean))
- if(full&&!replay)assets.add('phone.webp')
- if(a.student!=null){
+ if(full){for(const file of ['office45','stairs45','secret45','photo45'])assets.add(file+'.webp');if(a.point)assets.add(a.point)}
+ if(!full&&a.student!=null){
  const view=views[a.spots[a.target][0].at(-1)]
  if(view!=='locker')assets.add('cast/'+view+'-'+a.student+'.webp')
  }
@@ -2420,6 +2659,7 @@ async function loadNight(full,replay=false,retry=false){
 $('back38').onclick=returnHome
 
 function returnHome(){
+ $('secret45').hidden=true
  resetMind()
  prepId++;clearAward();$('prep').hidden=true
  $('echoActor').style.display='none'
@@ -2464,7 +2704,7 @@ function prologue(full){
  if(id!==openingId)return
  if(paused){requestAnimationFrame(advance);return}
  const t=gameTime()-begin
- const cue=t-(full?12800:4000)
+ const cue=t-(full?15000:4000)
  if(cue>=2800){finishIntro();return}
  if(cue>=0){
  if(prev!==5){
@@ -2481,14 +2721,17 @@ function prologue(full){
  }
  requestAnimationFrame(advance);return
  }
- const n=!full?4:t<1900?0:t<3730?1:t<6400?2:t<8950?3:4
+ const n=!full?4:t<3000?0:t<4800?1:t<6700?2:t<9000?3:t<12000?4:6
  if(n!==prev){
  prev=n
- screen.dataset.shot=n<3?'desk':n===3?'dark':'hall'
- stamp.textContent=n<3?'2000.09.14   02:14   /   值班室内线':'2000.09.14   02:17   /   四号宿舍楼'
- lines.textContent=['值班室的电话响了。','「老师，我们寝室……」','「老师，我们寝室……\n好像多了一个人。」','电话断了。\n整栋楼陷入一片漆黑。','你是今晚的值班宿管。\n还有学生没下楼，带他们出来。'][n]
+ screen.dataset.shot=!full?'hall':n<4?'desk':n===6?'hall':'dark'
+ stamp.textContent=full&&n<4?'2000.09.14   02:17   /   四号楼 · 值班室':full?'':'2000.09.14   02:17   /   四号宿舍楼'
+ lines.textContent=full?['','「老师，我是401的。」','「我们寝室明明只有六个人……」','「可刚才点名，有七个人答应了。」','','','四楼　 /　 多出来的人'][n]:'你是今晚的值班宿管。带学生下楼。'
+ if(s&&full&&n===4){for(let j=0;j<6;j++)s(155,53,.18,.14,'triangle',j*.21);s(240,44,.45,.22,'noise',1.4)}
+
  if(s){
  if(n===0){
+ for(let j=0;j<9;j++)s(2160,780,.036,.018,'noise',j)
  s(460,290,2,.04,'noise',0,.35)
  for(const d of [0,.125,.25,.375,.5,.95,1.075,1.2,1.325]){
  s(864,858,.3,.046,'sine',d);s(1135,1122,.23,.028,'sine',d+.03);s(3000,980,.045,.04,'noise',d)
@@ -2496,7 +2739,7 @@ function prologue(full){
  }
  if(n===1)handset(introBus)
  if(n===2)s(1500,1100,2.6,.021,'noise',0,.31)
- if(n===3){s(3300,510,.11,.17,'noise');s(143,34,.71,.19);s(800,150,1,.066,'noise',.065)}
+ if(n===4&&full){s(3300,510,.11,.17,'noise');s(143,34,.71,.19);s(800,150,1,.066,'noise',.065)}
  if(n===4){
  s(670,315,4,.072,'noise',0,.56)
  for(const [i,f] of [1594,2356,1721,2603].entries()){
@@ -2523,4 +2766,10 @@ const maps=[
  [['铁柜',89,8,10,76],['左上铺棉被',12,10,15,17],['左下铺棉被',12,52,14,15],['左侧床',15,73,12,10],['后排上铺棉被',58,23,14,11]],
  [['木柜',20,10,13,68],['左下铺棉被',3,63,13,16],['右下铺棉被',87,53,12,16],['右侧床',87,74,12,14],['左上铺棉被',35,19,13,13]]
 ]
+
+windows37.push([47,17,22,31],[26,17,23,32],[42,18,19,31])
+maps.push(...[6,7,8].map(v=>[
+ ['衣柜',5,23,13,55],['右上铺棉被',73,24,19,10],['右下铺棉被',75,54,18,13],['右侧床',74,70,19,14],
+ v===7?['后排下铺棉被',52,51,12,10]:['左下铺棉被',23,51,11,12]
+]))
 </script></body></html>
