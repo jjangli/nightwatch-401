@@ -491,6 +491,24 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 @media(orientation:portrait) and (max-height:690px){.playing #hud,.playing:not(.inside) #hud{top:max(66px,calc(env(safe-area-inset-top) + 47px));font-size:12px;line-height:16px}.playing #ledger,.playing #kit{top:max(103px,calc(env(safe-area-inset-top) + 84px))}}
 @media(orientation:landscape) and (max-width:890px){.playing #hud,.playing:not(.inside) #hud{top:8px;font-size:12px;line-height:16px}#lockMeter{display:block;margin-left:0}}
 #controls button{min-width:0}
+#prep{position:absolute;inset:0;background:#000;z-index:300;color:#c1c6bb;outline:0}
+.keyTray{position:absolute;bottom:max(14%,74px);right:max(7%,env(safe-area-inset-right));width:min(245px,84vw)}
+.keyTray svg{display:block;margin:0 0 13px auto;height:min(112px,31vh);width:auto}
+.kRing{transform-origin:56px 5px;animation:key38 2.65s infinite ease-in-out}
+@keyframes key38{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
+.keyRow{display:flex;align-items:baseline;justify-content:space-between;letter-spacing:.12em;font-size:14px}
+#pct{color:#e5cca2;font:16px monospace;color:#e5cca2;letter-spacing:0}
+#meter{background:#243532;height:2px;margin-top:12px}
+#fill38{display:block;background:linear-gradient(90deg,#496e67,#bbd6c8 96%,#f1dab4);width:0;height:100%;transition:width .14s linear}
+#back38{position:absolute;left:max(5%,env(safe-area-inset-left));top:max(4%,env(safe-area-inset-top));font-size:13px;letter-spacing:.13em;background:none;color:#989e96;border:0;min-height:44px}
+#try38{margin-top:14px;width:100%;font-size:15px}
+#award38{position:absolute;pointer-events:none;top:34%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:60;width:min(380px,96vw);padding:16px 0 18px;background:linear-gradient(90deg,transparent,#070f0df2 28% 72%,transparent);color:#f6e2b8;text-shadow:0 1px 3px #000;animation:edge38 2.45s both}
+#award38 b{color:#f6e2b8;display:flex;align-items:center;justify-content:center;gap:15px;letter-spacing:.22em;font-size:clamp(21px,5vmin,29px);line-height:1.38}
+#award38 b:before,#award38 b:after{content:"";width:14%;height:1px;background:linear-gradient(90deg,transparent,#e3bb73);box-shadow:4px 0 #e3bb73}
+#award38 b:after{transform:scaleX(-1);margin-left:-.22em}
+#edge38{margin-top:6px;font:14px/1.4 system-ui,sans-serif;letter-spacing:.085em;color:#ceded3;font-variant-numeric:tabular-nums}
+@keyframes edge38{0%{opacity:0;translate:0 6px}7%,82%{opacity:1;translate:0}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.kRing,#award38{animation:none}#fill38{transition:none}}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"></div></div>
@@ -525,6 +543,22 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 <div id="take" hidden><svg><use id="illustration"/></svg><span id="itemTitle"></span></div>
 <div id="broken" hidden><div></div><div></div></div>
 <button id="flight" hidden aria-label="跳过下楼动画"><span class="steps"><span id="landing"></span></span><small>轻触跳过</small></button>
+<section id="prep" hidden tabindex="-1" aria-label="夜巡准备">
+ <div class="keyTray">
+ <svg viewBox="0 0 112 118" width="106" height="112" aria-hidden="true">
+ <defs><linearGradient id="brass" x2="1" y2=".35"><stop stop-color="#8a6239"/><stop offset=".38" stop-color="#fce5af"/><stop offset=".61" stop-color="#bc965e"/><stop offset="1" stop-color="#725332"/></linearGradient></defs>
+ <g class="kRing" stroke="url(#brass)" fill="none">
+ <circle cx="56" cy="21" r="16" stroke-width="2"/><path d="M42 18A14 14 0 0 1 69 16"/>
+ <g transform="rotate(24 55 35)"><path fill="url(#brass)" fill-rule="evenodd" d="M42 40L48 32H62L68 40V54L60 60V96L55 101L48 95L52 90L47 86L52 81L49 78V60L42 54ZM49 40H61V46H49Z"/><path d="M56 59V94M46 52H64" stroke="#503922"/></g>
+ <g transform="rotate(-14 56 35)"><path d="M39 49L51 34H61L73 49V93L69 97H43L39 93Z" fill="#132927" stroke-width="1.6"/><path d="M43 51L53 38H59L69 51V93H43Z" opacity=".55"/><circle cx="56" cy="45" r="3.2" fill="black"/><path d="M46 61H66M46 81H66"/><text x="56" y="76" text-anchor="middle" fill="#e2ce9e" stroke="none" font-size="13" font-family="Georgia,serif">401</text></g>
+ <path d="M54 30Q61 51 55 45" stroke-width="2"/>
+ </g></svg>
+ <div class="keyRow"><span id="prepText">四号楼　·　夜巡准备</span><b id="pct">0%</b></div>
+ <div id="meter" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100"><span id="fill38"></span></div>
+ <button id="try38" hidden>重新加载</button>
+ </div><button id="back38">返回首页</button>
+</section>
+<div id="award38" role="status" hidden><b>极限关门</b><div id="edge38"></div></div>
 <section id="prologue" hidden tabindex="-1" aria-label="开场动画"><span id="stamp"></span><span id="introLines"></span><div id="stereoCue" role="status">
 <div class="stereoRow" aria-hidden="true">
 <div class="stereoWave"><b style="--i:0;height:3%"></b><b style="--i:1;height:5%"></b><b style="--i:2;height:9%"></b><b style="--i:3;height:5%"></b><b style="--i:4;height:13%"></b><b style="--i:5;height:8%"></b><b style="--i:6;height:17%"></b><b style="--i:7;height:29%"></b><b style="--i:8;height:14%"></b><b style="--i:9;height:10%"></b><b style="--i:10;height:24%"></b><b style="--i:11;height:46%"></b><b style="--i:12;height:18%"></b><b style="--i:13;height:28%"></b><b style="--i:14;height:68%"></b><b style="--i:15;height:43%"></b><b style="--i:16;height:20%"></b><b style="--i:17;height:36%"></b><b style="--i:18;height:15%"></b><b style="--i:19;height:8%"></b><b style="--i:20;height:4%"></b></div>
@@ -956,7 +990,7 @@ function scoreDoor(ms){
  if(ms<=0||r.scored||r.loop||ms>500&&r.span-ms<1000)return
  r.scored=true
  if(ms<=500){
- perfect++;r.perfect=true
+ perfect++;r.perfect=true;awardEdge(ms)
  if(!sample('perfect')){
  for(const [freq,d] of [[1175,.14],[1760,.18],[2349,.22]])tone(freq,freq*.994,.68,.1,'sine',d)
  tone(126,38,.39,.35,'triangle')
@@ -1206,9 +1240,10 @@ function castRooms(){
 }
 // Roll once for the entire patrol. Keep the original room and rescue totals.
 function rollSecrets(){
- const both=Math.random()<.5
- let walls=both?1:roll(2),pairs=both?1:1-walls
- if(both&&Math.random()<.30){if(roll(2))walls++;else pairs++}
+ const draw=Math.random()
+ let walls=1,pairs=1
+ if(draw<.30){walls++;pairs++}
+ else if(draw<.60){if(roll(2))walls++;else pairs++}
  const possibles=shuffle(rooms.filter(a=>a.kind==='g')).sort((a,b)=>Number(b.route==='normal')-Number(a.route==='normal'))
  for(const ghost of possibles.slice(0,walls)){
   ghost.loop=true;ghost.name='鬼打墙';ghost.far='cast/b2-6.webp'
@@ -1424,13 +1459,17 @@ function roomWeather(){
  tone(1520,340,.41,.041,'noise',.59)
 }
 
-function start(full=false){
+function start(full=false,planned=false){
  cancelAnimationFrame(tick);cancelInspection();clearTrap();run++;lastMove=-Infinity
  storyMode=full
  actor.style.display='none'
  $('review').hidden=true
- distribute()
+ if(!planned)planRooms(full)
  stopReel();$('flight').hidden=true;clearTimeout(interlude);audio();music('quiet');fx('next');$('end').close();epoch=Date.now()
+ game.className='playing';$('play').hidden=false;arrive(true)
+}
+function planRooms(full){
+ storyMode=full;distribute()
  const size=storyMode?24:12
  const layouts=[]
  while(layouts.length<size){
@@ -1464,9 +1503,10 @@ function start(full=false){
  })
  const vacant=shuffle(rooms.filter(a=>a.kind==='e'))
  for(const room of vacant.slice(0,Math.ceil(vacant.length/2)))room.draftAt=1+Math.floor(Math.random()*(room.spots.length-1))
- rooms.forEach(assignReply);castRooms();rollSecrets();supply();arrangeNight();index=0;saved=0;game.className='playing';$('play').hidden=false;arrive(true)
+ rooms.forEach(assignReply);castRooms();rollSecrets();supply();arrangeNight();index=0;saved=0
 }
 function arrive(first=false){
+ clearAward()
  leaveDoor()
  stopKnocking()
  r=rooms[index];const here=r;preload('room'+r.view+'.webp').then(ok=>here.sceneReady=ok);prepare(r);prepare(rooms[index+1]);scene.replaceChildren();$('plate').textContent=r.number
@@ -2061,9 +2101,59 @@ function chooseMode(show){
  $('cover').hidden=show
  $('routes').hidden=!show
 }
-$('begin').onclick=()=>{fx();preload('door.webp');preload('phone.webp');chooseMode(true);$('start').focus({preventScroll:true})}
+$('begin').onclick=()=>{fx();preload('door.webp');preload('objects.webp');chooseMode(true);$('start').focus({preventScroll:true})}
 $('returnCover').onclick=()=>{fx();chooseMode(false);$('begin').focus({preventScroll:true})}
+let prepId=0,awardTimer
+function clearAward(){clearTimeout(awardTimer);$('award38').hidden=true}
+function awardEdge(ms){
+ clearAward()
+ $('edge38').textContent='仅剩 '+Math.ceil(ms)+' 毫秒　·　本局第 '+perfect+' 次'
+ $('award38').hidden=false
+ awardTimer=setTimeout(clearAward,2450)
+}
+async function loadNight(full,replay=false,retry=false){
+ const id=++prepId
+ audio();music('off');state='preparing'
+ $('end').close();game.className='';$('play').hidden=true;$('menu').hidden=true
+ clearAward();$('prep').hidden=false;$('prep').focus({preventScroll:true})
+ $('try38').hidden=true;$('prepText').textContent=($('seal').textContent||'四号楼')+'　·　夜巡准备'
+ if(!retry)planRooms(full)
+ const a=rooms[0],assets=new Set(['door.webp','objects.webp','hall.webp','room'+a.view+'.webp',...(a.frames||[]),a.far,a.attack].filter(Boolean))
+ if(full&&!replay)assets.add('phone.webp')
+ if(a.student!=null){
+ const view=views[a.spots[a.target][0].at(-1)]
+ if(view!=='locker')assets.add('cast/'+view+'-'+a.student+'.webp')
+ }
+ let done=0
+ function progress(){
+ const n=Math.floor(100*done/assets.size)
+ $('pct').textContent=n+'%';$('fill38').style.width=n+'%';$('meter').setAttribute('aria-valuenow',n)
+ }
+ progress()
+ const minView=new Promise(resolve=>setTimeout(resolve,520))
+ const ok=await Promise.all([...assets].map(async file=>{
+ const success=await preload(file)
+ if(id===prepId&&success){done++;progress()}
+ return success
+ }))
+ if(id!==prepId)return
+ if(ok.includes(false)){
+ $('prepText').textContent='连接中断，请重试'
+ $('try38').hidden=false;$('try38').onclick=()=>loadNight(full,replay,true)
+ return
+ }
+ preload('room'+rooms[1].view+'.webp');prepare(rooms[1])
+ for(const key of ['locker','quilt','under','wood','cloth'])preload(key+'.webp')
+ await Promise.all([minView,new Promise(resolve=>setTimeout(resolve,165))])
+ if(id!==prepId)return
+ $('prep').hidden=true
+ if(replay)start(full,true)
+ else prologue(full)
+}
+$('back38').onclick=returnHome
+
 function returnHome(){
+ prepId++;clearAward();$('prep').hidden=true
  $('echoActor').style.display='none'
  run++;openingId++;cancelAnimationFrame(tick);clearTimeout(interlude)
  clearTrap();stopReel();leaveDoor();stopKnocking();cancelInspection()
@@ -2099,7 +2189,7 @@ function prologue(full){
  function finishIntro(){
  if(id!==openingId||paused)return
  openingId++;introBus?.disconnect();introBus=null
- screen.hidden=true;$('menu').hidden=false;start(full)
+ screen.hidden=true;$('menu').hidden=false;start(full,true)
  }
  $('skipIntro').onclick=finishIntro
  function advance(){
@@ -2151,9 +2241,9 @@ function prologue(full){
  }
  advance()
 }
-$('start').onclick=()=>prologue(false)
-$('story').onclick=()=>prologue(true)
-$('again').onclick=()=>start(storyMode)
+$('start').onclick=()=>loadNight(false)
+$('story').onclick=()=>loadNight(true)
+$('again').onclick=()=>loadNight(storyMode,true)
 document.onkeydown=e=>{if(state==='intro'||state==='breach')return;if(state==='attack'&&e.code==='Space'&&e.target!==closeBtn){e.preventDefault();return}if(state==='menu'&&e.code==='Escape'&&!$('routes').hidden)$('returnCover').onclick();if(!paused&&!reader.open&&!$('photo').open&&e.code=='Space'&&state!='menu'&&state!='end'){e.preventDefault();if(!e.repeat)shut()}}
 
 const maps=[
