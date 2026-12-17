@@ -1773,6 +1773,7 @@ function planner45(c){
  if(/ss|ee|dd|ww|ffff|gggg/.test(order)||![0,8,16].every(i=>order.slice(i,i+8).includes('g'))||order.lastIndexOf('f')-order.indexOf('s')<3)return planner45(c)
  const layouts=[]
  while(layouts.length<24){let pack=pick(9);if(pack[0]===layouts.at(-1))pack.reverse();layouts.push(...pack)}
+ const firstSix=layouts.findIndex(v=>v%3===1);[layouts[0],layouts[firstSix]]=[layouts[firstSix],layouts[0]]
  rooms=[...order].map((k,i)=>{
   const view=layouts[i],spots=shuffle([...maps[view]]).slice(0,3+roll(3))
   return {number:roomNumber(i),view,layout:view%3,kind:k==='d'?'s':k==='w'?'g':k,double:k==='d',loop:k==='w',spots,target:roll(spots.length),checked:new Set(),done:false}
