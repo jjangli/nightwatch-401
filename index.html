@@ -509,13 +509,35 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 #edge38{margin-top:6px;font:14px/1.4 system-ui,sans-serif;letter-spacing:.085em;color:#ceded3;font-variant-numeric:tabular-nums}
 @keyframes edge38{0%{opacity:0;translate:0 6px}7%,82%{opacity:1;translate:0}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.kRing,#award38{animation:none}#fill38{transition:none}}
+#sanity43{color:#cbe9db;margin-left:10px;display:inline-block;background:linear-gradient(currentColor,currentColor) left bottom/var(--rem) 2px no-repeat;padding-bottom:1px;font-size:12px;letter-spacing:.06em;font-weight:500}
+#game:not([data-dread="0"]) #sanity43{color:#ffb59a}
+#change43{position:absolute;top:24%;left:50%;transform:translateX(-50%);z-index:22;pointer-events:none;padding:4px 14px;background:linear-gradient(90deg,transparent,#030908ed 22% 78%,transparent);font:600 15px system-ui;letter-spacing:.12em}
+#controls #calm43{border-color:#b2dacc;color:#ecfff4;background:linear-gradient(#31534d,#132b29);touch-action:manipulation;font-weight:bold;letter-spacing:.06em}
+#veil43{position:absolute;inset:0;pointer-events:none;display:none;background:radial-gradient(ellipse,#0009,#000 85%);opacity:var(--veil)}
+.playing #veil43{display:block}
+#shade43{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:none;--pace:10s;--density:.36;--bend:.35deg}
+#shade43:before,#shade43:after{content:'';position:absolute;left:0;bottom:19%;height:52%;width:clamp(90px,22vw,270px);background:radial-gradient(ellipse 17% 13% at 51% 23%,#000 85%,transparent),radial-gradient(ellipse 32% 52% at 49% 77%,#030303 52%,transparent 99%);filter:blur(5px);opacity:0;animation:pass43 var(--pace) infinite}
+#shade43:after{left:auto;right:0;animation-delay:calc(var(--pace)*-.48);scale:-1 .85;display:none}
+.playing:is([data-dread="1"],[data-dread="2"],[data-dread="3"]) #shade43{display:block}
+.playing[data-dread="2"] #shade43{--pace:6.7s;--density:.59}
+.playing[data-dread="3"] #shade43{--pace:4.6s;--density:.78}
+.playing:is([data-dread="2"],[data-dread="3"]) #shade43:after{display:block}
+.playing:is([data-dread="2"],[data-dread="3"]) :is(#scene,#panel){animation:warp43 5.8s ease-in-out infinite}
+.playing[data-dread="3"] :is(#scene,#panel){--bend:1.5deg;animation-duration:3.1s}
+.playing.danger #shade43,.playing.breaching #shade43{display:none}
+.playing.danger :is(#scene,#panel){animation:none!important}
+@keyframes pass43{0%,59%,84%,100%{opacity:0;transform:translateX(-74%) rotate(8deg)}67%,74%{opacity:var(--density);transform:translateX(-19%) rotate(16deg)}}
+@keyframes warp43{0%,100%{transform:skewX(0)}32%{transform:skewX(var(--bend,.66deg)) scale(1.018)}68%{transform:skewX(calc(-1 * var(--bend,.66deg))) scale(1.012)}}
+@media(prefers-reduced-motion:reduce){#shade43:before,#shade43:after,.playing #scene,.playing #panel{animation:none!important}#shade43:before{opacity:var(--density);transform:translateX(-53%)}}
+@media(orientation:landscape) and (max-width:1000px){.playing #lockMeter{display:block;margin:0}}
+#note{max-height:88dvh;overflow:auto}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"></div></div>
 <div id="detail" hidden aria-hidden="true"><div id="closeup"><div class="interior"></div><div id="peek"></div><div class="leaf left"></div><div class="leaf right"></div><div class="fold"></div><div class="beam"></div></div></div>
 <div id="door"><div id="intruder" aria-hidden="true"></div><div id="panel"><div id="plate"></div><div class="slit"><span id="footShade"></span></div><div class="transom"><span id="transomShade"></span></div><div id="lever"></div></div></div>
 <div id="shade"></div><div id="echoActor" aria-hidden="true"></div><div id="actor"></div><div id="flash"></div>
-<div id="grain"></div>
+<div id="shade43" aria-hidden="true"></div><div id="veil43" aria-hidden="true"></div><div id="grain"></div>
 <div id="frame"><i></i><i></i><i></i><i></i></div>
 <header><div class="rec"><em></em> REC <span id="timer">00:00:00</span></div>
 <div class="tools"><button id="exitGame" type="button" title="退出本局，返回主页">退出</button><button id="sound" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button><button id="full" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></div></header>
@@ -529,8 +551,8 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 <button id="story" class="mode"><span>剧情版</span><small>24 间</small></button>
 <button id="returnCover">‹ 返回</button></nav></section>
 <footer><span>SP &nbsp; ▷ &nbsp; CAM 04</span><span>2000.09.14 &nbsp; 02:17</span></footer>
-<div id="play" hidden><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
-<div id="controls"><button id="openDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l9-2v20L6 20m9-16h4v17m-8-9h1"/></svg><span id="openLabel">开门</span></button><button id="closeDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-5-9h2"/></svg>关门</button><button id="next"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg><span>下一间</span></button></div></div>
+<div id="play" hidden><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span><span id="sanity43"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
+<div id="change43" role="status" hidden></div><div id="controls"><button id="calm43" hidden>安抚</button><button id="openDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l9-2v20L6 20m9-16h4v17m-8-9h1"/></svg><span id="openLabel">开门</span></button><button id="closeDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-5-9h2"/></svg>关门</button><button id="next"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg><span>下一间</span></button></div></div>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <linearGradient id="metal" x2="0.2" y2="1"><stop stop-color="#665843"/><stop offset=".3" stop-color="#edd29b"/><stop offset=".57" stop-color="#a28354"/><stop offset="1" stop-color="#523d2a"/></linearGradient>
 <linearGradient id="case" x2="0.3" y2="1"><stop stop-color="#707975"/><stop offset=".3" stop-color="#384240"/><stop offset="1" stop-color="#101616"/></linearGradient>
@@ -570,7 +592,7 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 <rect x="62" y="47" width="10" height="29" rx="4" fill="#183936"/></g></svg>
 <div class="stereoWave"><b style="--i:0;height:3%"></b><b style="--i:1;height:5%"></b><b style="--i:2;height:9%"></b><b style="--i:3;height:5%"></b><b style="--i:4;height:13%"></b><b style="--i:5;height:8%"></b><b style="--i:6;height:17%"></b><b style="--i:7;height:29%"></b><b style="--i:8;height:14%"></b><b style="--i:9;height:10%"></b><b style="--i:10;height:24%"></b><b style="--i:11;height:46%"></b><b style="--i:12;height:18%"></b><b style="--i:13;height:28%"></b><b style="--i:14;height:68%"></b><b style="--i:15;height:43%"></b><b style="--i:16;height:20%"></b><b style="--i:17;height:36%"></b><b style="--i:18;height:15%"></b><b style="--i:19;height:8%"></b><b style="--i:20;height:4%"></b></div></div>
 <div id="stereoText">佩戴耳机以获得最佳游戏体验</div>
-<div class="stereoSub" aria-hidden="true">L　 ───　 S T E R E O　 ───　 R</div></div><button id="skipIntro" type="button" aria-label="跳过开场">跳过  ›</button></section><dialog id="photo"><div id="print"><span id="exposure"></span></div><div id="caption"></div><button id="stow">收起照片</button></dialog><dialog id="note"><h2>值班须知</h2><p>你是今晚的值班宿管。逐间检查宿舍，把学生安全带下楼。</p><p>开门后，点白圈搜查。发现学生，等他走出房门。</p><p>每间门锁只能关三次，留意剩余耐久。敲门后别久留。</p><p><b>遇到危险，找到亮起的关门键。</b></p><button id="back">我知道了</button></dialog>
+<div class="stereoSub" aria-hidden="true">L　 ───　 S T E R E O　 ───　 R</div></div><button id="skipIntro" type="button" aria-label="跳过开场">跳过  ›</button></section><dialog id="photo"><div id="print"><span id="exposure"></span></div><div id="caption"></div><button id="stow">收起照片</button></dialog><dialog id="note"><h2>值班须知</h2><p>你是今晚的值班宿管。逐间检查宿舍，把学生安全带下楼。</p><p>开门后，点白圈搜查。有人蹲下时，按提示安抚，等他走出房门。</p><p>每间门锁只能关三次，留意剩余耐久。敲门后别久留。</p><p><b>遇险及时关门。过早关门会消耗理智，理智耗尽则迷失。</b></p><button id="back">我知道了</button></dialog>
 <dialog id="reader" aria-label="宿舍拾遗"><div id="volume"><div class="binding" aria-hidden="true"></div><section id="sheet"></section><div class="ribbon" aria-hidden="true"></div></div><div class="paging"><button id="older">上一页</button><button id="putAway">收好</button><button id="newer">下一页</button></div></dialog><dialog id="pause"><h2>夜巡已暂停</h2><p>回到游戏后继续计时。</p><button id="resume">继续夜巡</button><button id="exitPaused">退出到主页</button></dialog><dialog id="end"><small>四号楼　/　夜间值班记录</small><h2></h2><p></p><div id="nightStats"></div><button id="replay">回放结局</button><button id="review" hidden></button><button id="again">重新夜巡</button><button id="home">返回首页</button><button id="reel" hidden aria-label="跳过结局演出"><span id="footage"><span class="watchman"></span><span class="watchman second"></span><span class="exitDoor"></span><svg><use href="#art-key"/></svg></span><span id="counter"></span><span id="line"></span><small>轻触跳过</small></button>
 </dialog></main><script>const $=id=>document.getElementById(id),game=$('game'),scene=$('scene'),actor=$('actor'),msg=$('msg'),closeBtn=$('closeDoor'),openBtn=$('openDoor'),nextBtn=$('next')
 let ctx,master,bus,noise,mute=false,beat=0,mode='quiet',musicTimer
@@ -710,7 +732,7 @@ $('full').onclick=async()=>{fx();try{if(document.fullscreenElement)await documen
 $('guide').onclick=()=>{fx();$('note').showModal()};$('back').onclick=()=>{fx();$('note').close()}
 let epoch=Date.now()
 setInterval(()=>{$('timer').textContent=new Date(Date.now()-epoch).toISOString().slice(11,19)},500)
-const shuffle=a=>{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let paused=false,blockedAt=0,offset=0
 const gameTime=()=>performance.now()-offset
 function pauseGame(){
@@ -721,7 +743,7 @@ function pauseGame(){
  if(state=='menu'||state=='end'){ctx?.suspend().catch(()=>{});return}
  paused=true;blockedAt=performance.now()
  clearTimeout(musicTimer);ctx?.suspend().catch(()=>{})
- if(state==='inspect'){cancelInspection();status('search','请重新检查刚才的位置')}
+ if(state==='inspect'&&!dangerVisible){cancelInspection();status('search','请重新检查刚才的位置')}
  $('pause').showModal()
 }
 $('pause').oncancel=e=>e.preventDefault()
@@ -811,7 +833,7 @@ function inaccessible(room){return room.sealed||room.done}
 function latchUI(){
  const el=meter
  el.textContent=r.sealed?'已封门':r.locks?'门锁 '+('▰'.repeat(r.locks)+'▱'.repeat(3-r.locks)):'门锁已坏'
- el.dataset.warn=r.locks<2?'yes':'no'
+ el.append(mindLabel);el.dataset.warn=r.locks<2?'yes':'no'
 }
 function wear(){
  if(!r.locks)return
@@ -876,6 +898,7 @@ function armTrap(){
 function saveDoor(e){
  if(state!=='breach'||paused||e?.isPrimary===false)return
  if(gameTime()>=breachEnd){r.breached=true;finish(true);return}
+ if(breachEnd-gameTime()<=300)changeMind(2)
  clearTrap();sealRoom();wear();fx('slam')
  status('closed','已封门　·　请继续夜巡')
 }
@@ -990,6 +1013,63 @@ function arrangeNight(){
  rooms[i].event=event;occupied.push(i)
  }
 }
+let sanity=100,panicCount=0,calmTask=null,mindTimer
+function assignCalm(){
+ const singles=shuffle(rooms.filter(a=>a.kind==='s'&&!a.double))
+ const fake=storyMode||roll(2)?[choose(rooms.filter(a=>a.kind==='f'))]:[]
+ for(const a of [...singles.slice(0,(storyMode?2:1)+roll(2)),...fake]){
+  a.need=2+roll(2)
+  a.crouch='cast/s'+a.student+'-8.webp'
+ }
+}
+function mindUI(){
+ const tier=sanity<15?3:sanity<30?2:sanity<50?1:0
+ game.dataset.dread=tier
+ game.style.setProperty('--veil',((100-sanity)*.0046).toFixed(3))
+ $('sanity43').textContent='理智 '+sanity
+ $('sanity43').style.setProperty('--rem',sanity+'%')
+}
+function changeMind(delta){
+ const was=sanity
+ sanity=Math.max(0,Math.min(100,sanity+delta));mindUI()
+ if(was===sanity)return
+ const el=$('change43')
+ clearTimeout(mindTimer)
+ el.textContent='理智 '+(sanity>was?'＋':'−')+Math.abs(was-sanity)
+ el.style.color=sanity>was?'#b8e7ce':'#ffad94'
+ el.hidden=false;mindTimer=setTimeout(()=>el.hidden=true,1600)
+}
+function resetMind(){
+ sanity=100;panicCount=0;clearTimeout(mindTimer);$('change43').hidden=true;mindUI()
+}
+function pressure(ms,n){
+ if(ms<1000){
+ const high=n<4?13:8
+ return -Math.round(high-(high-4)*Math.max(0,ms-250)/750)
+ }
+ if(ms<1500)return -Math.ceil((1500-ms)*3/500)
+ return ms>1800?3:0
+}
+function assessDoor(left){
+ if(r.mindDone||r.loop||!['g','f'].includes(r.kind)&&!r.double)return
+ r.mindDone=true
+ // Reward only the last 300 ms of a live attack. No stacking on scripted rescues.
+ const attacking=state==='attack'
+ const edge=attacking&&left>0&&left<=300
+ if(r.double){if(edge)changeMind(2);return}
+ const elapsed=attacking?(r.kind==='f'?2000-Math.min(1000,left):r.duration-left):
+   state==='inspect'?0:state==='calm'?500:Math.min(1000,Math.max(0,gameTime()-r.walkStart))
+ const delta=pressure(elapsed,panicCount)
+ if(elapsed<1000)panicCount++
+ changeMind(edge?Math.max(0,delta)+2:delta)
+}
+function endCalm(){
+ calmTask=null;$('calm43').hidden=true;openBtn.hidden=false
+}
+$('calm43').onclick=()=>{
+ if(!paused&&state==='calm'&&calmTask)calmTask()
+}
+
 function scoreDoor(ms){
  if(ms<=0||r.scored||r.loop||ms>500&&r.span-ms<1000)return
  r.scored=true
@@ -1083,14 +1163,16 @@ function enterFloor(){
 }
 $('flight').onclick=enterFloor
 function endingFor(dead){
+ if(sanity<=0)return 'drift'
  if(dead)return 'lost'
  if(saved<targetCount())return 'short'
  if(storyMode&&perfect*3>=rooms.length)return 'zero'
  if(storyMode&&found.length===5)return 'other'
  return saved===total?'all':'dawn'
 }
-const titles={lost:'夜巡中断',short:'失职',dawn:'天亮之前',all:'一个都没少',other:'多出来的一个人',zero:'第零号宿管'}
+const titles={drift:'迷失',lost:'夜巡中断',short:'失职',dawn:'天亮之前',all:'一个都没少',other:'多出来的一个人',zero:'第零号宿管'}
 const reels={
+ drift:['你往楼下跑了很久。','拐过楼梯，又是 401 室。','门里传出你的声音。「老师，我们寝室好像多了一个人。」'],
  lost:['画面停在最后一扇门前。','值班室的电话一直在响。','没有人接。'],
  short:['天亮了，楼门口还站着几个学生。','他们在等没下楼的舍友。','交班簿上，几个名字依旧空着。'],
  dawn:['楼道里的灯一盏接一盏亮了。','你把最后一个学生送到门口。','天快亮了，楼上终于安静下来。'],
@@ -1114,7 +1196,7 @@ function playReel(code){
  $('counter').textContent=(code==='zero'?'CAM 00':'CAM 04')+'　  0'+(frame+1)+' / 03'
  if(code==='zero'&&frame===2){music('off');woodTap()}
  if(code==='zero'&&frame===0)for(const d of [.9,2.17])tone(108,44,.28,.19,'sine',d)
- if(code==='lost'&&frame===1)for(const d of [0,.2,.4])tone(849,815,.18,.06,'sine',d)
+ if((code==='lost'||code==='drift')&&frame===1)for(const d of [0,.2,.4])tone(849,815,.18,.06,'sine',d)
  if(frame<2)endingTimer=setTimeout(()=>cut(frame+1),2600)
  else endingTimer=setTimeout(stopReel,3300)
  }
@@ -1140,14 +1222,14 @@ function pickupUI(key){
  $('take').hidden=false
  takeTimer=setTimeout(()=>$('take').hidden=true,1350)
 }
-const meter=$('lockMeter')
+const meter=$('lockMeter'),mindLabel=$('sanity43')
 function status(s,message){
  ask.hidden=s!=='closed'||r.done||r.visited||r.asked
  ask.disabled=ask.hidden
  state=s;if(s!=="search")aiming=false;equipment();refreshLedger();msg.textContent=message;msg.classList.toggle('walking',s==='walk')
  openBtn.disabled=s!='closed'||inaccessible(r)
  $('openLabel').textContent=r.sealed?'已封门':'开门'
- closeBtn.disabled=!['search','inspect','walk','warning','attack','clear'].includes(s)
+ closeBtn.disabled=!['search','inspect','walk','calm','warning','attack','clear'].includes(s)
  nextBtn.disabled=!['closed','clear'].includes(s)
  nextBtn.firstElementChild.nextElementSibling.textContent=index===rooms.length-1?'交班':downstairs()?'下楼':'下一间'
  $('hud').textContent=(r.number)+' 室　'+(4+r.layout*2)+' 人间　｜　获救 '+saved+' / '+total
@@ -1161,14 +1243,14 @@ function status(s,message){
  if(s==='closed'&&!r.locks&&!r.done)msg.textContent='门锁已坏，开门后无法关上。'
  scene.querySelectorAll('button').forEach(b=>b.disabled=s!=='search'&&!(s==='clear'&&b.className==='pickFloor'))
 }
-const beastNames=['三声客','百眼童','噬心花','倒行者','渊瞳','人蜈','捧面人','浮魂','纵口','长臂客','人面树','叠面']
+const beastNames=['三声客','百眼童','噬心花','倒行者','渊瞳','人蜈','捧面人','浮魂','纵口','长臂客','人面树','叠面','裂面纸人','倒面新娘','帐中人','画皮','水祟','听筒蛛','辘轳首','无面客','鸦天狗','络新妇','笔仙','回身女','雨衣客','谢幕小丑']
 const mimicNames=['折颈','千眼','反骨','花口']
 const names=['陈杰','林小梅','徐磊','何静','张涛','方敏','李鹏','周芸']
 const pick=n=>shuffle(Array.from({length:n},(_,i)=>i))
 let historyCast={}
 try{historyCast=JSON.parse(localStorage.getItem('night.cast.3')||'{}')||{}}catch{}
 const cache=new Map()
-const frameInfo={"cast/s0-0.webp":["student0",0,11852],"cast/s0-1.webp":["student0",11852,13200],"cast/s0-2.webp":["student0",25052,13092],"cast/s0-3.webp":["student0",38144,10198],"cast/s0-4.webp":["student0",48342,10502],"cast/s0-5.webp":["student0",58844,8900],"cast/s0-8.webp":["student0",67744,13164],"cast/s0-9.webp":["student0",80908,13082],"cast/s0-10.webp":["student0",93990,14334],"cast/s0-11.webp":["student0",108324,10310],"cast/s0-12.webp":["student0",118634,9836],"cast/s0-13.webp":["student0",128470,9780],"cast/d0-0.webp":["form0",0,19524],"cast/d1-0.webp":["form0",19524,39980],"cast/d2-0.webp":["form0",59504,34466],"cast/d3-0.webp":["form0",93970,36856],"cast/under-0.webp":["still0",0,56188],"cast/quilt-0.webp":["still0",56188,43132],"cast/s1-0.webp":["student1",0,12058],"cast/s1-1.webp":["student1",12058,14192],"cast/s1-2.webp":["student1",26250,11132],"cast/s1-3.webp":["student1",37382,10732],"cast/s1-4.webp":["student1",48114,10402],"cast/s1-5.webp":["student1",58516,11538],"cast/s1-8.webp":["student1",70054,12980],"cast/s1-9.webp":["student1",83034,15454],"cast/s1-10.webp":["student1",98488,14882],"cast/s1-11.webp":["student1",113370,11262],"cast/s1-12.webp":["student1",124632,10802],"cast/s1-13.webp":["student1",135434,11514],"cast/d0-1.webp":["form1",0,22662],"cast/d1-1.webp":["form1",22662,38232],"cast/d2-1.webp":["form1",60894,44526],"cast/d3-1.webp":["form1",105420,40230],"cast/under-1.webp":["still1",0,58620],"cast/quilt-1.webp":["still1",58620,42988],"cast/s2-0.webp":["student2",0,11610],"cast/s2-1.webp":["student2",11610,14082],"cast/s2-2.webp":["student2",25692,12404],"cast/s2-3.webp":["student2",38096,10486],"cast/s2-4.webp":["student2",48582,9796],"cast/s2-5.webp":["student2",58378,8862],"cast/s2-8.webp":["student2",67240,11390],"cast/s2-9.webp":["student2",78630,14290],"cast/s2-10.webp":["student2",92920,13264],"cast/s2-11.webp":["student2",106184,10006],"cast/s2-12.webp":["student2",116190,10286],"cast/s2-13.webp":["student2",126476,11896],"cast/d0-2.webp":["form2",0,19678],"cast/d1-2.webp":["form2",19678,40600],"cast/d2-2.webp":["form2",60278,40700],"cast/d3-2.webp":["form2",100978,38644],"cast/under-2.webp":["still2",0,56158],"cast/quilt-2.webp":["still2",56158,42654],"cast/s3-0.webp":["student3",0,12072],"cast/s3-1.webp":["student3",12072,13190],"cast/s3-2.webp":["student3",25262,12376],"cast/s3-3.webp":["student3",37638,11590],"cast/s3-4.webp":["student3",49228,11096],"cast/s3-5.webp":["student3",60324,10354],"cast/s3-8.webp":["student3",70678,12208],"cast/s3-9.webp":["student3",82886,16014],"cast/s3-10.webp":["student3",98900,16124],"cast/s3-11.webp":["student3",115024,11338],"cast/s3-12.webp":["student3",126362,12860],"cast/s3-13.webp":["student3",139222,13564],"cast/d0-3.webp":["form3",0,24032],"cast/d1-3.webp":["form3",24032,39230],"cast/d2-3.webp":["form3",63262,39114],"cast/d3-3.webp":["form3",102376,38742],"cast/under-3.webp":["still3",0,57594],"cast/quilt-3.webp":["still3",57594,45696],"cast/s4-0.webp":["student4",0,8846],"cast/s4-1.webp":["student4",8846,10248],"cast/s4-2.webp":["student4",19094,13864],"cast/s4-3.webp":["student4",32958,10280],"cast/s4-4.webp":["student4",43238,10490],"cast/s4-5.webp":["student4",53728,10876],"cast/s4-8.webp":["student4",64604,9328],"cast/s4-9.webp":["student4",73932,11408],"cast/s4-10.webp":["student4",85340,12976],"cast/s4-11.webp":["student4",98316,12028],"cast/s4-12.webp":["student4",110344,10156],"cast/s4-13.webp":["student4",120500,11644],"cast/d0-4.webp":["form4",0,18482],"cast/d1-4.webp":["form4",18482,39956],"cast/d2-4.webp":["form4",58438,36770],"cast/d3-4.webp":["form4",95208,37078],"cast/under-4.webp":["still4",0,56128],"cast/quilt-4.webp":["still4",56128,42144],"cast/s5-0.webp":["student5",0,11130],"cast/s5-1.webp":["student5",11130,14056],"cast/s5-2.webp":["student5",25186,15656],"cast/s5-3.webp":["student5",40842,13224],"cast/s5-4.webp":["student5",54066,12974],"cast/s5-5.webp":["student5",67040,12660],"cast/s5-8.webp":["student5",79700,11226],"cast/s5-9.webp":["student5",90926,14630],"cast/s5-10.webp":["student5",105556,14686],"cast/s5-11.webp":["student5",120242,12582],"cast/s5-12.webp":["student5",132824,12780],"cast/s5-13.webp":["student5",145604,12122],"cast/d0-5.webp":["form5",0,21794],"cast/d1-5.webp":["form5",21794,37938],"cast/d2-5.webp":["form5",59732,44458],"cast/d3-5.webp":["form5",104190,37334],"cast/under-5.webp":["still5",0,55768],"cast/quilt-5.webp":["still5",55768,44666],"cast/s6-0.webp":["student6",0,14740],"cast/s6-1.webp":["student6",14740,14424],"cast/s6-2.webp":["student6",29164,16346],"cast/s6-3.webp":["student6",45510,12424],"cast/s6-4.webp":["student6",57934,12426],"cast/s6-5.webp":["student6",70360,12228],"cast/s6-8.webp":["student6",82588,13422],"cast/s6-9.webp":["student6",96010,15364],"cast/s6-10.webp":["student6",111374,13568],"cast/s6-11.webp":["student6",124942,12056],"cast/s6-12.webp":["student6",136998,11942],"cast/s6-13.webp":["student6",148940,13516],"cast/d0-6.webp":["form6",0,22526],"cast/d1-6.webp":["form6",22526,48442],"cast/d2-6.webp":["form6",70968,49522],"cast/d3-6.webp":["form6",120490,42154],"cast/under-6.webp":["still6",0,59420],"cast/quilt-6.webp":["still6",59420,44772],"cast/s7-0.webp":["student7",0,8832],"cast/s7-1.webp":["student7",8832,10798],"cast/s7-2.webp":["student7",19630,11384],"cast/s7-3.webp":["student7",31014,9430],"cast/s7-4.webp":["student7",40444,10496],"cast/s7-5.webp":["student7",50940,10040],"cast/s7-8.webp":["student7",60980,8456],"cast/s7-9.webp":["student7",69436,12232],"cast/s7-10.webp":["student7",81668,11032],"cast/s7-11.webp":["student7",92700,9992],"cast/s7-12.webp":["student7",102692,11322],"cast/s7-13.webp":["student7",114014,11202],"cast/d0-7.webp":["form7",0,22162],"cast/d1-7.webp":["form7",22162,44896],"cast/d2-7.webp":["form7",67058,44758],"cast/d3-7.webp":["form7",111816,42596],"cast/under-7.webp":["still7",0,55252],"cast/quilt-7.webp":["still7",55252,43704],"cast/b0-0.webp":["shadow0",0,35342],"cast/b0-1.webp":["shadow0",35342,57776],"cast/b0-2.webp":["shadow1",0,38510],"cast/b0-3.webp":["shadow1",38510,58516],"cast/b0-4.webp":["shadow2",0,30920],"cast/b0-5.webp":["shadow2",30920,58092],"cast/b0-6.webp":["shadow3",0,33072],"cast/b0-7.webp":["shadow3",33072,54578],"cast/b1-0.webp":["shadow4",0,47714],"cast/b1-1.webp":["shadow4",47714,78608],"cast/b1-2.webp":["shadow5",0,46942],"cast/b1-3.webp":["shadow5",46942,63120],"cast/b1-4.webp":["shadow6",0,46898],"cast/b1-5.webp":["shadow6",46898,81772],"cast/b1-6.webp":["shadow7",0,49130],"cast/b1-7.webp":["shadow7",49130,73226],"cast/b2-0.webp":["shadow8",0,23938],"cast/b2-1.webp":["shadow8",23938,53860],"cast/b2-2.webp":["shadow9",0,32592],"cast/b2-3.webp":["shadow9",32592,51014],"cast/b2-4.webp":["shadow10",0,31666],"cast/b2-5.webp":["shadow10",31666,56786],"cast/b2-6.webp":["shadow11",0,37760],"cast/b2-7.webp":["shadow11",37760,51482]}
+const frameInfo={"cast/s0-0.webp":["student0",0,11852],"cast/s0-1.webp":["student0",11852,13200],"cast/s0-2.webp":["student0",25052,13092],"cast/s0-3.webp":["student0",38144,10198],"cast/s0-4.webp":["student0",48342,10502],"cast/s0-5.webp":["student0",58844,8900],"cast/s0-8.webp":["student0",67744,13164],"cast/s0-9.webp":["student0",80908,13082],"cast/s0-10.webp":["student0",93990,14334],"cast/s0-11.webp":["student0",108324,10310],"cast/s0-12.webp":["student0",118634,9836],"cast/s0-13.webp":["student0",128470,9780],"cast/d0-0.webp":["form0",0,19524],"cast/d1-0.webp":["form0",19524,39980],"cast/d2-0.webp":["form0",59504,34466],"cast/d3-0.webp":["form0",93970,36856],"cast/under-0.webp":["still0",0,56188],"cast/quilt-0.webp":["still0",56188,43132],"cast/s1-0.webp":["student1",0,12058],"cast/s1-1.webp":["student1",12058,14192],"cast/s1-2.webp":["student1",26250,11132],"cast/s1-3.webp":["student1",37382,10732],"cast/s1-4.webp":["student1",48114,10402],"cast/s1-5.webp":["student1",58516,11538],"cast/s1-8.webp":["student1",70054,12980],"cast/s1-9.webp":["student1",83034,15454],"cast/s1-10.webp":["student1",98488,14882],"cast/s1-11.webp":["student1",113370,11262],"cast/s1-12.webp":["student1",124632,10802],"cast/s1-13.webp":["student1",135434,11514],"cast/d0-1.webp":["form1",0,22662],"cast/d1-1.webp":["form1",22662,38232],"cast/d2-1.webp":["form1",60894,44526],"cast/d3-1.webp":["form1",105420,40230],"cast/under-1.webp":["still1",0,58620],"cast/quilt-1.webp":["still1",58620,42988],"cast/s2-0.webp":["student2",0,11610],"cast/s2-1.webp":["student2",11610,14082],"cast/s2-2.webp":["student2",25692,12404],"cast/s2-3.webp":["student2",38096,10486],"cast/s2-4.webp":["student2",48582,9796],"cast/s2-5.webp":["student2",58378,8862],"cast/s2-8.webp":["student2",67240,11390],"cast/s2-9.webp":["student2",78630,14290],"cast/s2-10.webp":["student2",92920,13264],"cast/s2-11.webp":["student2",106184,10006],"cast/s2-12.webp":["student2",116190,10286],"cast/s2-13.webp":["student2",126476,11896],"cast/d0-2.webp":["form2",0,19678],"cast/d1-2.webp":["form2",19678,40600],"cast/d2-2.webp":["form2",60278,40700],"cast/d3-2.webp":["form2",100978,38644],"cast/under-2.webp":["still2",0,56158],"cast/quilt-2.webp":["still2",56158,42654],"cast/s3-0.webp":["student3",0,12072],"cast/s3-1.webp":["student3",12072,13190],"cast/s3-2.webp":["student3",25262,12376],"cast/s3-3.webp":["student3",37638,11590],"cast/s3-4.webp":["student3",49228,11096],"cast/s3-5.webp":["student3",60324,10354],"cast/s3-8.webp":["student3",70678,12208],"cast/s3-9.webp":["student3",82886,16014],"cast/s3-10.webp":["student3",98900,16124],"cast/s3-11.webp":["student3",115024,11338],"cast/s3-12.webp":["student3",126362,12860],"cast/s3-13.webp":["student3",139222,13564],"cast/d0-3.webp":["form3",0,24032],"cast/d1-3.webp":["form3",24032,39230],"cast/d2-3.webp":["form3",63262,39114],"cast/d3-3.webp":["form3",102376,38742],"cast/under-3.webp":["still3",0,57594],"cast/quilt-3.webp":["still3",57594,45696],"cast/s4-0.webp":["student4",0,8846],"cast/s4-1.webp":["student4",8846,10248],"cast/s4-2.webp":["student4",19094,13864],"cast/s4-3.webp":["student4",32958,10280],"cast/s4-4.webp":["student4",43238,10490],"cast/s4-5.webp":["student4",53728,10876],"cast/s4-8.webp":["student4",64604,9328],"cast/s4-9.webp":["student4",73932,11408],"cast/s4-10.webp":["student4",85340,12976],"cast/s4-11.webp":["student4",98316,12028],"cast/s4-12.webp":["student4",110344,10156],"cast/s4-13.webp":["student4",120500,11644],"cast/d0-4.webp":["form4",0,18482],"cast/d1-4.webp":["form4",18482,39956],"cast/d2-4.webp":["form4",58438,36770],"cast/d3-4.webp":["form4",95208,37078],"cast/under-4.webp":["still4",0,56128],"cast/quilt-4.webp":["still4",56128,42144],"cast/s5-0.webp":["student5",0,11130],"cast/s5-1.webp":["student5",11130,14056],"cast/s5-2.webp":["student5",25186,15656],"cast/s5-3.webp":["student5",40842,13224],"cast/s5-4.webp":["student5",54066,12974],"cast/s5-5.webp":["student5",67040,12660],"cast/s5-8.webp":["student5",79700,11226],"cast/s5-9.webp":["student5",90926,14630],"cast/s5-10.webp":["student5",105556,14686],"cast/s5-11.webp":["student5",120242,12582],"cast/s5-12.webp":["student5",132824,12780],"cast/s5-13.webp":["student5",145604,12122],"cast/d0-5.webp":["form5",0,21794],"cast/d1-5.webp":["form5",21794,37938],"cast/d2-5.webp":["form5",59732,44458],"cast/d3-5.webp":["form5",104190,37334],"cast/under-5.webp":["still5",0,55768],"cast/quilt-5.webp":["still5",55768,44666],"cast/s6-0.webp":["student6",0,14740],"cast/s6-1.webp":["student6",14740,14424],"cast/s6-2.webp":["student6",29164,16346],"cast/s6-3.webp":["student6",45510,12424],"cast/s6-4.webp":["student6",57934,12426],"cast/s6-5.webp":["student6",70360,12228],"cast/s6-8.webp":["student6",82588,13422],"cast/s6-9.webp":["student6",96010,15364],"cast/s6-10.webp":["student6",111374,13568],"cast/s6-11.webp":["student6",124942,12056],"cast/s6-12.webp":["student6",136998,11942],"cast/s6-13.webp":["student6",148940,13516],"cast/d0-6.webp":["form6",0,22526],"cast/d1-6.webp":["form6",22526,48442],"cast/d2-6.webp":["form6",70968,49522],"cast/d3-6.webp":["form6",120490,42154],"cast/under-6.webp":["still6",0,59420],"cast/quilt-6.webp":["still6",59420,44772],"cast/s7-0.webp":["student7",0,8832],"cast/s7-1.webp":["student7",8832,10798],"cast/s7-2.webp":["student7",19630,11384],"cast/s7-3.webp":["student7",31014,9430],"cast/s7-4.webp":["student7",40444,10496],"cast/s7-5.webp":["student7",50940,10040],"cast/s7-8.webp":["student7",60980,8456],"cast/s7-9.webp":["student7",69436,12232],"cast/s7-10.webp":["student7",81668,11032],"cast/s7-11.webp":["student7",92700,9992],"cast/s7-12.webp":["student7",102692,11322],"cast/s7-13.webp":["student7",114014,11202],"cast/d0-7.webp":["form7",0,22162],"cast/d1-7.webp":["form7",22162,44896],"cast/d2-7.webp":["form7",67058,44758],"cast/d3-7.webp":["form7",111816,42596],"cast/under-7.webp":["still7",0,55252],"cast/quilt-7.webp":["still7",55252,43704],"cast/b0-0.webp":["shadow0",0,35342],"cast/b0-1.webp":["shadow0",35342,57776],"cast/b0-2.webp":["shadow1",0,38510],"cast/b0-3.webp":["shadow1",38510,58516],"cast/b0-4.webp":["shadow2",0,30920],"cast/b0-5.webp":["shadow2",30920,58092],"cast/b0-6.webp":["shadow3",0,33072],"cast/b0-7.webp":["shadow3",33072,54578],"cast/b1-0.webp":["shadow4",0,47714],"cast/b1-1.webp":["shadow4",47714,78608],"cast/b1-2.webp":["shadow5",0,46942],"cast/b1-3.webp":["shadow5",46942,63120],"cast/b1-4.webp":["shadow6",0,46898],"cast/b1-5.webp":["shadow6",46898,81772],"cast/b1-6.webp":["shadow7",0,49130],"cast/b1-7.webp":["shadow7",49130,73226],"cast/b2-0.webp":["shadow8",0,23938],"cast/b2-1.webp":["shadow8",23938,53860],"cast/b2-2.webp":["shadow9",0,32592],"cast/b2-3.webp":["shadow9",32592,51014],"cast/b2-4.webp":["shadow10",0,31666],"cast/b2-5.webp":["shadow10",31666,56786],"cast/b2-6.webp":["shadow11",0,37760],"cast/b2-7.webp":["shadow11",37760,51482],"cast/b3-0.webp":["shadow12",0,27194],"cast/b3-1.webp":["shadow12",27194,44950],"cast/b3-2.webp":["shadow13",0,28028],"cast/b3-3.webp":["shadow13",28028,62824],"cast/b3-4.webp":["shadow14",0,60814],"cast/b3-5.webp":["shadow14",60814,75332],"cast/b3-6.webp":["shadow15",0,41662],"cast/b3-7.webp":["shadow15",41662,50670],"cast/b4-0.webp":["shadow16",0,50178],"cast/b4-1.webp":["shadow16",50178,63994],"cast/b4-2.webp":["shadow17",0,83184],"cast/b4-3.webp":["shadow17",83184,65986],"cast/b4-4.webp":["shadow18",0,38682],"cast/b4-5.webp":["shadow18",38682,57598],"cast/b4-6.webp":["shadow19",0,32512],"cast/b4-7.webp":["shadow19",32512,50884],"cast/b5-0.webp":["shadow20",0,54916],"cast/b5-1.webp":["shadow20",54916,70838],"cast/b5-2.webp":["shadow21",0,70806],"cast/b5-3.webp":["shadow21",70806,59578],"cast/b5-4.webp":["shadow22",0,38060],"cast/b5-5.webp":["shadow22",38060,46632],"cast/b5-6.webp":["shadow23",0,40040],"cast/b5-7.webp":["shadow23",40040,43474],"cast/b6-0.webp":["shadow24",0,31064],"cast/b6-1.webp":["shadow24",31064,46792],"cast/b6-2.webp":["shadow25",0,26436],"cast/b6-3.webp":["shadow25",26436,42404]}
 const packs=new Map(),pictures=new Map()
 const picture=src=>pictures.get(src)||src
 async function unpack(src){
@@ -1205,13 +1287,13 @@ function preload(src){
  cache.set(src,ready);return ready
 }
 function castRooms(){
- const students=pick(8),beasts=pick(12),fakes=pick(4)
+ const students=pick(8),beasts=beastNames.map((_,id)=>({id,key:Math.random()**(id===25?2:1)})).sort((a,b)=>a.key-b.key).map(a=>a.id),fakes=pick(4)
  const ghosts=shuffle(rooms.filter(a=>a.kind==='g'))
  const routes=shuffle(['spider','feint','blink']).slice(0,Math.random()<.55?1:2)
  ghosts.forEach((room,i)=>room.route=routes[i]||'normal')
  // Reserve a crawling silhouette before drawing the other unique monsters.
  const spider=ghosts.find(a=>a.route==='spider')
- const crawler=spider?beasts.splice(beasts.findIndex(id=>[1,3,5,9].includes(id)),1)[0]:null
+ const crawler=spider?beasts.splice(beasts.length-1-beasts.slice().reverse().findIndex(id=>[1,3,5,9,17,21,23].includes(id)),1)[0]:null
  const savedChoices=students.slice(0,total)
  if(total<students.length&&savedChoices.every(id=>historyCast.ids?.includes(id)))[students[0],students[total]]=[students[total],students[0]]
  historyCast.ids=students.slice(0,total)
@@ -1244,11 +1326,15 @@ function castRooms(){
  try{localStorage.setItem('night.cast.3',JSON.stringify(historyCast))}catch{}
 }
 // Roll once for the entire patrol. Keep the original room and rescue totals.
-function rollSecrets(){
+function secretCounts(){
+ if(!storyMode)return {walls:1,pairs:1}
  const draw=Math.random()
  let walls=1,pairs=1
  if(draw<.30){walls++;pairs++}
  else if(draw<.60){if(roll(2))walls++;else pairs++}
+ return {walls,pairs}
+}
+function rollSecrets({walls,pairs}){
  const possibles=shuffle(rooms.filter(a=>a.kind==='g')).sort((a,b)=>Number(b.route==='normal')-Number(a.route==='normal'))
  for(const ghost of possibles.slice(0,walls)){
   ghost.loop=true;ghost.name='鬼打墙';ghost.far='cast/b2-6.webp'
@@ -1264,7 +1350,7 @@ function prepare(room){
  const kind=views[room.spots[room.target][0].at(-1)]
  if(kind!=='locker')preload('cast/'+kind+'-'+room.student+'.webp')
  }
- const imgs=[...(room.frames||[]),room.far,room.attack].filter(Boolean)
+ const imgs=[...(room.frames||[]),room.far,room.attack,room.crouch].filter(Boolean)
  room.ready=Promise.all(imgs.map(preload))
 }
 
@@ -1471,7 +1557,7 @@ function start(full=false,planned=false){
  $('review').hidden=true
  if(!planned)planRooms(full)
  stopReel();$('flight').hidden=true;clearTimeout(interlude);audio();music('quiet');fx('next');$('end').close();epoch=Date.now()
- game.className='playing';$('play').hidden=false;arrive(true)
+ resetMind();game.className='playing';$('play').hidden=false;arrive(true)
 }
 function planRooms(full){
  storyMode=full;distribute()
@@ -1482,15 +1568,16 @@ function planRooms(full){
  if(layouts.at(-1)===six[0])six.reverse()
  layouts.push(...six)
  }
- const options=[[3,2],[3,3],[3,4],[4,2]]
- // Keep the original proportions for each twelve rooms, then shuffle the whole route.
- let pool=''
+ // Keep the previous student odds (3:1 for 3 vs 4 per twelve rooms).
+ const counts=secretCounts()
+ const blocks=size/12
  total=0
- for(let n=0;n<size;n+=12){
- const [students,empty]=options[Math.floor(Math.random()*options.length)]
- total+=students
- pool+='s'.repeat(students)+'e'.repeat(empty)+'g'.repeat(10-students-empty)+'ff'
- }
+ for(let i=0;i<blocks;i++)total+=roll(4)===3?4:3
+ total=Math.max(total,counts.pairs+2)
+ const mimics=blocks*2,minimum=blocks*4,maxWalls=counts.walls
+ // Reserve enough ordinary encounters even when both wall events occur.
+ const empty=Math.min((full?2:0)+roll(2),size-total-mimics-maxWalls-minimum)
+ const pool='s'.repeat(total)+'e'.repeat(empty)+'g'.repeat(size-total-mimics-empty)+'f'.repeat(mimics)
  let draw
  for(let tries=0;tries<80;tries++){
  draw=shuffle([...pool])
@@ -1508,9 +1595,10 @@ function planRooms(full){
  })
  const vacant=shuffle(rooms.filter(a=>a.kind==='e'))
  for(const room of vacant.slice(0,Math.ceil(vacant.length/2)))room.draftAt=1+Math.floor(Math.random()*(room.spots.length-1))
- rooms.forEach(assignReply);castRooms();rollSecrets();supply();arrangeNight();index=0;saved=0
+ rooms.forEach(assignReply);castRooms();rollSecrets(counts);assignCalm();supply();arrangeNight();index=0;saved=0
 }
 function arrive(first=false){
+ endCalm()
  clearAward()
  leaveDoor()
  stopKnocking()
@@ -1534,7 +1622,7 @@ function markers(){
  })
 }
 openBtn.onclick=()=>{
- if(state!='closed'||inaccessible(r))return
+ if(paused||state!='closed'||inaccessible(r))return
  leaveDoor()
  if(!r.sceneReady){
  const here=r
@@ -1595,6 +1683,7 @@ function expressionCue(view){
 }
 let dangerVisible=false,inspectId=0,actionTimer,exitTimer,soundTimer
 function cancelInspection(){
+ endCalm()
  $('echoActor').style.display='none'
  dangerVisible=false;inspectId++;clearTimeout(actionTimer);clearTimeout(exitTimer);clearTimeout(soundTimer)
  draftLayer?.remove();draftLayer=null
@@ -1642,13 +1731,15 @@ async function inspect(i){
  if(id!==inspectId)return
  if(i===r.slot)msg.textContent='摸到了一样东西。';else if(scrap)msg.textContent='有张旧纸。';else if(occupied)msg.textContent='有动静……';else msg.textContent=k=='床'?'床底没人。':k=='柜'?'柜子里没人。':'被子里没人。'
  },865)
- exitTimer=setTimeout(()=>{
+ exitTimer=setTimeout(function leaveView(){
  if(id!==inspectId)return
+ if(paused){exitTimer=setTimeout(leaveView,100);return}
  detail.classList.add('returning')
  scene.getAnimations().forEach(a=>a.cancel())
  scene.animate([{scale:'1.18'},{scale:'1'}],{duration:320,easing:'ease-out'})
- exitTimer=setTimeout(()=>{
+ exitTimer=setTimeout(function finishView(){
  if(id!==inspectId)return
+ if(paused){exitTimer=setTimeout(finishView,100);return}
  detail.hidden=true;detail.className=''
  resolveSpot(i,spot)
  },230)
@@ -1706,7 +1797,7 @@ function resolveSpot(i,spot){
  if(dangerVisible||r.kind==='g')r.revealed=true
  const mimic=r.kind=='f',turn=1000,grace=1000,freeze=mimic&&bag.lamp?1000:0
  let t0=gameTime(),ghost=r.kind=='g',last=-1,period=ghost?r.duration:mimic?turn+freeze+grace:2000
- r.span=period;deadline=t0+period
+ r.walkStart=t0;r.span=period;deadline=t0+period
  if(ghost&&!r.loop)alarm();else if(!ghost){music('warm');status('walk','有人走出来了……')}
  const side=xx<.5?-1:1
 
@@ -1841,7 +1932,7 @@ function resolveSpot(i,spot){
  const ease=(a,b)=>{const t=ramp(a,b);return t*t*(3-2*t)}
  const hit=(at,fn)=>{if(q>=at&&!fired.has(at)){fired.add(at);if(q-at<.1)fn()}}
  const sound=(f,end,d,v,wave='noise')=>tone(f,end,d,v,wave,0,bus)
- let x=sx,y=stride(0).foot,size=(depth-horizon)*([1,3,5,9].includes(r.form)?.76:1)
+ let x=sx,y=stride(0).foot,size=(depth-horizon)*([1,3,5,9,17,21,23].includes(r.form)?.76:1)
  let roll=0,dark=0,shade=.86,alpha=1,near=0,cut=.69
  const ground=depth+(stride(0).foot-depth)*(1-ease(0,.23))
  if(r.route==='spider'){
@@ -1896,11 +1987,39 @@ function resolveSpot(i,spot){
  scene.style.setProperty('--dim',dark.toFixed(3))
  actor.classList.toggle('grounded',!close&&r.route==='spider'&&q>.21)
  }
+ let comforted=false
+ function cower(){
+  let remaining=r.need
+  const pose=stride(2),here=r
+  function drawCrouch(){
+   const box=scene.getBoundingClientRect()
+   show(here.crouch,box.x+pose.x*box.width,box.y+pose.foot*box.height,box.height*(pose.foot-horizon)*.59,0,.9)
+   actor.classList.add('grounded')
+  }
+  status('calm','「我……走不动了。」')
+  drawCrouch();tone(128,64,.36,.08,'sine')
+  openBtn.hidden=true;$('calm43').hidden=false
+  const update=()=>$('calm43').textContent='安抚 '+(here.need-remaining)+'/'+here.need
+  update()
+  calmTask=()=>{
+   if(r!==here||remaining<=0)return
+   remaining--;update()
+   tone(remaining?352:528,remaining?396:660,.21,.055,'sine')
+   if(!reduced())actor.animate([{translate:'0 1px'},{translate:'0 -4px'},{translate:'0 0'}],{duration:210})
+   if(remaining){msg.textContent=remaining===1?'「别丢下我。」':'「我害怕……」';return}
+   endCalm();comforted=true;last=-1
+   t0=gameTime()-500;deadline=t0+period;r.walkStart=t0
+   status('walk','「我跟你走。」')
+   tick=requestAnimationFrame(move)
+  }
+ }
+
  let lastWidth,lastHeight
  function move(now){
  if(paused){tick=requestAnimationFrame(move);return}
  const t=Math.max(0,now-offset-t0),p=Math.min(1,t/period),w=innerWidth,h=innerHeight
  const box=scene.getBoundingClientRect(),sx=box.x+box.width*stride(0).x
+ if(r.need&&!comforted&&t>=500){cower();return}
  if(mimic&&t>=turn&&state!='attack'){
  alarm()
  if(freeze){
@@ -1917,8 +2036,8 @@ function resolveSpot(i,spot){
  const q=ghost?p:Math.max(0,Math.min(1,(t-turn-freeze)/grace))
  if(ghost&&r.route!=='normal')special(q,box,sx)
  else{
- const type=ghost?r.form:12+r.form
- const pivot=[.46,.54,.52,.57,.6,.57,.5,.6,.45,.6,.55,.45][type]||0
+ const type=ghost?(r.form<12?r.form:r.form+4):12+r.form
+ const pivot=[.46,.54,.52,.57,.6,.57,.5,.6,.45,.6,.55,.45,0,0,0,0,.55,.57,.51,.56,.5,.54,.55,.56,.48,.53,.49,.52,.57,.54][type]||0
  const near=!ghost||q>=pivot
  const u=near?(q-pivot)/(1-pivot):q/pivot
  let progress=near?u*u:u
@@ -1938,6 +2057,20 @@ function resolveSpot(i,spot){
  case 9:drop=.045*Math.sin(q*26);tilt=5*Math.sin(q*19);break
  case 10:tilt=side*Math.cos(q*9)*11*(1-q);break
  case 11:progress=Math.floor(u*4)/4;light=1.08-.33*Math.sin(q*21);break
+ case 16:progress=Math.floor(u*6)/6;tilt=(steps%2?5:-5)*(1-q);break
+ case 17:tilt=side*(near?-8:3)*(1-q);drop=.015*Math.sin(q*12);break
+ case 18:drop=-.10*Math.sin(q*Math.PI);tilt=side*6*(1-q);break
+ case 19:tilt=side*(near?-9:12)*(1-q);light=.7+.3*q;break
+ case 20:drop=.045*Math.sin(q*12);tilt=10*Math.cos(q*10)*(1-q);break
+ case 21:drop=.028*Math.abs(Math.sin(q*24));x+=side*box.width*.06*Math.sin(q*17)*(1-q);break
+ case 22:tilt=side*17*Math.sin(8*q)*(1-q);x+=box.width*.075*Math.sin(9*q)*(1-q);break
+ case 23:progress=u<.26?u*.18:.047+.953*((u-.26)/.74)**1.35;light=near?1:.7;break
+ case 24:drop=-.13*Math.sin(Math.PI*q);tilt=side*13*(1-q);break
+ case 25:x+=box.width*.047*Math.sin(31*q)*(1-q);drop=.023*Math.abs(Math.sin(24*q));break
+ case 26:tilt=side*Math.sin(q*6)*4;drop=-.048*Math.sin(q*6);progress=near?u**1.7:u;break
+ case 27:drop=.04*Math.abs(Math.sin(q*16));tilt=side*8*Math.sin(15*q)*(1-q);break
+ case 28:tilt=side*(q<.36?10:-7)*(1-q);progress=near?u*u:Math.floor(6*u)/6;break
+ case 29:tilt=side*(near?-15:9)*(1-q);drop=.045*Math.sin(q*12);x+=side*box.width*.045*Math.sin(q*9)*(1-q);break
  case 12:tilt=side*(q<.25?16:-10)*(1-q);break
  }
  // Blend between full figure and bust by matching visible head scale.
@@ -1946,7 +2079,7 @@ function resolveSpot(i,spot){
  const focus=box.y+box.height*.47
  const launch=stride(4)
  const base=ghost?(depth-horizon)*box.height:launch.size*box.height
- const low=[1,3,5,9].includes(type)
+ const low=[1,3,5,9,17,21,23].includes(r.form)
  const initialH=ghost?base*(low?.76:1):base*([.74,.35,.94,.4][r.form])
  const initialY=ghost?box.y+box.height*(depth+(stride(0).foot-depth)*Math.max(0,1-q*4)):box.y+box.height*launch.foot-base+initialH
  const endH=unit*([1,2,4,7,8,11,13,15].includes(type)?.91:1.16)
@@ -2037,19 +2170,21 @@ function behindDoor(){
  knockTimer=setTimeout(impact,570+Math.random()*360)
 }
 function shut(auto=false){
- if(!r.locks||closeBtn.disabled||!game.classList.contains('inside'))return
+ if(state==='end'||!r.locks||closeBtn.disabled||!game.classList.contains('inside'))return
  if(paused)return
 
- if(auto!==true&&state==='attack'){
  const left=deadline-gameTime()
+ if(auto!==true&&state==='attack'){
  if(left<=0)return safeguard()
  scoreDoor(left)
  }
  hideItems()
  const safe=dangerVisible||state=='attack'||state=='warning'
+ if(safe&&auto!==true)assessDoor(left)
  cancelInspection();cancelAnimationFrame(tick);run++;actor.style.display='none';music('quiet');fx('slam')
  game.classList.remove('inside');wear();clearTimeout(fallTimer)
  if(safe||r.revealed)sealRoom()
+ if(!sanity){clearAward();return finish(true)}
  if(safe)behindDoor()
  status('closed',r.sealed?'已封门　·　请继续夜巡':r.done?'本间已查完':'门已关上　·　可以重新检查')
 }
@@ -2059,6 +2194,7 @@ let lastMove=-Infinity
 nextBtn.onclick=()=>{
  if(nextBtn.disabled||performance.now()-lastMove<480)return
  lastMove=performance.now()
+ if(paused||state==='end')return
  if(state==='clear'||canWalk()){
  if(r.locks)shut()
  else clearPassage()
@@ -2079,8 +2215,9 @@ function finish(dead){
  let e=$('end')
  const code=endingFor(dead)
  e.querySelector('h2').textContent=titles[code]
- $('nightStats').textContent='极限关门 '+perfect+' / '+eligible+'　·　惊险关门 '+closeCalls+' 次'
+ $('nightStats').textContent='极限关门 '+perfect+' / '+eligible+'　·　惊险关门 '+closeCalls+' 次　·　理智 '+sanity
  e.querySelector('p').textContent='获救 '+saved+' / '+total+' 人。'+(dead?(r.breached?'走廊里的东西撞开了 '+r.number+' 的门。':(r.number)+' 室的「'+r.name+'」闯了出来。'):saved===total?'值班簿上的名字都打上了勾。天亮时，学生们把一封联名感谢信塞进了值班室。今晚你做得很好。':saved>=targetCount()?'你把他们平安带到了楼下。值班簿上还有 '+(total-saved)+' 个名字没能划去。':'带回的学生不足一半。楼上又响起了敲门声。')
+ if(code==='drift')e.querySelector('p').textContent='理智耗尽。你带出了 '+saved+' 名学生，却没能走出四号楼。'
  refreshLedger()
  extra=!dead&&found.length===5
  $('review').hidden=!found.length
@@ -2127,7 +2264,7 @@ async function loadNight(full,replay=false,retry=false){
  clearAward();$('prep').hidden=false;$('prep').focus({preventScroll:true})
  $('try38').hidden=true;$('prepText').textContent=($('seal').textContent||'四号楼')+'　·　夜巡准备'
  if(!retry)planRooms(full)
- const a=rooms[0],assets=new Set(['door.webp','objects.webp','hall.webp','room'+a.view+'.webp',...(a.frames||[]),a.far,a.attack].filter(Boolean))
+ const a=rooms[0],assets=new Set(['door.webp','objects.webp','hall.webp','room'+a.view+'.webp',...(a.frames||[]),a.far,a.attack,a.crouch].filter(Boolean))
  if(full&&!replay)assets.add('phone.webp')
  if(a.student!=null){
  const view=views[a.spots[a.target][0].at(-1)]
@@ -2162,6 +2299,7 @@ async function loadNight(full,replay=false,retry=false){
 $('back38').onclick=returnHome
 
 function returnHome(){
+ resetMind()
  prepId++;clearAward();$('prep').hidden=true
  $('echoActor').style.display='none'
  run++;openingId++;cancelAnimationFrame(tick);clearTimeout(interlude)
@@ -2253,7 +2391,7 @@ function prologue(full){
 $('start').onclick=()=>loadNight(false)
 $('story').onclick=()=>loadNight(true)
 $('again').onclick=()=>loadNight(storyMode,true)
-document.onkeydown=e=>{if(state==='intro'||state==='breach')return;if(state==='attack'&&e.code==='Space'&&e.target!==closeBtn){e.preventDefault();return}if(state==='menu'&&e.code==='Escape'&&!$('routes').hidden)$('returnCover').onclick();if(!paused&&!reader.open&&!$('photo').open&&e.code=='Space'&&state!='menu'&&state!='end'){e.preventDefault();if(!e.repeat)shut()}}
+document.onkeydown=e=>{if(paused||state==='intro'||state==='breach')return;if(state==='attack'&&e.code==='Space'&&e.target!==closeBtn){e.preventDefault();return}if(state==='menu'&&e.code==='Escape'&&!$('routes').hidden)$('returnCover').onclick();if(!paused&&!reader.open&&!$('photo').open&&e.code=='Space'&&state!='menu'&&state!='end'){e.preventDefault();if(!e.repeat)shut()}}
 
 const maps=[
  [['衣柜',26.5,19,6,51],['左下铺棉被',10,60,13,14],['右下铺棉被',77,58,15,14],['左侧床',10,73,15,19],['右上铺棉被',76,17,16,11]],
