@@ -421,6 +421,27 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
  .playing #exitGame{position:absolute;left:0;top:0}
  .playing #ledger{top:64px;left:var(--side)}
 }
+
+#stereoCue{display:none}
+#prologue[data-shot=stereo]:before{background:radial-gradient(ellipse at 50% 44%,#112727,transparent 62%),linear-gradient(#020809ef,#010505fa),url(grain.webp)}
+#prologue[data-shot=stereo] :is(#stamp,#introLines){display:none}
+#prologue[data-shot=stereo] #stereoCue{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:1;color:#d5f2e7;animation:stereoIn .32s ease-out both,stereoOut .38s 2.4s ease-in forwards}
+.stereoRow{display:flex;align-items:center;gap:clamp(10px,3vmin,28px);height:clamp(68px,22vmin,130px)}
+.stereoRow svg{color:#ceeee5;height:100%;width:auto;aspect-ratio:1;filter:drop-shadow(0 0 9px #78dbcd50);animation:headGlow .78s ease-out both}
+.stereoRow path:first-child{stroke-dasharray:1;animation:headArc .64s ease-out both}
+.stereoWave{height:72%;display:flex;align-items:center;justify-content:space-between;width:min(26vw,220px)}
+.stereoWave:last-child{transform:scaleX(-1)}
+.stereoWave b{width:clamp(1px,.52vmin,3px);border-radius:3px;min-height:2px;background:#91ded2;opacity:.48;box-shadow:0 0 7px #7fddce69;animation:meterBeat 1.12s calc(var(--i)*.022s) ease-in-out 2}
+.stereoWave:last-child b{animation-delay:calc(.31s + var(--i)*.022s)}
+#stereoText{font:500 clamp(15px,4.6vmin,26px)/1.6 'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:.11em;margin-top:clamp(14px,5vmin,38px);color:#eeeade;animation:stereoWords .48s .45s ease-out both}
+.stereoSub{margin-top:1.7vmin;font:clamp(9px,2vmin,12px) monospace;color:#85aca6;animation:stereoIn .44s .68s both}
+@keyframes stereoIn{from{opacity:0}to{opacity:1}}
+@keyframes stereoOut{to{opacity:0}}
+@keyframes stereoWords{from{opacity:0;transform:translateY(5px)}}
+@keyframes headArc{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes headGlow{from{opacity:0;transform:scale(.91)}80%{opacity:1;transform:scale(1.03)}to{transform:scale(1)}}
+@keyframes meterBeat{0%,100%{transform:scaleY(.58)}23%{transform:scaleY(1.48);opacity:1}56%{transform:scaleY(.76)}73%{transform:scaleY(1.04);opacity:.65}}
+@media(prefers-reduced-motion:reduce){#prologue[data-shot=stereo] #stereoCue,#stereoCue *{animation:none!important}}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"></div></div>
@@ -455,7 +476,18 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 <div id="take" hidden><svg><use id="illustration"/></svg><span id="itemTitle"></span></div>
 <div id="broken" hidden><div></div><div></div></div>
 <button id="flight" hidden aria-label="跳过下楼动画"><span class="steps"><span id="landing"></span></span><small>轻触跳过</small></button>
-<section id="prologue" hidden tabindex="-1" aria-label="开场动画"><span id="stamp"></span><span id="introLines"></span><button id="skipIntro" type="button" aria-label="跳过开场">跳过  ›</button></section><dialog id="photo"><div id="print"><span id="exposure"></span></div><div id="caption"></div><button id="stow">收起照片</button></dialog><dialog id="note"><h2>值班须知</h2><p>你是今晚的值班宿管。逐间检查宿舍，把学生安全带下楼。</p><p>开门后，点白圈搜查。发现学生，等他走出房门。</p><p><b>遇到危险，立即关门。</b></p><button id="back">我知道了</button></dialog>
+<section id="prologue" hidden tabindex="-1" aria-label="开场动画"><span id="stamp"></span><span id="introLines"></span><div id="stereoCue" role="status">
+<div class="stereoRow" aria-hidden="true">
+<div class="stereoWave"><b style="--i:0;height:3%"></b><b style="--i:1;height:5%"></b><b style="--i:2;height:9%"></b><b style="--i:3;height:5%"></b><b style="--i:4;height:13%"></b><b style="--i:5;height:8%"></b><b style="--i:6;height:17%"></b><b style="--i:7;height:29%"></b><b style="--i:8;height:14%"></b><b style="--i:9;height:10%"></b><b style="--i:10;height:24%"></b><b style="--i:11;height:46%"></b><b style="--i:12;height:18%"></b><b style="--i:13;height:28%"></b><b style="--i:14;height:68%"></b><b style="--i:15;height:43%"></b><b style="--i:16;height:20%"></b><b style="--i:17;height:36%"></b><b style="--i:18;height:15%"></b><b style="--i:19;height:8%"></b><b style="--i:20;height:4%"></b></div>
+<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" stroke-opacity=".2" stroke-width=".8"/>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<path pathLength="1" d="M22 60V48a28 28 0 0 1 56 0v12"/>
+<path d="M29 51c-11 0-12 21 0 21m42-21c11 0 12 21 0 21" stroke-width="2"/>
+<rect x="28" y="47" width="10" height="29" rx="4" fill="#183936"/>
+<rect x="62" y="47" width="10" height="29" rx="4" fill="#183936"/></g></svg>
+<div class="stereoWave"><b style="--i:0;height:3%"></b><b style="--i:1;height:5%"></b><b style="--i:2;height:9%"></b><b style="--i:3;height:5%"></b><b style="--i:4;height:13%"></b><b style="--i:5;height:8%"></b><b style="--i:6;height:17%"></b><b style="--i:7;height:29%"></b><b style="--i:8;height:14%"></b><b style="--i:9;height:10%"></b><b style="--i:10;height:24%"></b><b style="--i:11;height:46%"></b><b style="--i:12;height:18%"></b><b style="--i:13;height:28%"></b><b style="--i:14;height:68%"></b><b style="--i:15;height:43%"></b><b style="--i:16;height:20%"></b><b style="--i:17;height:36%"></b><b style="--i:18;height:15%"></b><b style="--i:19;height:8%"></b><b style="--i:20;height:4%"></b></div></div>
+<div id="stereoText">佩戴耳机以获得最佳游戏体验</div>
+<div class="stereoSub" aria-hidden="true">L　 ───　 S T E R E O　 ───　 R</div></div><button id="skipIntro" type="button" aria-label="跳过开场">跳过  ›</button></section><dialog id="photo"><div id="print"><span id="exposure"></span></div><div id="caption"></div><button id="stow">收起照片</button></dialog><dialog id="note"><h2>值班须知</h2><p>你是今晚的值班宿管。逐间检查宿舍，把学生安全带下楼。</p><p>开门后，点白圈搜查。发现学生，等他走出房门。</p><p><b>遇到危险，立即关门。</b></p><button id="back">我知道了</button></dialog>
 <dialog id="reader" aria-label="宿舍拾遗"><div id="volume"><div class="binding" aria-hidden="true"></div><section id="sheet"></section><div class="ribbon" aria-hidden="true"></div></div><div class="paging"><button id="older">上一页</button><button id="putAway">收好</button><button id="newer">下一页</button></div></dialog><dialog id="pause"><h2>夜巡已暂停</h2><p>回到游戏后继续计时。</p><button id="resume">继续夜巡</button><button id="exitPaused">退出到主页</button></dialog><dialog id="end"><small>四号楼　/　夜间值班记录</small><h2></h2><p></p><div id="nightStats"></div><button id="replay">回放结局</button><button id="review" hidden></button><button id="again">重新夜巡</button><button id="home">返回首页</button><button id="reel" hidden aria-label="跳过结局演出"><span id="footage"><span class="watchman"></span><span class="watchman second"></span><span class="exitDoor"></span><svg><use href="#art-key"/></svg></span><span id="counter"></span><span id="line"></span><small>轻触跳过</small></button>
 </dialog></main><script>const $=id=>document.getElementById(id),game=$('game'),scene=$('scene'),actor=$('actor'),msg=$('msg'),closeBtn=$('closeDoor'),openBtn=$('openDoor'),nextBtn=$('next')
 let ctx,master,bus,noise,mute=false,beat=0,mode='quiet',musicTimer
@@ -1807,7 +1839,23 @@ function prologue(full){
  if(id!==openingId)return
  if(paused){requestAnimationFrame(advance);return}
  const t=gameTime()-begin
- if(t>=(full?12800:4000)){finishIntro();return}
+ const cue=t-(full?12800:4000)
+ if(cue>=2800){finishIntro();return}
+ if(cue>=0){
+ if(prev!==5){
+ prev=5;screen.dataset.shot='stereo'
+ if(ctx){
+ for(const [pan,delay,f] of [[-.72,.08,440],[.72,.39,660],[0,.7,880]]){
+ const ch=layer(introBus,pan)
+ ch(f,f*.999,1.52,.052,'sine',delay,.026)
+ ch(f*2.01,f*2,.53,.009,'sine',delay,.014)
+ ch(1650,460,.12,.034,'noise',delay)
+ }
+ s(165,165,1.85,.037,'sine',.62,.2)
+ }
+ }
+ requestAnimationFrame(advance);return
+ }
  const n=!full?4:t<1900?0:t<3730?1:t<6400?2:t<8950?3:4
  if(n!==prev){
  prev=n
