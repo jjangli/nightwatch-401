@@ -530,7 +530,7 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 <button id="returnCover">‹ 返回</button></nav></section>
 <footer><span>SP &nbsp; ▷ &nbsp; CAM 04</span><span>2000.09.14 &nbsp; 02:17</span></footer>
 <div id="play" hidden><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
-<div id="controls"><button id="openDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l9-2v20L6 20m9-16h4v17m-8-9h1"/></svg>开门</button><button id="closeDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-5-9h2"/></svg>关门</button><button id="next"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg><span>下一间</span></button></div></div>
+<div id="controls"><button id="openDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l9-2v20L6 20m9-16h4v17m-8-9h1"/></svg><span id="openLabel">开门</span></button><button id="closeDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-5-9h2"/></svg>关门</button><button id="next"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg><span>下一间</span></button></div></div>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <linearGradient id="metal" x2="0.2" y2="1"><stop stop-color="#665843"/><stop offset=".3" stop-color="#edd29b"/><stop offset=".57" stop-color="#a28354"/><stop offset="1" stop-color="#523d2a"/></linearGradient>
 <linearGradient id="case" x2="0.3" y2="1"><stop stop-color="#707975"/><stop offset=".3" stop-color="#384240"/><stop offset="1" stop-color="#101616"/></linearGradient>
@@ -804,9 +804,13 @@ function giveItem(){
  bag[k]++;r.item=null;hideItems();pickupUI(k)
  tone(592,592,.15,.09);tone(888,888,.25,.08,'sine',.1)
 }
+function sealRoom(){
+ r.sealed=true;r.done=true;r.rush=false
+}
+function inaccessible(room){return room.sealed||room.done}
 function latchUI(){
  const el=meter
- el.textContent=r.locks?'门锁 '+('▰'.repeat(r.locks)+'▱'.repeat(3-r.locks)):'门锁已坏'
+ el.textContent=r.sealed?'已封门':r.locks?'门锁 '+('▰'.repeat(r.locks)+'▱'.repeat(3-r.locks)):'门锁已坏'
  el.dataset.warn=r.locks<2?'yes':'no'
 }
 function wear(){
@@ -872,8 +876,8 @@ function armTrap(){
 function saveDoor(e){
  if(state!=='breach'||paused||e?.isPrimary===false)return
  if(gameTime()>=breachEnd){r.breached=true;finish(true);return}
- clearTrap();wear();fx('slam')
- status('closed','门顶住了。')
+ clearTrap();sealRoom();wear();fx('slam')
+ status('closed','已封门　·　请继续夜巡')
 }
 $('emergency').onpointerdown=saveDoor
 $('emergency').onclick=saveDoor
@@ -1141,7 +1145,8 @@ function status(s,message){
  ask.hidden=s!=='closed'||r.done||r.visited||r.asked
  ask.disabled=ask.hidden
  state=s;if(s!=="search")aiming=false;equipment();refreshLedger();msg.textContent=message;msg.classList.toggle('walking',s==='walk')
- openBtn.disabled=s!='closed'||r.done
+ openBtn.disabled=s!='closed'||inaccessible(r)
+ $('openLabel').textContent=r.sealed?'已封门':'开门'
  closeBtn.disabled=!['search','inspect','walk','warning','attack','clear'].includes(s)
  nextBtn.disabled=!['closed','clear'].includes(s)
  nextBtn.firstElementChild.nextElementSibling.textContent=index===rooms.length-1?'交班':downstairs()?'下楼':'下一间'
@@ -1344,12 +1349,12 @@ function equipment(){
  $('camera').disabled=state!=='search'||!bag.instant||!bag.film
  $('shots').textContent=!bag.film?'无相纸':(state==='closed'?'相纸':aiming?'取消':'拍照')+' ×'+bag.film
  $('camera').className=aiming?'aim':''
- $('key').hidden=!bag.key||!index||state!=='closed'||rooms[index-1].done
+ $('key').hidden=!bag.key||!index||state!=='closed'||inaccessible(rooms[index-1])
  $('bolt').hidden=!bag.bolt
  $('lamp').hidden=!bag.lamp
 }
 $('key').onclick=()=>{
- if(paused||!bag.key||state!=='closed'||!index||rooms[index-1].done)return
+ if(paused||!bag.key||state!=='closed'||!index||inaccessible(rooms[index-1]))return
  bag.key=0;index--;fx('next');arrive()
 }
 $('camera').onclick=()=>{
@@ -1529,7 +1534,7 @@ function markers(){
  })
 }
 openBtn.onclick=()=>{
- if(state!='closed'||r.done)return
+ if(state!='closed'||inaccessible(r))return
  leaveDoor()
  if(!r.sceneReady){
  const here=r
@@ -1627,6 +1632,7 @@ async function inspect(i){
  fx(k,spot[1]>50?.32:-.32);resolveSpot(i,spot);return
  }
  dangerVisible=occupied&&r.kind==='f'
+ if(dangerVisible)r.revealed=true
  if(dangerVisible&&r.kind=='f')expressionCue(view)
  detail.hidden=false;detail.className=view+(scrap?' scrap':'')+(dangerVisible&&r.kind=='f'?' offbeat':'')+(occupied?' occupied':'')+(occupied&&r.kind=='g'?' haunted':'')
  closeup.style.setProperty('--direction',spot[1]>50?'-1':'1')
@@ -1697,6 +1703,7 @@ function resolveSpot(i,spot){
  if(r.frames){historyCast[r.student]=r.expression;try{localStorage.setItem('night.cast.3',JSON.stringify(historyCast))}catch{}}
  const xx=(spot[1]+spot[3]/2)/100,yy=(spot[2]+spot[4]/2)/100
  dangerVisible=r.kind=='f'
+ if(dangerVisible||r.kind==='g')r.revealed=true
  const mimic=r.kind=='f',turn=1000,grace=1000,freeze=mimic&&bag.lamp?1000:0
  let t0=gameTime(),ghost=r.kind=='g',last=-1,period=ghost?r.duration:mimic?turn+freeze+grace:2000
  r.span=period;deadline=t0+period
@@ -1798,6 +1805,7 @@ function resolveSpot(i,spot){
  }
  let echoPose=-1
  function secondStudent(t,box){
+  dangerVisible=true;r.revealed=true
   const frame=Math.min(4,Math.floor((t-1000)/210))
   if(frame===0&&echoPose<0)tone(152,48,.23,.17)
   if(frame===3&&echoPose!==3)fx('step')
@@ -2041,8 +2049,9 @@ function shut(auto=false){
  const safe=dangerVisible||state=='attack'||state=='warning'
  cancelInspection();cancelAnimationFrame(tick);run++;actor.style.display='none';music('quiet');fx('slam')
  game.classList.remove('inside');wear();clearTimeout(fallTimer)
- if(safe){r.done=true;behindDoor()}
- status('closed',safe?'挡住了「'+r.name+'」　·　快去下一间':r.done?'本间已查完':'门已关上　·　可以重新检查')
+ if(safe||r.revealed)sealRoom()
+ if(safe)behindDoor()
+ status('closed',r.sealed?'已封门　·　请继续夜巡':r.done?'本间已查完':'门已关上　·　可以重新检查')
 }
 closeBtn.onclick=shut
 closeBtn.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)shut()})
