@@ -442,12 +442,61 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 @keyframes headGlow{from{opacity:0;transform:scale(.91)}80%{opacity:1;transform:scale(1.03)}to{transform:scale(1)}}
 @keyframes meterBeat{0%,100%{transform:scaleY(.58)}23%{transform:scaleY(1.48);opacity:1}56%{transform:scaleY(.76)}73%{transform:scaleY(1.04);opacity:.65}}
 @media(prefers-reduced-motion:reduce){#prologue[data-shot=stereo] #stereoCue,#stereoCue *{animation:none!important}}
+#lockMeter{font:12px/1.5 sans-serif;color:#adcec1;display:block;text-align:center;letter-spacing:.08em}
+#lockMeter[data-warn=yes]{color:#ffc091}
+@media(orientation:landscape){#lockMeter{display:inline;margin-left:12px}}
+@media(orientation:landscape) and (max-width:690px){#lockMeter{display:block;margin:0}}
+@media(orientation:portrait){.playing #hud,.playing:not(.inside) #hud{top:max(8%,calc(env(safe-area-inset-top) + 43px))}}
+#controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));z-index:8;--jump:calc(-100% - 5px);--space:8px;gap:var(--space)}
+@media(max-width:750px),(max-height:500px){#controls{--space:5px}}
+#controls #closeDoor{position:relative;z-index:9;touch-action:manipulation;transition:none}
+#closeDoor[data-lane="1"]{translate:0 var(--jump)}
+#closeDoor[data-lane="2"]{translate:calc(-100% - var(--space)) var(--jump)}
+#closeDoor[data-lane="3"]{translate:calc(100% + var(--space)) var(--jump)}
+.danger #msg{bottom:calc(var(--bottom) + 139px)}
+@media(max-height:500px){.danger #msg{bottom:calc(var(--bottom) + 110px)}}
+#emergency{position:absolute;left:50%;top:50%;translate:-50% -50%;border:2px solid #ffcb96;background:#9e291e;font:bold 21px serif;letter-spacing:.12em;width:min(62vw,232px);height:80px;z-index:28;box-shadow:0 0 0 100vmax #16010166,0 0 36px #ff552488;touch-action:manipulation}
+#emergency:after{content:"";position:absolute;bottom:0;inset-inline:0;height:5px;background:#ffdeaf;animation:drain .5s linear forwards;transform-origin:left}
+@keyframes drain{to{transform:scaleX(0)}}
+.breaching #controls,.breaching .tools{visibility:hidden}
+.breaching #panel{animation:burst .21s ease-out both;transform-origin:right}
+.breaching #door:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020303d9,#06060733 65%),radial-gradient(ellipse at 39% 35%,#0a0908 6%,transparent 7%);pointer-events:none}
+@keyframes burst{0%{transform:none}50%{transform:perspective(700px) rotateY(-56deg)}100%{transform:perspective(700px) rotateY(-42deg)}}
+.omen #panel{animation:strain .19s linear 4}
+@keyframes strain{50%{translate:3px -1px;filter:brightness(.72)}}
+.pickFloor{position:absolute;top:85%;width:46px;height:44px;padding:0;transform:translate(-50%,-50%);border:0;background:none;z-index:2;filter:drop-shadow(2px 4px 3px #000)}
+.pickFloor svg{width:33px;height:30px;fill:none;stroke:none}
+.pickFloor span{width:19px;height:23px;border:3px solid #d6cbae;border-bottom-width:6px;background:#25302e;rotate:-19deg}
+.pickFloor:after{content:"";position:absolute;top:20%;left:55%;width:4px;height:4px;border-radius:50%;background:#ffe7a4;box-shadow:0 0 8px 3px #f7d99888;animation:blink 1.8s infinite}
+.prop,.viewGlass,.shiftedQuilt{position:absolute;pointer-events:none}
+.prop{aspect-ratio:1;transform-origin:50% 87%;filter:brightness(.51) saturate(.72) drop-shadow(-3px 4px 2px #030606cc)}
+.prop div{position:absolute;inset:0;clip-path:inset(2.1%);background-image:url(objects.webp);background-size:300% 200%}
+.prop:before{content:"";position:absolute;left:18%;right:4%;bottom:1%;height:16%;background:radial-gradient(ellipse,#010304dc,transparent 71%);transform:skew(-22deg)}
+.prop:is(.tile1,.tile4){transform-origin:center 75%}
+.prop.tile2{margin-top:1.5%}
+.prop.falling{animation:topple .64s .48s ease-in-out forwards}
+@keyframes topple{25%{rotate:-9deg}68%{rotate:92deg;translate:0 -15%}84%{rotate:74deg;translate:0 -19%}100%{rotate:87deg;translate:0 -15%}}
+.prop.downLeft{rotate:-87deg;translate:0 -14%}.prop.downRight{rotate:87deg;translate:0 -14%}
+.viewGlass{overflow:hidden;opacity:.8;mask-image:linear-gradient(transparent,#000 18% 76%,transparent)}
+.passer:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#06080b 0 12%,transparent 15%),radial-gradient(ellipse at 50% 98%,#070808 0 31%,transparent 34%);filter:blur(2px);animation:passing .74s .45s both}
+@keyframes passing{from{translate:-110%}to{translate:110%}}
+.shiftedQuilt{mask-image:radial-gradient(ellipse,#000 33%,transparent 71%);scale:1.09 1.32;translate:3% -16%;filter:brightness(1.23);rotate:-5deg}
+@media(prefers-reduced-motion:reduce){.breaching #panel,.omen #panel{animation:none}}
+#echoActor{display:none;position:absolute;pointer-events:none;aspect-ratio:1.65;background:center bottom/contain no-repeat;transform-origin:50% 99%}
+#intruder{display:none;position:absolute;inset:7% 10% 0;background:no-repeat center bottom/contain;filter:brightness(.37) saturate(.4);pointer-events:none}
+.breaching #intruder{display:block;animation:pushThrough .45s ease-out both}
+@keyframes pushThrough{from{scale:.72;opacity:.4}to{scale:1.08;opacity:1}}
+@media(prefers-reduced-motion:reduce){.breaching #intruder{animation:none}.breaching #panel{opacity:.42}}
+
+@media(orientation:portrait) and (max-height:690px){.playing #hud,.playing:not(.inside) #hud{top:max(66px,calc(env(safe-area-inset-top) + 47px));font-size:12px;line-height:16px}.playing #ledger,.playing #kit{top:max(103px,calc(env(safe-area-inset-top) + 84px))}}
+@media(orientation:landscape) and (max-width:890px){.playing #hud,.playing:not(.inside) #hud{top:8px;font-size:12px;line-height:16px}#lockMeter{display:block;margin-left:0}}
+#controls button{min-width:0}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"></div></div>
 <div id="detail" hidden aria-hidden="true"><div id="closeup"><div class="interior"></div><div id="peek"></div><div class="leaf left"></div><div class="leaf right"></div><div class="fold"></div><div class="beam"></div></div></div>
-<div id="door"><div id="panel"><div id="plate"></div><div class="slit"><span id="footShade"></span></div><div class="transom"><span id="transomShade"></span></div><div id="lever"></div></div></div>
-<div id="shade"></div><div id="actor"></div><div id="flash"></div>
+<div id="door"><div id="intruder" aria-hidden="true"></div><div id="panel"><div id="plate"></div><div class="slit"><span id="footShade"></span></div><div class="transom"><span id="transomShade"></span></div><div id="lever"></div></div></div>
+<div id="shade"></div><div id="echoActor" aria-hidden="true"></div><div id="actor"></div><div id="flash"></div>
 <div id="grain"></div>
 <div id="frame"><i></i><i></i><i></i><i></i></div>
 <header><div class="rec"><em></em> REC <span id="timer">00:00:00</span></div>
@@ -462,7 +511,7 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 <button id="story" class="mode"><span>剧情版</span><small>24 间</small></button>
 <button id="returnCover">‹ 返回</button></nav></section>
 <footer><span>SP &nbsp; ▷ &nbsp; CAM 04</span><span>2000.09.14 &nbsp; 02:17</span></footer>
-<div id="play" hidden><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"></div><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
+<div id="play" hidden><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
 <div id="controls"><button id="openDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l9-2v20L6 20m9-16h4v17m-8-9h1"/></svg>开门</button><button id="closeDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-5-9h2"/></svg>关门</button><button id="next"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg><span>下一间</span></button></div></div>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <linearGradient id="metal" x2="0.2" y2="1"><stop stop-color="#665843"/><stop offset=".3" stop-color="#edd29b"/><stop offset=".57" stop-color="#a28354"/><stop offset="1" stop-color="#523d2a"/></linearGradient>
@@ -487,7 +536,7 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 <rect x="62" y="47" width="10" height="29" rx="4" fill="#183936"/></g></svg>
 <div class="stereoWave"><b style="--i:0;height:3%"></b><b style="--i:1;height:5%"></b><b style="--i:2;height:9%"></b><b style="--i:3;height:5%"></b><b style="--i:4;height:13%"></b><b style="--i:5;height:8%"></b><b style="--i:6;height:17%"></b><b style="--i:7;height:29%"></b><b style="--i:8;height:14%"></b><b style="--i:9;height:10%"></b><b style="--i:10;height:24%"></b><b style="--i:11;height:46%"></b><b style="--i:12;height:18%"></b><b style="--i:13;height:28%"></b><b style="--i:14;height:68%"></b><b style="--i:15;height:43%"></b><b style="--i:16;height:20%"></b><b style="--i:17;height:36%"></b><b style="--i:18;height:15%"></b><b style="--i:19;height:8%"></b><b style="--i:20;height:4%"></b></div></div>
 <div id="stereoText">佩戴耳机以获得最佳游戏体验</div>
-<div class="stereoSub" aria-hidden="true">L　 ───　 S T E R E O　 ───　 R</div></div><button id="skipIntro" type="button" aria-label="跳过开场">跳过  ›</button></section><dialog id="photo"><div id="print"><span id="exposure"></span></div><div id="caption"></div><button id="stow">收起照片</button></dialog><dialog id="note"><h2>值班须知</h2><p>你是今晚的值班宿管。逐间检查宿舍，把学生安全带下楼。</p><p>开门后，点白圈搜查。发现学生，等他走出房门。</p><p><b>遇到危险，立即关门。</b></p><button id="back">我知道了</button></dialog>
+<div class="stereoSub" aria-hidden="true">L　 ───　 S T E R E O　 ───　 R</div></div><button id="skipIntro" type="button" aria-label="跳过开场">跳过  ›</button></section><dialog id="photo"><div id="print"><span id="exposure"></span></div><div id="caption"></div><button id="stow">收起照片</button></dialog><dialog id="note"><h2>值班须知</h2><p>你是今晚的值班宿管。逐间检查宿舍，把学生安全带下楼。</p><p>开门后，点白圈搜查。发现学生，等他走出房门。</p><p>每间门锁只能关三次，留意剩余耐久。敲门后别久留。</p><p><b>遇到危险，找到亮起的关门键。</b></p><button id="back">我知道了</button></dialog>
 <dialog id="reader" aria-label="宿舍拾遗"><div id="volume"><div class="binding" aria-hidden="true"></div><section id="sheet"></section><div class="ribbon" aria-hidden="true"></div></div><div class="paging"><button id="older">上一页</button><button id="putAway">收好</button><button id="newer">下一页</button></div></dialog><dialog id="pause"><h2>夜巡已暂停</h2><p>回到游戏后继续计时。</p><button id="resume">继续夜巡</button><button id="exitPaused">退出到主页</button></dialog><dialog id="end"><small>四号楼　/　夜间值班记录</small><h2></h2><p></p><div id="nightStats"></div><button id="replay">回放结局</button><button id="review" hidden></button><button id="again">重新夜巡</button><button id="home">返回首页</button><button id="reel" hidden aria-label="跳过结局演出"><span id="footage"><span class="watchman"></span><span class="watchman second"></span><span class="exitDoor"></span><svg><use href="#art-key"/></svg></span><span id="counter"></span><span id="line"></span><small>轻触跳过</small></button>
 </dialog></main><script>const $=id=>document.getElementById(id),game=$('game'),scene=$('scene'),actor=$('actor'),msg=$('msg'),closeBtn=$('closeDoor'),openBtn=$('openDoor'),nextBtn=$('next')
 let ctx,master,bus,noise,mute=false,beat=0,mode='quiet',musicTimer
@@ -608,7 +657,7 @@ function fx(k,pan=0){
  s(142,68,.24,.11,'sine',.225)
  }
  if(k==='slam'){s(105,30,.79,.54);s(2200,80,.66,.43,'noise');s(166,47,.4,.19,'triangle',.1)}
- if(k==='step'||k==='next')for(let i=0;i<(k==='next'?3:1);i++)tread(master,footIndex++,i*.29)
+ if(k==='next')hallSteps();else if(k==='step')tread(master,footIndex++,0)
 }
 function ambience(out,j){
  if(!ctx||!['closed','search','inspect','clear'].includes(state))return
@@ -632,7 +681,7 @@ let paused=false,blockedAt=0,offset=0
 const gameTime=()=>performance.now()-offset
 function pauseGame(){
  leaveDoor()
- if(state==='closed'&&r.asked&&!r.waited){r.asked=false;status('closed','可以重新敲门')}
+ if(state==='closed'&&r.asked&&!r.waited){r.asked=false;r.rush=false;status('closed','可以重新敲门')}
  stopKnocking()
  if(paused)return
  if(state=='menu'||state=='end'){ctx?.suspend().catch(()=>{});return}
@@ -667,6 +716,7 @@ function assignReply(room){
 }
 let conversation=0,askBus,listenTimer,echoTimer
 function leaveDoor(){
+ clearTimeout(fallTimer);if(state!=='breach')clearTrap()
  clearNightEvent();hideItems()
  conversation++;clearTimeout(listenTimer);clearTimeout(echoTimer)
  askBus?.disconnect();askBus=null
@@ -680,29 +730,175 @@ function doorMotion(id,duration){
  [{translate:'-130% 0',opacity:0},{opacity:.85,offset:.26},{opacity:.78,offset:.69},{translate:'410% 0',opacity:0}]
  $(id).animate(frames,{duration,easing:'ease-in-out'})
 }
-function woodTap(){
- if(!askBus&&ctx){askBus=ctx.createGain();askBus.connect(master)}
- for(const d of [0,.19,.43]){
- tone(225,118,.125,.26,'sine',d,askBus,.003)
- tone(1380,185,.085,.14,'noise',d,askBus,.003)
- tone(370,210,.115,.06,'triangle',d+.012,askBus)
+const safeRoom=a=>a.kind==='e'||(a.kind==='s'&&!a.double)
+const roll=n=>Math.floor(Math.random()*n)
+const choose=a=>a[roll(a.length)]
+function supply(){
+ bag={instant:storyMode?1:0,film:0,key:0,bolt:0,lamp:0};aiming=false
+ for(const a of rooms){
+  a.locks=3
+  a.disturbed=a.kind!=='e'&&Math.random()<.2
+  a.duration=a.kind==='g'&&Math.random()<.2?1500:2000
+  a.seed=roll(10000)
+ }
+ if(storyMode){
+  const early=rooms.slice(0,16),calm=shuffle(early.filter(safeRoom)),risks=shuffle(early.filter(a=>!safeRoom(a)&&!a.loop))
+  const mode=roll(3),goods=shuffle(['film','film','film','key',...(mode!==1?['bolt']:[]),...(mode!==0?['lamp']:[])])
+  const n=Math.floor(goods.length/2),loose=1+roll(2)
+  const ground=shuffle(calm.filter(a=>a.kind==='e')).slice(0,loose)
+  const quiet=calm.filter(a=>!ground.includes(a)).sort((a,b)=>Number(a.kind==='e')-Number(b.kind==='e')).slice(0,n)
+  const hidden=risks.slice(0,goods.length-n-loose)
+  const selected=[...quiet,...ground,...hidden].sort((a,b)=>a.number-b.number)
+  // Give each roll of film its own room, with one early in the route.
+  const first=goods.indexOf('film')
+  ;[goods[0],goods[first]]=[goods[first],goods[0]]
+  selected.forEach((a,i)=>{
+   a.item=goods[i];a.loose=ground.includes(a)
+   if(!a.loose)a.slot=choose(a.spots.map((_,j)=>j).filter(j=>a.kind==='e'||j!==a.target))
+  })
+  const safe=rooms.map((_,i)=>i).filter(i=>safeRoom(rooms[i]))
+  due=Array.from({length:5},(_,k)=>choose(safe.slice(Math.floor(k*safe.length/5),Math.floor((k+1)*safe.length/5))))
+ }
+ if(Math.random()<1/3){
+  const pool=shuffle(rooms.filter(a=>a.kind!=='e'&&!a.loop&&!a.double&&(!a.item||safeRoom(a))))
+  for(const a of pool.slice(0,1+roll(storyMode?5:3)))a.reply=choose(['door','cabinet','bed'])
  }
 }
+function giveItem(){
+ const k=r.item
+ if(!k)return
+ bag[k]++;r.item=null;hideItems();pickupUI(k)
+ tone(592,592,.15,.09);tone(888,888,.25,.08,'sine',.1)
+}
+function latchUI(){
+ const el=meter
+ el.textContent=r.locks?'门锁 '+('▰'.repeat(r.locks)+'▱'.repeat(3-r.locks)):'门锁已坏'
+ el.dataset.warn=r.locks<2?'yes':'no'
+}
+function wear(){
+ if(!r.locks)return
+ if(!--r.locks){
+  tone(1500,188,.24,.21,'noise',.14);tone(939,508,.34,.071,'triangle',.25)
+ }
+ latchUI()
+}
+function clearPassage(){
+ cancelAnimationFrame(tick);cancelInspection();actor.style.display='none'
+ game.classList.remove('inside','danger');scene.replaceChildren()
+ music('quiet')
+}
+function canWalk(){
+ return state==='search'&&(r.rescued||(!r.locks&&(safeRoom(r)||r.done)))
+}
+function showPickup(){
+ if(!r.loose||!r.item)return
+ const b=document.createElement('button')
+ b.className='pickFloor';b.ariaLabel='捡起'+items[r.item]
+ b.innerHTML=r.item==='film'?'<span></span>':'<svg viewBox="0 0 120 100"><use href="#art-'+r.item+'"/></svg>'
+ b.style.left=(r.seed%2?42:61)+'%'
+ b.onclick=()=>{if(paused||!['search','clear'].includes(state)||!r.item)return;const key=r.item;giveItem();b.remove();equipment();msg.textContent=useNotes[key]}
+ scene.append(b)
+}
+let trapFrame,trapId=0,trapBus,breachEnd=0
+function clearTrap(){
+ trapId++;cancelAnimationFrame(trapFrame);trapBus?.disconnect();trapBus=null
+ $('emergency').hidden=true;game.classList.remove('breaching','omen')
+}
+function armTrap(){
+ clearTrap()
+ const id=trapId,begin=gameTime(),strike=Math.random()<.8
+ const shape='cast/b2-6.webp'
+ preload(shape).then(ok=>{if(ok&&trapId===id)$('intruder').style.backgroundImage='url('+picture(shape)+')'})
+ let stage=0
+ function check(){
+  if(id!==trapId)return
+  if(paused){trapFrame=requestAnimationFrame(check);return}
+  const now=gameTime()
+  if(stage===2){
+   if(now>=breachEnd){r.breached=true;finish(true);return}
+  }else if(state!=='closed'||reader.open||$('photo').open)return
+  else if(!stage&&now-begin>=5000){
+   if(!strike)return
+   stage=1;game.classList.add('omen')
+   if(ctx){trapBus=ctx.createGain();trapBus.connect(master)
+    tone(107,57,.8,.27,'sine',0,trapBus,.22);tone(254,960,.74,.045,'triangle',0,trapBus,.18)
+    tone(340,2750,.7,.18,'noise',0,trapBus,.36)
+   }
+   doorMotion('lever',650)
+   breachEnd=now+760
+  }else if(stage===1&&now>=breachEnd){
+   stage=2;status('breach','');game.classList.remove('omen');game.classList.add('breaching')
+   $('emergency').hidden=false;breachEnd=now+500
+   fx('slam');tone(118,43,.45,.32)
+  }
+  trapFrame=requestAnimationFrame(check)
+ }
+ trapFrame=requestAnimationFrame(check)
+}
+function saveDoor(e){
+ if(state!=='breach'||paused||e?.isPrimary===false)return
+ if(gameTime()>=breachEnd){r.breached=true;finish(true);return}
+ clearTrap();wear();fx('slam')
+ status('closed','门顶住了。')
+}
+$('emergency').onpointerdown=saveDoor
+$('emergency').onclick=saveDoor
+// Only deliberate actions interrupt the five seconds. The knock itself starts the clock.
+document.addEventListener('click',e=>{
+ if(state==='closed'&&e.target.closest('button')&&e.target.closest('button')!==ask)clearTrap()
+},true)
+function pounding(){
+ const kind=r.reply,side=kind==='door'?0:r.spots[r.target][1]>50?.52:-.52
+ if(ctx&&!askBus){askBus=ctx.createGain();askBus.connect(master)}
+ const t=layer(askBus,side)
+ for(let j=0,count=2+roll(2);j<count;j++){
+  const d=j*.25
+  if(t){
+   t(kind==='door'?145:111,48,.32,.32,'sine',d)
+   t(kind==='cabinet'?1500:760,129,.25,.16,'noise',d)
+   if(kind==='bed')t(495,397,.39,.042,'triangle',d+.04)
+   if(kind==='cabinet')t(323,183,.18,.069,'triangle',d+.07)
+  }
+ }
+ if(kind==='door'&&!reduced())$('panel').animate([{translate:'0'},{translate:'4px'},{translate:'-3px'},{translate:'0'}],{duration:240,iterations:2})
+ msg.textContent={door:'门板被重重拍响。',cabinet:'柜门在里面砰砰作响。',bed:'铁床架震了几下。'}[kind]
+}
+function woodTap(){
+ if(!ctx)return
+ askBus=ctx.createGain();askBus.connect(master)
+ const t=layer(askBus,-.09)
+ for(const [d,v] of [[0,1],[.156,.72],[.49,.91]]){
+  t(1840,350,.048,.22*v,'noise',d,.002)
+  for(const [freq,amp] of [[274,.18],[462,.083],[713,.033]])t(freq,freq*.92,.165,amp*v,'sine',d,.002)
+  t(455,265,.17,.04*v,'sine',d+.079)
+ }
+}
+function hallSteps(){
+ for(let i=0;i<3;i++){
+  const t=layer(master,(i%2?.25:-.25)),d=[0,.34,.73][i]
+  if(!t)return
+  t(128,43,.25,.23,'sine',d);t(550,167,.22,.19,'noise',d)
+  t(1760,312,.29,.102,'noise',d+.064,.076)
+  t(186,74,.32,.05,'sine',d+.11)
+  if(i===1)t(980,1620,.16,.014,'sine',d+.23,.045)
+ }
+}
+
 ask.onclick=()=>{
  if(paused||state!=='closed'||r.visited||r.asked||r.done)return
  leaveDoor();audio()
  const token=conversation
  r.asked=true;ask.disabled=true;ask.classList.add('busy')
- msg.textContent='……';woodTap()
+ msg.textContent='……';woodTap();armTrap();if(r.reply){r.rush=true;r.late=false;prepare(r)}
  listenTimer=setTimeout(()=>{
  if(token!==conversation||paused||state!=='closed')return
  ask.hidden=true;ask.classList.remove('busy')
  r.waited=true
- if(r.words&&!r.late){
+ if(r.reply){r.rush=true;r.late=false;pounding()}else if(r.words&&!r.late){
  msg.textContent='「'+r.words+'」'
  if(Math.random()<.4)doorMotion('footShade',1150)
  }else msg.textContent='没有回应。'
- },560+800+Math.random()*1200)
+ },r.reply?930+Math.random()*380:1360+Math.random()*990)
 }
 function lastCall(previous){
  const token=conversation,prior=msg.textContent
@@ -735,7 +931,7 @@ let perfect=0,eligible=0,closeCalls=0,interlude,endingTimer,plateTimer,radioBus
 const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
 function arrangeNight(){
  perfect=closeCalls=0
- eligible=rooms.filter(a=>!a.loop&&(a.kind==='g'||a.kind==='f'||a.double)).length
+ eligible=rooms.length
  const types=storyMode?shuffle(['light','call','phone','wind','steps','radio','plate','tip']).slice(0,4+Math.floor(Math.random()*3)):shuffle(['light','wind','call','plate']).slice(0,2)
  const occupied=[]
  // Place the more constrained scenes first. A saved student needs a real next door.
@@ -757,9 +953,9 @@ function arrangeNight(){
  }
 }
 function scoreDoor(ms){
- if(ms<=0||ms>600||r.scored||r.loop)return
+ if(ms<=0||r.scored||r.loop||ms>500&&r.span-ms<1000)return
  r.scored=true
- if(ms<=300){
+ if(ms<=500){
  perfect++;r.perfect=true
  if(!sample('perfect')){
  for(const [freq,d] of [[1175,.14],[1760,.18],[2349,.22]])tone(freq,freq*.994,.68,.1,'sine',d)
@@ -782,7 +978,7 @@ function playDoorEvent(){
  const n=rooms[index+1]
  if(['tip','light'].includes(r.event))return
  r.eventSeen=true
- if(ctx){radioBus=ctx.createGain();radioBus.connect(master)}
+ if(ctx){radioBus?.disconnect();radioBus=ctx.createGain();radioBus.connect(master)}
  const noiseAt=(d,v)=>tone(1950,260,.4,v,'noise',d,radioBus)
 
  switch(r.event){
@@ -834,7 +1030,7 @@ function farewell(){
 
 }
 function stairwell(){
- if(ctx){radioBus=ctx.createGain();radioBus.connect(master)}
+ if(ctx){radioBus?.disconnect();radioBus=ctx.createGain();radioBus.connect(master)}
  const floor=index===8?'三':'二'
  $('landing').textContent=floor+' 楼'
  $('flight').hidden=false
@@ -851,7 +1047,7 @@ $('flight').onclick=enterFloor
 function endingFor(dead){
  if(dead)return 'lost'
  if(saved<targetCount())return 'short'
- if(storyMode&&perfect*2>eligible)return 'zero'
+ if(storyMode&&perfect*3>=rooms.length)return 'zero'
  if(storyMode&&found.length===5)return 'other'
  return saved===total?'all':'dawn'
 }
@@ -906,6 +1102,7 @@ function pickupUI(key){
  $('take').hidden=false
  takeTimer=setTimeout(()=>$('take').hidden=true,1350)
 }
+const meter=$('lockMeter')
 function status(s,message){
  ask.hidden=s!=='closed'||r.done||r.visited||r.asked
  ask.disabled=ask.hidden
@@ -915,8 +1112,15 @@ function status(s,message){
  nextBtn.disabled=!['closed','clear'].includes(s)
  nextBtn.firstElementChild.nextElementSibling.textContent=index===rooms.length-1?'交班':downstairs()?'下楼':'下一间'
  $('hud').textContent=(r.number)+' 室　'+(4+r.layout*2)+' 人间　｜　获救 '+saved+' / '+total
+ $('hud').append(meter)
  game.classList.toggle('danger',s=='attack')
- scene.querySelectorAll('button').forEach(b=>b.disabled=s!='search')
+ latchUI()
+ if(s==='attack')closeBtn.dataset.lane=String(roll(4))
+ else if(s!=='inspect')delete closeBtn.dataset.lane
+ if(!r.locks){closeBtn.disabled=true;if(s==='attack')msg.textContent='门锁已坏，挡不住了！'}
+ if(canWalk())nextBtn.disabled=false
+ if(s==='closed'&&!r.locks&&!r.done)msg.textContent='门锁已坏，开门后无法关上。'
+ scene.querySelectorAll('button').forEach(b=>b.disabled=s!=='search'&&!(s==='clear'&&b.className==='pickFloor'))
 }
 const beastNames=['三声客','百眼童','噬心花','倒行者','渊瞳','人蜈','捧面人','浮魂','纵口','长臂客','人面树','叠面']
 const mimicNames=['折颈','千眼','反骨','花口']
@@ -1002,18 +1206,16 @@ function castRooms(){
 }
 // Roll once for the entire patrol. Keep the original room and rescue totals.
 function rollSecrets(){
- const probability=storyMode ? 0.4 : 0.2
- const loop=Math.random()<probability
- const double=Math.random()<probability
- if(loop){
- const ghost=shuffle(rooms.filter(a=>a.kind==='g'&&a.route==='normal'))[0]
- ghost.loop=true;ghost.name='鬼打墙'
- ghost.far='cast/b2-6.webp'
+ const both=Math.random()<.5
+ let walls=both?1:roll(2),pairs=both?1:1-walls
+ if(both&&Math.random()<.30){if(roll(2))walls++;else pairs++}
+ const possibles=shuffle(rooms.filter(a=>a.kind==='g')).sort((a,b)=>Number(b.route==='normal')-Number(a.route==='normal'))
+ for(const ghost of possibles.slice(0,walls)){
+  ghost.loop=true;ghost.name='鬼打墙';ghost.far='cast/b2-6.webp'
  }
- if(double){
- const student=shuffle(rooms.filter(a=>a.kind==='s'))[0]
- student.double=true;student.name='重影'
- student.attack='cast/d'+Math.floor(Math.random()*4)+'-'+student.student+'.webp'
+ for(const student of shuffle(rooms.filter(a=>a.kind==='s')).slice(0,pairs)){
+  student.double=true;student.name='重影'
+  student.attack='cast/d'+roll(4)+'-'+student.student+'.webp'
  }
 }
 function prepare(room){
@@ -1056,7 +1258,7 @@ let found=[],due=[],page=0,extra=false
 const ledger=$('ledger'),reader=$('reader')
 function distribute(){
  found=[];page=0;extra=false
- due=storyMode?[[0,1,2],[4,5,6],[8,9,10],[12,13,14],[16,17,18,19,20]].map(a=>shuffle(a)[0]):[]
+ due=[]
 }
 function refreshLedger(){
  ledger.hidden=!found.length||!['closed','search','clear'].includes(state)
@@ -1082,7 +1284,7 @@ ledger.onclick=()=>readPaper(found.length-1)
 $('review').onclick=()=>readPaper(extra?5:0)
 // An ordinary search can uncover paper only after the hiding place is exposed.
 function paperHere(i){
- if(!storyMode||found.length>=5||index<due[found.length]||r.paperTaken)return false
+ if(!storyMode||!safeRoom(r)||found.length>=5||index<due[found.length]||r.paperTaken)return false
  if(r.paperSlot===undefined){
  const slots=r.spots.map((_,j)=>j).filter(j=>j!==r.slot&&!r.checked.has(j)&&(r.kind==='e'||r.target!==j))
  r.paperSlot=shuffle(slots)[0]
@@ -1099,20 +1301,7 @@ function pocket(i){
 let bag,aiming=false
 const items={film:'相纸 ×1',key:'备用钥匙',bolt:'铁门栓',lamp:'强光手电'}
 const useNotes={film:'点「拍照」，再选白圈',key:'关门后可返回上一间未查完的宿舍',bolt:'门栓已装好',lamp:'手电已接通'}
-function supply(){
- bag={instant:storyMode?1:0,film:0,key:0,bolt:0,lamp:0};aiming=false
- if(!storyMode)return
- for(const room of rooms)room.disturbed=room.kind!=='e'&&Math.random()<.2
- const roll=Math.floor(Math.random()*3)
- const floors=shuffle(['key',...(roll!==1?['bolt']:[]),...(roll!==0?['lamp']:[])])
- const scatter=(item,indices)=>{
- const room=rooms[shuffle(indices.filter(i=>!rooms[i].item))[0]]
- room.item=item
- room.slot=shuffle(room.spots.map((_,i)=>i).filter(i=>room.kind==='e'||room.target!==i))[0]
- }
- for(const group of [[0,1,2,3,4],[5,6,7],[8,9,10,11,12,13,14,15]])scatter('film',group)
- floors.forEach((item,i)=>scatter(item,[[4,5,6,7],[8,9,10,11],[12,13,14,15]][i]))
-}
+
 function equipment(){
  const idle=['closed','search','clear'].includes(state)
  $('kit').hidden=!storyMode||!idle
@@ -1161,55 +1350,94 @@ function snap(i){
 }
 $('stow').onclick=()=>$('photo').close()
 function safeguard(){
- if(!bag.bolt)return finish(true)
+ if(!bag.bolt||!r.locks)return finish(true)
  bag.bolt=0;shut(true);$('broken').hidden=false;breakTimer=setTimeout(()=>$('broken').hidden=true,980)
  tone(1200,240,.26,.18,'triangle');tone(1600,120,.35,.16,'noise')
  msg.textContent='门栓挡住了撞击，已经断了'
 }
-// All rooms share the same belongings. Only the position changes.
+const windows37=[[43,11,15,39],[42,19,15,27],[44,13,14,31],[20,1,10,41],[43,14,11,39],[70,14,8,27]]
 function belongings(){
- if(!storyMode)return
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
- svg.setAttribute('viewBox','0 0 660 371');svg.setAttribute('preserveAspectRatio','none')
- svg.setAttribute('class','belongings');svg.setAttribute('aria-hidden','true')
- const disturbed=end=>r.disturbed&&r.spots[r.target][0].endsWith(end)
- let art='<defs><linearGradient id="woodgrain" x2=".85" y2="1"><stop stop-color="#86654a"/><stop offset="1" stop-color="#35291e"/></linearGradient><linearGradient id="cotton"><stop stop-color="#293435"/><stop offset=".32" stop-color="#768487"/><stop offset=".53" stop-color="#3a4949"/><stop offset=".85" stop-color="#637274"/><stop offset="1" stop-color="#253334"/></linearGradient></defs>'
- function group(x,y,angle,scale,body){
- art+='<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+scale+')">'+body+'</g>'
+ const [left,top,width,height]=windows37[r.view]
+ const view=document.createElement('div');view.className='viewGlass'
+ Object.assign(view.style,{left:left+'%',top:top+'%',width:width+'%',height:height+'%'})
+ scene.append(view)
+ const places=[
+ [[34,79],[73,94],[23,95]],[[69,81],[29,89],[76,94]],[[36,82],[70,94],[30,95]],
+ [[72,75],[36,87],[63,97]],[[35,75],[69,93],[28,95]],[[65,79],[36,92],[73,96]]
+ ][r.view]
+ const side=r.spots[r.target][1]<50?-1:1
+ const n=r.seed
+ function prop(tile,pos,size,turn=0){
+  const [x,y]=places[pos],p=document.createElement('div')
+  p.className='prop tile'+tile
+  const height=size*(.93+n%11/100)
+  Object.assign(p.style,{left:(x+(n%5-2)*.74+(turn?side*3:0))+'%',top:y+'%',height:height+'%',transform:'translate(-50%,-93%) rotate('+turn+'deg)'})
+  p.innerHTML='<div style="background-position:'+(tile%3*50)+'% '+(tile<3?0:100)+'%"></div>'
+  scene.append(p);return p
  }
- const shadow='<ellipse rx="25" ry="6" fill="#000" opacity=".55"/>'
- const [x,y]=[[211,311],[551,342],[144,343]][r.layout]
- group(x,y,0,1,shadow)
- const fallen=disturbed('柜')
- group(x+(fallen?5:0),y-(fallen?17:0),fallen?-84:0,1,`
- <path d="M-16 -38L-18 -6M12 -40L15 -6M-6 -31L-6 0M20 -34L23 -3M-16 -19L-6 -13L22 -16" stroke="#171510" stroke-width="6" fill="none"/>
- <path d="M-15 -38L-17 -6M-5 -31L-5 0M21 -34L24 -3M-15 -19L-5 -13L22 -16" stroke="#56402f" stroke-width="2" fill="none"/>
- <path d="M-21 -40L9 -44L25 -36L-7 -31Z" fill="url(#woodgrain)" stroke="#87684b"/>
- <path d="M-21 -40L-7 -31L25 -36V-31L-7 -26L-21 -35Z" fill="#332417"/><path d="M-20 -39L-7 -31L24 -36" fill="none" stroke="#967555"/>`)
- const [sx,sy]=[[142,330],[145,335],[528,337]][r.layout]
- const loose=disturbed('床')
- const shoe='<ellipse cy="3" rx="11" ry="14" transform="skewX(-24)" fill="#0009"/><rect x="-8" y="-13" width="16" height="27" rx="7" transform="skewX(-24)" fill="#46514d" stroke="#141916" stroke-width="2"/><path d="M-7 -3Q2 -15 12 -8L9 0Q3 -5 -9 4Z" fill="#707e77" stroke="#20272a"/>'
- group(sx,sy,-6,.94,shoe);group(sx+(loose?45:19),sy+(loose?8:1),loose?81:-5,.94,shoe)
- for(const side of ['左','右']){
- const [bx,by]=[[[141,229],[514,224]],[[151,225],[461,220]],[[176,235],[526,239]]][r.layout][side==='左'?0:1]
- const shifted=disturbed(side+'下铺棉被')
- group(bx+(shifted?side==='左'?24:-24:0),by+(shifted?11:0),shifted?34:side==='左'?-16:14,r.layout===1&&side==='右'?.73:1,
- '<path d="M-19 0L8 -7L21 4L-8 12Z" fill="#000a"/><path d="M-19 -3L-8 6L20 0V4L-8 10L-19 1Z" fill="#9a9278"/><path d="M-19 -3L8 -10L20 0L-8 6Z" fill="#485955" stroke="#1f2e2f"/><path d="M-11 -3L4 -6" stroke="#a79b7c" stroke-width="2"/>')
+ const loose=r.disturbed
+ const k=r.spots[r.target][0]
+ if(r.view<3||n%2){
+  const flask=prop(n%2?3:0,0,18)
+  if(loose&&k.endsWith('柜'))flask.classList.add(side<0?'downLeft':'downRight')
  }
- const [tx,ty]=[[517,100],[128,76],[210,65]][r.layout]
- const slip=disturbed('上铺棉被')
- group(tx,ty,slip?23:2,1,'<path d="M-10 0Q0 -5 10 1L12 '+(slip?60:31)+'L-9 '+(slip?53:33)+'Z" fill="url(#cotton)" stroke="#253030"/><path d="M-8 24L10 23M-8 27L10 26" stroke="#242c2b"/>')
- svg.innerHTML=art;scene.appendChild(svg)
+ if(r.view<3||n%3===0)prop(n%3?1:4,1,13,loose&&k.endsWith('床')?side*43:n%17-8)
+ if(n%4!==0||r.view>=3)prop(n%3?2:5,2,n%3?15:23,n%9-4)
+ if(loose&&k.endsWith('被')){
+  const [_,x,y,w,h]=r.spots[r.target]
+  const crease=document.createElement('div')
+  crease.className='shiftedQuilt'
+  Object.assign(crease.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%',backgroundImage:scene.style.backgroundImage,backgroundSize:10000/w+'% '+10000/h+'%',backgroundPosition:x/(100-w)*100+'% '+y/(100-h)*100+'%'})
+  scene.append(crease)
+ }
+}
+function corridor(){
+ if(reduced()||Math.random()>.32)return
+ const kind=roll(3)
+ if(kind===0)doorMotion(r.kind==='e'?'lever':'transomShade',880)
+ if(kind===1)$('panel').animate([{opacity:1},{opacity:.52},{opacity:.9},{opacity:.65},{opacity:1}],{duration:810,delay:420})
+ if(kind===2){
+  doorMotion('lever',740)
+  if(ctx){if(!radioBus){radioBus=ctx.createGain();radioBus.connect(master)}
+  tone(2300,180,.16,.076,'noise',.18,radioBus);tone(560,235,.32,.041,'triangle',.23,radioBus)}
+ }
+}
+let fallTimer
+function roomWeather(){
+ if(r.weather||reduced()||r.rush||r.event==='light')return
+ r.weather=true
+ if(Math.random()>.45)return
+ const rollType=roll(3)
+ if(!rollType&&r.kind!=='e'){scene.querySelector('.viewGlass')?.classList.add('passer');return}
+ if(rollType===1){
+  const bottle=scene.querySelector('.tile0:not(.downLeft):not(.downRight),.tile3:not(.downLeft):not(.downRight)')
+  if(bottle){
+   bottle.classList.add('falling')
+   fallTimer=setTimeout(()=>{
+    if(state!=='search'||paused)return
+    tone(380,118,.27,.16,'triangle');tone(1350,160,.23,.12,'noise')
+    tone(762,455,.37,.046,'sine',.074)
+   },920);return
+  }
+ }
+ scene.animate([{opacity:1},{opacity:.56},{opacity:.95},{opacity:.78},{opacity:1}],{duration:720,delay:560})
+ tone(1520,340,.41,.041,'noise',.59)
 }
 
 function start(full=false){
+ cancelAnimationFrame(tick);cancelInspection();clearTrap();run++;lastMove=-Infinity
  storyMode=full
  actor.style.display='none'
  $('review').hidden=true
  distribute()
  stopReel();$('flight').hidden=true;clearTimeout(interlude);audio();music('quiet');fx('next');$('end').close();epoch=Date.now()
  const size=storyMode?24:12
- const layouts=shuffle(Array.from({length:size},(_,i)=>i%3))
+ const layouts=[]
+ while(layouts.length<size){
+ const six=shuffle([0,1,2,3,4,5])
+ if(layouts.at(-1)===six[0])six.reverse()
+ layouts.push(...six)
+ }
  const options=[[3,2],[3,3],[3,4],[4,2]]
  // Keep the original proportions for each twelve rooms, then shuffle the whole route.
  let pool=''
@@ -1219,30 +1447,42 @@ function start(full=false){
  total+=students
  pool+='s'.repeat(students)+'e'.repeat(empty)+'g'.repeat(10-students-empty)+'ff'
  }
- rooms=shuffle([...pool]).map((kind,i)=>{
- let layout=layouts[i],spots=shuffle([...maps[layout]]).slice(0,3+Math.floor(Math.random()*3))
- return {number:roomNumber(i),residents:residents[i],layout,kind,spots,target:Math.floor(Math.random()*spots.length),checked:new Set(),flip:false,done:false}
+ let draw
+ for(let tries=0;tries<80;tries++){
+ draw=shuffle([...pool])
+ const first=draw.slice(0,16)
+ if(!storyMode||first.filter(k=>k==='s').length>=5&&first.filter(k=>k==='e').length>=2&&first.filter(k=>'se'.includes(k)).length>=7&&first.filter(k=>'gf'.includes(k)).length>=4)break
+ if(tries===79){
+ const sorted=[...pool].sort(),prefix=[...'eesssssggff']
+ for(const k of prefix)sorted.splice(sorted.indexOf(k),1)
+ draw=[...shuffle(prefix),...shuffle(sorted)]
+ }
+ }
+ rooms=draw.map((kind,i)=>{
+ let view=layouts[i],layout=view%3,spots=shuffle([...maps[view]]).slice(0,3+Math.floor(Math.random()*3))
+ return {number:roomNumber(i),residents:residents[i],view,layout,kind,spots,target:Math.floor(Math.random()*spots.length),checked:new Set(),flip:false,done:false}
  })
  const vacant=shuffle(rooms.filter(a=>a.kind==='e'))
  for(const room of vacant.slice(0,Math.ceil(vacant.length/2)))room.draftAt=1+Math.floor(Math.random()*(room.spots.length-1))
- supply();rooms.forEach(assignReply);castRooms();rollSecrets();arrangeNight();index=0;saved=0;game.className='playing';$('play').hidden=false;arrive(true)
+ rooms.forEach(assignReply);castRooms();rollSecrets();supply();arrangeNight();index=0;saved=0;game.className='playing';$('play').hidden=false;arrive(true)
 }
 function arrive(first=false){
  leaveDoor()
  stopKnocking()
- r=rooms[index];const here=r;preload('room'+r.layout+'.webp').then(ok=>here.sceneReady=ok);prepare(r);prepare(rooms[index+1]);scene.replaceChildren();belongings();$('plate').textContent=r.number
- scene.style.backgroundImage='url(room'+r.layout+'.webp)';scene.style.transform=r.flip?'scaleX(-1)':''
+ r=rooms[index];const here=r;preload('room'+r.view+'.webp').then(ok=>here.sceneReady=ok);prepare(r);prepare(rooms[index+1]);scene.replaceChildren();$('plate').textContent=r.number
+ scene.style.backgroundImage='url(room'+r.view+'.webp)';scene.style.transform=''
  if(first)for(const file of ['locker','quilt','under','wood','cloth'])preload(file+'.webp')
  if(storyMode&&[6,14].includes(index))preload('landing.webp')
+ belongings();if(rooms[index+1])preload('room'+rooms[index+1].view+'.webp')
  game.dataset.floor=Math.floor(r.number/100)
  scene.style.filter=(storyMode?['','', 'sepia(.23) saturate(.82) ','saturate(.74) hue-rotate(14deg) ',''][game.dataset.floor]:'')+'brightness(1.1) hue-rotate('+((index%4-2)*8)+'deg)'
  $('door').animate([{opacity:.05,scale:1.16},{opacity:1,scale:1}],{duration:650})
  status('closed',index?(storyMode?['四楼','三楼','二楼'][Math.floor(index/8)]+'　·　':'')+'第 '+(index+1)+' / '+rooms.length+' 间　·　开门检查':'至少救出 '+targetCount()+' 人　·　遇到异常立即关门')
- playDoorEvent()
+ corridor();playDoorEvent()
 }
 function markers(){
  scene.querySelectorAll('button').forEach(b=>b.remove())
- if(r.done)return
+ showPickup();if(r.done)return
  r.spots.forEach(([name,x,y,w,h],i)=>{
  if(r.checked.has(i))return
  let b=document.createElement('button');b.className='spot';b.style.left=x+w/2+'%';b.style.top=y+h/2+'%';b.ariaLabel=b.title=name;b.onclick=()=>inspect(i);scene.append(b)
@@ -1254,17 +1494,41 @@ openBtn.onclick=()=>{
  if(!r.sceneReady){
  const here=r
  status('loading','正在加载宿舍……')
- preload('room'+r.layout+'.webp').then(ok=>{
+ preload('room'+r.view+'.webp').then(ok=>{
  if(r!==here||state!='loading')return
  status('closed',ok?'':'网络不稳，点击开门重试')
  if(ok){r.sceneReady=true;openBtn.onclick()}
  })
  return
  }
+ if(r.rush&&!r.directReady){
+ const here=r
+ status('loading','门后有动静……')
+ prepare(r)
+ r.ready.then(ok=>{
+ if(r!==here||state!=='loading')return
+ r.directReady=ok.every(Boolean)
+ status('closed',r.directReady?'':'加载中断，请重试')
+ if(r.directReady)openBtn.onclick()
+ })
+ return
+ }
  const firstSearch=!r.visited&&index===0
  r.visited=true;fx('open');game.classList.add('inside');markers()
  status('search',firstSearch?'点击白圈搜查　·　至少救出 '+targetCount()+' 人':'点击白圈搜查')
- openingEvent()
+ openingEvent();roomWeather()
+ if(r.rush){
+ r.rush=false
+ status('opening','门后有动静……')
+ const id=++inspectId
+ const startAt=gameTime()+360
+ function enter(){
+ if(id!==inspectId||state!=='opening')return
+ if(paused||gameTime()<startAt){tick=requestAnimationFrame(enter);return}
+ resolveSpot(r.target,r.spots[r.target])
+ }
+ tick=requestAnimationFrame(enter)
+ }
 }
 const detail=$('detail'), closeup=$('closeup')
 const views={'柜':'locker','被':'quilt','床':'under'}
@@ -1286,6 +1550,7 @@ function expressionCue(view){
 }
 let dangerVisible=false,inspectId=0,actionTimer,exitTimer,soundTimer
 function cancelInspection(){
+ $('echoActor').style.display='none'
  dangerVisible=false;inspectId++;clearTimeout(actionTimer);clearTimeout(exitTimer);clearTimeout(soundTimer)
  draftLayer?.remove();draftLayer=null
  scene.style.setProperty('--dim','0')
@@ -1313,7 +1578,7 @@ async function inspect(i){
  if(id!=inspectId)return
  const scrap=!occupied&&paperHere(i)
  const figure=$('peek')
- const seated=occupied&&!r.loop&&(r.kind=='g'||view=='locker')
+ const seated=occupied&&!r.loop&&r.kind!=='g'&&view==='locker'
  figure.style.display=seated?'block':'none'
  figure.style.backgroundImage=seated?'url('+picture(r.kind=='g'?r.attack:r.frames[0])+')':'none'
  closeup.style.setProperty('--scene',portrait&&loaded[3]?'url('+picture(portrait)+')':'url('+view+'.webp)')
@@ -1321,12 +1586,12 @@ async function inspect(i){
  scene.getAnimations().forEach(a=>a.cancel())
  fx(k,spot[1]>50?.32:-.32);resolveSpot(i,spot);return
  }
- dangerVisible=occupied&&!r.loop&&r.kind!='s'
+ dangerVisible=occupied&&r.kind==='f'
  if(dangerVisible&&r.kind=='f')expressionCue(view)
  detail.hidden=false;detail.className=view+(scrap?' scrap':'')+(dangerVisible&&r.kind=='f'?' offbeat':'')+(occupied?' occupied':'')+(occupied&&r.kind=='g'?' haunted':'')
  closeup.style.setProperty('--direction',spot[1]>50?'-1':'1')
  soundTimer=setTimeout(()=>fx(k,spot[1]>50?.32:-.32),205)
- const back=occupied?(r.kind=='g'?930:1380):1760
+ const back=occupied?840:1550
  actionTimer=setTimeout(()=>{
  if(id!==inspectId)return
  if(i===r.slot)msg.textContent='摸到了一样东西。';else if(scrap)msg.textContent='有张旧纸。';else if(occupied)msg.textContent='有动静……';else msg.textContent=k=='床'?'床底没人。':k=='柜'?'柜子里没人。':'被子里没人。'
@@ -1346,6 +1611,11 @@ async function inspect(i){
 // Harmless drafts use the actual curtain/window/net in each room.
 let draftLayer
 function draft(){
+ if(r.view>=3){
+ const glass=scene.querySelector('.viewGlass')
+ if(glass&&!reduced())glass.animate([{background:'#c9e4fa00'},{background:'#c9e4fa26'},{background:'#c9e4fa00'}],{duration:1200})
+ tone(430,920,1.3,.06,'noise',0,bus,.35);return
+ }
  const layout=r.layout
  const cloth=layout!==1
  const layer=document.createElement('div')
@@ -1379,7 +1649,7 @@ function resolveSpot(i,spot){
  r.checked.add(i);r.done=r.checked.size==r.spots.length;markers()
  const breeze=!loot&&!picked&&r.kind==='e'&&r.checked.size===r.draftAt
  if(breeze)draft()
- const note=breeze?['窗帘动了一下，是风','窗框轻响了两声','风吹动了蚊帐'][r.layout]:'这里没人'
+ const note=breeze?['窗帘动了一下，是风','窗框轻响了两声','风吹动了蚊帐','风掠过窗台','阳台门响了一下','窗玻璃轻轻震动'][r.view]:'这里没人'
  status(r.done?'clear':'search',loot?useNotes[loot]:picked?'收进了拾遗簿　·　'+(r.done?'本间已查完':'还剩 '+(r.spots.length-r.checked.size)+' 处'):r.done?'已经查完，是空房。':note+'　·　还剩 '+(r.spots.length-r.checked.size)+' 处')
  return
  }
@@ -1387,9 +1657,9 @@ function resolveSpot(i,spot){
  if(r.frames){historyCast[r.student]=r.expression;try{localStorage.setItem('night.cast.3',JSON.stringify(historyCast))}catch{}}
  const xx=(spot[1]+spot[3]/2)/100,yy=(spot[2]+spot[4]/2)/100
  dangerVisible=r.kind=='f'
- const mimic=r.kind=='f',turn=2000,grace=1400,freeze=mimic&&bag.lamp?1000:0
- let t0=gameTime(),ghost=r.kind=='g',last=-1,period=ghost?(r.route==="normal"?1500+Math.random()*500:2100+Math.random()*150):mimic?turn+freeze+grace:3000
- deadline=t0+period
+ const mimic=r.kind=='f',turn=1000,grace=1000,freeze=mimic&&bag.lamp?1000:0
+ let t0=gameTime(),ghost=r.kind=='g',last=-1,period=ghost?r.duration:mimic?turn+freeze+grace:2000
+ r.span=period;deadline=t0+period
  if(ghost&&!r.loop)alarm();else if(!ghost){music('warm');status('walk','有人走出来了……')}
  const side=xx<.5?-1:1
 
@@ -1398,12 +1668,12 @@ function resolveSpot(i,spot){
  // changes silhouette height, not distance from the camera.
  const horizon=[.455,.46,.445][r.layout]
  const edge=side<0?[.29,.31,.36][r.layout]:[.72,.665,.68][r.layout]
- const depth=locker?[.753,.87,.87][r.layout]:upper?[.775,.78,.723][r.layout]:under ? .835:.805
+ const depth=locker?Math.min(.89,(spot[2]+spot[4])/100):upper?[.775,.78,.723][r.layout]:under ? .835:.805
  const exit=side*(r.student%2?-1:1)
  const gates=upper?[0,320,680,1040,1390,1790,2160,2550]:
    under?[0,350,790,1110,1440,1780,2120,2520]:[0,300,660,1000,1340,1700,2060,2480]
  function stride(i){
- const start=locker?[.329,.79,.216][r.layout]:edge
+ const start=locker?xx:r.view>=3?xx*.56+edge*.44:edge
  const lane=[start,start+(.5-start)*(locker?.32:upper?.05:.19),edge+(.5-edge)*.40,.5+side*.052,.5+side*.014,.5,.5+exit*.05,.5+exit*.141]
  const floor=depth+(.922-depth)*[0,0,.05,.18,.34,.53,.74,1][i]
  let foot=floor,pose=[.54,.65,.85,1,1,.99,1,1][i],angle=0,clip=0
@@ -1419,10 +1689,10 @@ function resolveSpot(i,spot){
  }else if(locker&&i===0)clip=21
  return {x:lane[i],foot,size:(floor-horizon)*1.02*pose,angle,clip}
  }
- function show(src,x,bottom,height,tilt,light,opacity=1,clip=0){
+ function show(src,x,bottom,height,tilt,light,opacity=1,clip=0,target=actor){
  const motion='translate(-50%,-100%) rotate('+tilt+'deg)'
  const inset=clip?'inset(0 '+(side>0?20+clip:0)+'% 0 '+(side<0?20+clip:0)+'%)':'none'
- Object.assign(actor.style,{display:'block',height:height+'px',left:x+'px',top:bottom+'px',opacity,clipPath:inset,backgroundImage:'url('+picture(src)+')',transform:motion,filter:'brightness('+light+') saturate(.78)'})
+ Object.assign(target.style,{display:'block',height:height+'px',left:x+'px',top:bottom+'px',opacity,clipPath:inset,backgroundImage:'url('+picture(src)+')',transform:motion,filter:'brightness('+light+') saturate(.78)'})
  }
  // Keep the original hiding place and the paused game clock for both encounters.
  function haunt(){
@@ -1486,45 +1756,32 @@ function resolveSpot(i,spot){
  }
  advance()
  }
+ let echoPose=-1
+ function secondStudent(t,box){
+  const frame=Math.min(4,Math.floor((t-1000)/210))
+  if(frame===0&&echoPose<0)tone(152,48,.23,.17)
+  if(frame===3&&echoPose!==3)fx('step')
+  echoPose=frame
+  const pose=stride(frame)
+  show(r.frames[frame],box.x+pose.x*box.width,box.y+pose.foot*box.height,box.height*pose.size,pose.angle,.71,.98,pose.clip,$('echoActor'))
+ }
  function follow(){
- // The duplicate is a second occupant, never a second rescue.
- const out=gameTime()
- const hold=bag.lamp?1000:0
- deadline=out+2000+hold
- dangerVisible=true
- music('panic')
- status('attack',names[r.student]+' 已出门　·　关门！')
- fx('step')
- tone(230,79,.34,.16,'triangle',.28,bus)
- let revealed=false
- function chase(){
- if(paused){tick=requestAnimationFrame(chase);return}
- const elapsed=gameTime()-out
- if(elapsed>=1000&&!revealed){
- revealed=true
- fx('step')
- if(bag.lamp){
- bag.lamp=0
- flashLamp()
- }
- }
- if(elapsed>=2000+hold)return safeguard()
- const box=scene.getBoundingClientRect()
- if(elapsed>=1000){
- const q=Math.max(0,(elapsed-1000-hold)/1000)
- if(q<.42){
- const i=Math.min(4,Math.floor(q*12)),pose=stride(i)
- show(r.frames[i],box.x+pose.x*box.width,box.y+pose.foot*box.height,box.height*pose.size,pose.angle,.72,1,pose.clip)
- }else{
- const u=(q-.42)/.58,pose=stride(4)
- const size=box.height*pose.size
- const height=size+(Math.min(innerHeight,box.width*1.1,box.height*1.4)-size)*u*u
- show(r.attack,box.x+box.width*(pose.x+(.5-pose.x)*u),box.y+box.height*pose.foot+(height-size)*.51,height,side*7*(1-u),.95)
- }
- }
- tick=requestAnimationFrame(chase)
- }
- chase()
+  $('echoActor').style.display='none'
+  const out=gameTime(),hold=bag.lamp?1000:0
+  r.span=2000+hold;deadline=out+1000+hold;dangerVisible=true
+  music('panic');status('attack',names[r.student]+' 已出门　·　关门！')
+  if(hold){bag.lamp=0;flashLamp()}
+  tone(229,78,.36,.15,'triangle',.025,bus)
+  function chase(){
+   if(paused){tick=requestAnimationFrame(chase);return}
+   if(gameTime()>=deadline)return safeguard()
+   const u=Math.max(0,(gameTime()-out-hold)/1000),pose=stride(4)
+   const box=scene.getBoundingClientRect(),size=box.height*pose.size
+   const height=size+(Math.min(innerHeight,box.width*1.1,box.height*1.4)-size)*u*u
+   show(r.attack,box.x+box.width*(pose.x+(.5-pose.x)*u),box.y+box.height*pose.foot+(height-size)*.51,height,side*7*(1-u),.95)
+   tick=requestAnimationFrame(chase)
+  }
+  chase()
  }
  if(r.loop){haunt();return}
 
@@ -1602,7 +1859,7 @@ function resolveSpot(i,spot){
  bag.lamp=0;flashLamp()
  }
  }
- else if(mimic&&state=='walk'&&t>=turn-500){
+ else if(mimic&&state=='walk'&&t>=turn-170){
  status('warning','脚步声停了……')
  tone(1900,240,.2,.16,'noise',0,bus)
  tone(330,160,.16,.055,'triangle',.04,bus)
@@ -1655,8 +1912,9 @@ function resolveSpot(i,spot){
  show(near?r.attack:r.far,x,feet,height,tilt,light,fade)
  }
  }else{
+ if(r.double&&t>=1000&&t<2000)secondStudent(t,box)
  const warning=state=='warning'
- const frame=warning?4:gates.reduce((a,g,i)=>t>=g?i:a,0)
+ const frame=warning?4:gates.reduce((a,g,i)=>t*(mimic?2:1.5)>=g?i:a,0)
  if(last!==frame||w!==lastWidth||h!==lastHeight){
  const changed=last!==frame
  lastWidth=w;lastHeight=h;last=frame
@@ -1675,9 +1933,13 @@ function resolveSpot(i,spot){
  }
  if(p<1){tick=requestAnimationFrame(move);return}
  if(fear){safeguard();return}
- saved++;r.done=true;actor.style.display='none';tone(784,784,1.5,.16);tone(988,988,1.3,.12,'sine',.17)
+ saved++;r.done=true;actor.style.display='none';if(!r.double){tone(784,784,1.5,.16);tone(988,988,1.3,.12,'sine',.17)}
  if(r.double){follow();return}
- status('clear',names[r.student]+' 已获救　·　可以去下一间了');farewell()
+ r.rescued=true;r.checked.add(r.target)
+ if(storyMode&&r.checked.size<r.spots.length){
+ r.done=false;markers();status('search',names[r.student]+' 已获救　·　可继续搜查');farewell()
+ }else{
+ status('clear',names[r.student]+' 已获救　·　可以去下一间了');farewell()}
  let id=++run;setTimeout(()=>{if(id==run)music('quiet')},1050)
  }
  tick=requestAnimationFrame(move)
@@ -1727,7 +1989,7 @@ function behindDoor(){
  knockTimer=setTimeout(impact,570+Math.random()*360)
 }
 function shut(auto=false){
- if(closeBtn.disabled||!game.classList.contains('inside'))return
+ if(!r.locks||closeBtn.disabled||!game.classList.contains('inside'))return
  if(paused)return
 
  if(auto!==true&&state==='attack'){
@@ -1738,7 +2000,7 @@ function shut(auto=false){
  hideItems()
  const safe=dangerVisible||state=='attack'||state=='warning'
  cancelInspection();cancelAnimationFrame(tick);run++;actor.style.display='none';music('quiet');fx('slam')
- game.classList.remove('inside')
+ game.classList.remove('inside');wear();clearTimeout(fallTimer)
  if(safe){r.done=true;behindDoor()}
  status('closed',safe?'挡住了「'+r.name+'」　·　快去下一间':r.done?'本间已查完':'门已关上　·　可以重新检查')
 }
@@ -1748,7 +2010,10 @@ let lastMove=-Infinity
 nextBtn.onclick=()=>{
  if(nextBtn.disabled||performance.now()-lastMove<480)return
  lastMove=performance.now()
- if(state=='clear')shut()
+ if(state==='clear'||canWalk()){
+ if(r.locks)shut()
+ else clearPassage()
+ }
  if(index===rooms.length-1)return finish(false)
  const previous=r,stairs=downstairs()
  if(!stairs)fx('next');index++
@@ -1757,6 +2022,7 @@ nextBtn.onclick=()=>{
  if(!r.event&&(!storyMode||index%8!==0)&&previous.late&&previous.waited&&!previous.visited)lastCall(previous)
 }
 function finish(dead){
+ clearTrap()
  leaveDoor();ask.hidden=true
  stopKnocking()
  cancelInspection();cancelAnimationFrame(tick);run++;state='end';game.classList.remove('danger');closeBtn.disabled=true
@@ -1765,7 +2031,7 @@ function finish(dead){
  const code=endingFor(dead)
  e.querySelector('h2').textContent=titles[code]
  $('nightStats').textContent='极限关门 '+perfect+' / '+eligible+'　·　惊险关门 '+closeCalls+' 次'
- e.querySelector('p').textContent='获救 '+saved+' / '+total+' 人。'+(dead?(r.number)+' 室的「'+r.name+'」闯了出来。':saved===total?'值班簿上的名字都打上了勾。天亮时，学生们把一封联名感谢信塞进了值班室。今晚你做得很好。':saved>=targetCount()?'你把他们平安带到了楼下。值班簿上还有 '+(total-saved)+' 个名字没能划去。':'带回的学生不足一半。楼上又响起了敲门声。')
+ e.querySelector('p').textContent='获救 '+saved+' / '+total+' 人。'+(dead?(r.breached?'走廊里的东西撞开了 '+r.number+' 的门。':(r.number)+' 室的「'+r.name+'」闯了出来。'):saved===total?'值班簿上的名字都打上了勾。天亮时，学生们把一封联名感谢信塞进了值班室。今晚你做得很好。':saved>=targetCount()?'你把他们平安带到了楼下。值班簿上还有 '+(total-saved)+' 个名字没能划去。':'带回的学生不足一半。楼上又响起了敲门声。')
  refreshLedger()
  extra=!dead&&found.length===5
  $('review').hidden=!found.length
@@ -1798,8 +2064,9 @@ function chooseMode(show){
 $('begin').onclick=()=>{fx();preload('door.webp');preload('phone.webp');chooseMode(true);$('start').focus({preventScroll:true})}
 $('returnCover').onclick=()=>{fx();chooseMode(false);$('begin').focus({preventScroll:true})}
 function returnHome(){
+ $('echoActor').style.display='none'
  run++;openingId++;cancelAnimationFrame(tick);clearTimeout(interlude)
- stopReel();leaveDoor();stopKnocking();cancelInspection()
+ clearTrap();stopReel();leaveDoor();stopKnocking();cancelInspection()
  introBus?.disconnect();introBus=null
  for(const id of ['pause','photo','reader','end'])$(id).close()
  for(const id of ['door','flash'])$(id).getAnimations().forEach(a=>a.cancel())
@@ -1820,7 +2087,7 @@ let introBus,openingId=0
 function prologue(full){
  if(state==='intro')return
  state='intro';preload('door.webp')
- for(const file of ['room0','room1','room2'])preload(file+'.webp')
+ preload('objects.webp')
  audio();music('off')
  const screen=$('prologue'),stamp=$('stamp'),lines=$('introLines')
  const id=++openingId,begin=gameTime()
@@ -1887,11 +2154,15 @@ function prologue(full){
 $('start').onclick=()=>prologue(false)
 $('story').onclick=()=>prologue(true)
 $('again').onclick=()=>start(storyMode)
-document.onkeydown=e=>{if(state==='intro')return;if(state==='menu'&&e.code==='Escape'&&!$('routes').hidden)$('returnCover').onclick();if(!paused&&!reader.open&&!$('photo').open&&e.code=='Space'&&state!='menu'&&state!='end'){e.preventDefault();if(!e.repeat)shut()}}
+document.onkeydown=e=>{if(state==='intro'||state==='breach')return;if(state==='attack'&&e.code==='Space'&&e.target!==closeBtn){e.preventDefault();return}if(state==='menu'&&e.code==='Escape'&&!$('routes').hidden)$('returnCover').onclick();if(!paused&&!reader.open&&!$('photo').open&&e.code=='Space'&&state!='menu'&&state!='end'){e.preventDefault();if(!e.repeat)shut()}}
 
 const maps=[
  [['衣柜',26.5,19,6,51],['左下铺棉被',10,60,13,14],['右下铺棉被',77,58,15,14],['左侧床',10,73,15,19],['右上铺棉被',76,17,16,11]],
  [['木柜',81,10,11,74],['左下铺棉被',8,59,17,12],['右下铺棉被',68,57,11,10],['左侧床',10,72,16,18],['左上铺棉被',9,12,14,12]],
  [['衣柜',8,10,13.5,78],['左下铺棉被',22,54,13,13],['右下铺棉被',77,61,15,14],['右侧床',78,74,14,17],['左上铺棉被',27,12,9,13]]
+,
+ [['衣柜',3,11,14,74],['后排上铺棉被',51,22,19,10],['后排下铺棉被',52,49,18,12],['右下铺棉被',78,59,16,15],['右侧床',81,78,13,14]],
+ [['铁柜',89,8,10,76],['左上铺棉被',12,10,15,17],['左下铺棉被',12,52,14,15],['左侧床',15,73,12,10],['后排上铺棉被',58,23,14,11]],
+ [['木柜',20,10,13,68],['左下铺棉被',3,63,13,16],['右下铺棉被',87,53,12,16],['右侧床',87,74,12,14],['左上铺棉被',35,19,13,13]]
 ]
 </script></body></html>
