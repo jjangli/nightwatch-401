@@ -34,9 +34,6 @@ dialog{max-height:90dvh;width:min(90%,465px);padding:26px 30px;background:#10191
 #controls{bottom:var(--gap);display:flex;gap:10px;width:min(90%,570px)}#controls button{flex:1;padding:0 4px;background-color:#0a1312ee}
 #actor{position:absolute;pointer-events:none;transform:translate(-50%,-50%);background:center/contain no-repeat;aspect-ratio:1;filter:brightness(.77) drop-shadow(0 8px 12px black)}
 .danger #flash{box-shadow:inset 0 0 22vmin #a00;animation:blink .32s infinite}.danger #msg{color:#ffd9ce;background:#7b100b}
-.spot{position:absolute;transform:translate(-50%,-50%);padding:0;width:48px;height:48px;border:0;background:none}
-.spot:before{content:"";width:21px;height:21px;border:1px solid #fff;border-radius:100%;background:radial-gradient(#fff 0 20%,#0005 25%);box-shadow:0 0 10px #fff6;animation:blink 2s infinite}
-.spot:active:enabled{transform:translate(-50%,-50%)}.spot:hover:before{background:#b63a28}
 @keyframes shake{20%,60%{translate:3px -2px}40%,80%{translate:-3px 2px}}
 @media(max-width:750px),(max-height:500px){header,footer{font-size:12px;letter-spacing:1px}.tools{gap:0}#hud{font-size:14px;letter-spacing:0}#controls button{font-size:15px;gap:5px;height:44px}#msg{bottom:calc(var(--gap) + 50px);font-size:14px}nav{gap:9px}nav button{font-size:15px;height:40px;width:175px}.sub{letter-spacing:.15em;margin-bottom:10%}}
 @media(max-aspect-ratio:1/1){#menu{width:67vw;top:47%}#hall{background-position:57% center}.logo strong{font-size:4vw}.sub{margin-bottom:18%;font-size:16px}nav button{width:205px;height:50px}#hud{top:13%}#scene{height:52dvh;width:100vw}#controls button{height:55px}#msg{bottom:calc(var(--gap) + 75px)}#controls{gap:5px}}
@@ -531,13 +528,34 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 @media(prefers-reduced-motion:reduce){#shade43:before,#shade43:after,.playing #scene,.playing #panel{animation:none!important}#shade43:before{opacity:var(--density);transform:translateX(-53%)}}
 @media(orientation:landscape) and (max-width:1000px){.playing #lockMeter{display:block;margin:0}}
 #note{max-height:88dvh;overflow:auto}
+#points44{position:absolute;z-index:6;pointer-events:none}
+main:not(.playing.inside) #points44{display:none}
+#points44 .spot{display:grid;place-items:center;position:absolute;pointer-events:auto;appearance:none;-webkit-appearance:none;box-sizing:border-box;width:44px;height:44px;padding:0;border:none;line-height:1;outline-offset:-3px;opacity:1;background:transparent;transform:translate(-50%,-50%);touch-action:manipulation}
+#points44 .ring44{display:block;box-sizing:border-box;width:24px;height:24px;border:2px solid #fff;border-radius:50%;background:#041110aa;box-shadow:0 0 0 1px #000b,0 1px 6px #000,0 0 11px #ffffffe6;pointer-events:none}
+.ring44:after{content:"";display:block;margin:6px;width:8px;height:8px;border-radius:50%;background:white;box-shadow:0 0 5px white}
+#points44 .spot:active .ring44,#points44 .spot:focus-visible .ring44{background:#96352b}
+#points44.aim44 .ring44{border-color:#ffe2a3;background:#502009cc}
+#points44.aim44 .ring44:after{background:#ffe2a3}
+@media (prefers-reduced-motion:no-preference){.ring44{animation:glow44 2.4s ease-in-out infinite}}
+@keyframes glow44{50%{box-shadow:0 0 0 1px #000b,0 1px 6px #000,0 0 0 5px #fff2}}
+#game.breaching #door,#game.breaching #shade43,#game.breaching #msg{display:none}
+#game.breaching #scene{animation:none;pointer-events:none}
+#game.breaching #intruder{position:absolute;display:block;inset:21% auto auto 31%;width:44%;height:56%;transform:translateX(-50%);background:no-repeat center bottom/contain;animation:none;filter:grayscale(.65) brightness(.86);pointer-events:none}
+#intruder.waiting44{background-image:radial-gradient(ellipse 12% 14% at 50% 26%,#040605 94%,transparent),radial-gradient(ellipse 26% 44% at 50% 70%,#030504 57%,transparent 97%)!important}
+#game #emergency{width:min(44vw,192px);height:clamp(56px,10vh,76px);font-size:clamp(16px,4vw,20px);box-shadow:0 0 0 100vmax #090b0c33,0 0 20px #b755423d}
+#emergency:after{animation:none;transform:scaleX(var(--clock,1))}
+#fail44{position:absolute;inset:0;display:none;pointer-events:none;background:radial-gradient(ellipse,#5f65662b 0%,#101415ad 54%,#020303ed 85%);z-index:23}
+#game.fall44 #fail44{display:block}
+#game.fall44 #room{filter:grayscale(1) brightness(.52) blur(3px)}
+#game.fall44 #intruder,#game.fall44 #hud,.fall44 header{visibility:hidden}
+#face44{position:absolute;top:49%;left:50%;width:min(112vw,95vh);height:min(112vw,95vh);background:center center/contain no-repeat;filter:grayscale(1) contrast(.85) brightness(.78) blur(clamp(4px,1.35vmin,12px));mask-image:radial-gradient(ellipse,#000 36%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse,#000 36%,transparent 72%)}
 </style>
 <body><main id="game">
-<div id="hall"></div><div id="room"><div id="scene"></div></div>
+<div id="hall"></div><div id="room"><div id="scene"><div id="intruder" aria-hidden="true"></div></div></div>
 <div id="detail" hidden aria-hidden="true"><div id="closeup"><div class="interior"></div><div id="peek"></div><div class="leaf left"></div><div class="leaf right"></div><div class="fold"></div><div class="beam"></div></div></div>
-<div id="door"><div id="intruder" aria-hidden="true"></div><div id="panel"><div id="plate"></div><div class="slit"><span id="footShade"></span></div><div class="transom"><span id="transomShade"></span></div><div id="lever"></div></div></div>
+<div id="door"><div id="panel"><div id="plate"></div><div class="slit"><span id="footShade"></span></div><div class="transom"><span id="transomShade"></span></div><div id="lever"></div></div></div>
 <div id="shade"></div><div id="echoActor" aria-hidden="true"></div><div id="actor"></div><div id="flash"></div>
-<div id="shade43" aria-hidden="true"></div><div id="veil43" aria-hidden="true"></div><div id="grain"></div>
+<div id="shade43" aria-hidden="true"></div><div id="veil43" aria-hidden="true"></div><div id="fail44" aria-hidden="true"><div id="face44"></div></div><div id="grain"></div>
 <div id="frame"><i></i><i></i><i></i><i></i></div>
 <header><div class="rec"><em></em> REC <span id="timer">00:00:00</span></div>
 <div class="tools"><button id="exitGame" type="button" title="退出本局，返回主页">退出</button><button id="sound" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button><button id="full" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></div></header>
@@ -551,7 +569,7 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 <button id="story" class="mode"><span>剧情版</span><small>24 间</small></button>
 <button id="returnCover">‹ 返回</button></nav></section>
 <footer><span>SP &nbsp; ▷ &nbsp; CAM 04</span><span>2000.09.14 &nbsp; 02:17</span></footer>
-<div id="play" hidden><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span><span id="sanity43"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
+<div id="play" hidden><div id="points44" hidden></div><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span><span id="sanity43"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
 <div id="change43" role="status" hidden></div><div id="controls"><button id="calm43" hidden>安抚</button><button id="openDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l9-2v20L6 20m9-16h4v17m-8-9h1"/></svg><span id="openLabel">开门</span></button><button id="closeDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-5-9h2"/></svg>关门</button><button id="next"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg><span>下一间</span></button></div></div>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <linearGradient id="metal" x2="0.2" y2="1"><stop stop-color="#665843"/><stop offset=".3" stop-color="#edd29b"/><stop offset=".57" stop-color="#a28354"/><stop offset="1" stop-color="#523d2a"/></linearGradient>
@@ -749,7 +767,7 @@ function pauseGame(){
 $('pause').oncancel=e=>e.preventDefault()
 $('resume').onclick=()=>{
  const elapsed=performance.now()-blockedAt
- offset+=elapsed;epoch+=elapsed;paused=false;$('pause').close();audio();music(mode)
+ offset+=elapsed;epoch+=elapsed;paused=false;$('pause').close();audio();music(mode);recover44()
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()})
 window.addEventListener('pagehide',pauseGame)
@@ -844,7 +862,7 @@ function wear(){
 }
 function clearPassage(){
  cancelAnimationFrame(tick);cancelInspection();actor.style.display='none'
- game.classList.remove('inside','danger');scene.replaceChildren()
+ game.classList.remove('inside','danger');scene.replaceChildren($('intruder'))
  music('quiet')
 }
 function canWalk(){
@@ -856,29 +874,46 @@ function showPickup(){
  b.className='pickFloor';b.ariaLabel='捡起'+items[r.item]
  b.innerHTML=r.item==='film'?'<span></span>':'<svg viewBox="0 0 120 100"><use href="#art-'+r.item+'"/></svg>'
  b.style.left=(r.seed%2?42:61)+'%'
- b.onclick=()=>{if(paused||!['search','clear'].includes(state)||!r.item)return;const key=r.item;giveItem();b.remove();equipment();msg.textContent=useNotes[key]}
+ b.onclick=()=>{if(paused||!['search','clear'].includes(state)||!r.item)return;const key=r.item;giveItem();b.remove();equipment();msg.textContent=itemText44(key)}
  scene.append(b)
 }
-let trapFrame,trapId=0,trapBus,breachEnd=0
+let trapDeadline44,trapFrame,trapId=0,trapBus,breachEnd=0
+function trapWatch44(deadline,callback){
+ clearTimeout(trapDeadline44)
+ const id=trapId
+ function update(){
+  if(id!==trapId||state!=='breach')return
+  const left=deadline-gameTime()
+  if(paused||left>0){trapDeadline44=setTimeout(update,paused?100:Math.ceil(left));return}
+  callback()
+ }
+ update()
+}
 function clearTrap(){
+ clearTimeout(trapDeadline44)
  trapId++;cancelAnimationFrame(trapFrame);trapBus?.disconnect();trapBus=null
- $('emergency').hidden=true;game.classList.remove('breaching','omen')
+ $('emergency').hidden=true;game.classList.remove('breaching','omen','fall44')
 }
 function armTrap(){
  clearTrap()
- const id=trapId,begin=gameTime(),strike=Math.random()<.8
- const shape='cast/b2-6.webp'
- preload(shape).then(ok=>{if(ok&&trapId===id)$('intruder').style.backgroundImage='url('+picture(shape)+')'})
+ const id=trapId,begin=gameTime(),strike=Math.random()<.4
+ if(!strike)return
+ const shape='cast/b2-6.webp',near='cast/b2-7.webp'
+ $('intruder').style.backgroundImage='';$('intruder').classList.add('waiting44')
+ $('face44').style.backgroundImage=''
+ preload(near).then(ok=>{if(ok&&trapId===id&&!r.breached)$('face44').style.backgroundImage='url('+picture(near)+')'})
+ preload(shape).then(ok=>{if(ok&&trapId===id){$('intruder').classList.remove('waiting44');$('intruder').style.backgroundImage='url('+picture(shape)+')'}})
  let stage=0
  function check(){
   if(id!==trapId)return
   if(paused){trapFrame=requestAnimationFrame(check);return}
   const now=gameTime()
   if(stage===2){
-   if(now>=breachEnd){r.breached=true;finish(true);return}
+   if(now>=breachEnd)return failTrap44()
+   $('emergency').style.setProperty('--clock',String((breachEnd-now)/500))
   }else if(state!=='closed'||reader.open||$('photo').open)return
   else if(!stage&&now-begin>=5000){
-   if(!strike)return
+   if(!r.sceneReady){if(now-begin<8000)trapFrame=requestAnimationFrame(check);return}
    stage=1;game.classList.add('omen')
    if(ctx){trapBus=ctx.createGain();trapBus.connect(master)
     tone(107,57,.8,.27,'sine',0,trapBus,.22);tone(254,960,.74,.045,'triangle',0,trapBus,.18)
@@ -888,16 +923,41 @@ function armTrap(){
    breachEnd=now+760
   }else if(stage===1&&now>=breachEnd){
    stage=2;status('breach','');game.classList.remove('omen');game.classList.add('breaching')
-   $('emergency').hidden=false;breachEnd=now+500
+   $('emergency').style.setProperty('--clock','1');$('emergency').hidden=false;breachEnd=gameTime()+500;trapWatch44(breachEnd,failTrap44)
    fx('slam');tone(118,43,.45,.32)
   }
   trapFrame=requestAnimationFrame(check)
  }
  trapFrame=requestAnimationFrame(check)
 }
+function failTrap44(){
+ if(state!=='breach'||r.breached)return
+ r.breached=true
+ cancelAnimationFrame(trapFrame)
+ const start=gameTime(),id=trapId,still=reduced()
+ $('emergency').hidden=true;game.classList.add('fall44')
+ trapWatch44(start+820,()=>finish(true))
+ const face=$('face44')
+ face.style.backgroundImage=face.style.backgroundImage||$('intruder').style.backgroundImage||'radial-gradient(ellipse 27% 45%,#717777,transparent)'
+ tone(104,42,.58,.16,'triangle',0,trapBus||master,.06)
+ tone(540,95,.53,.076,'noise',0,trapBus||master,.08)
+ function fall(){
+  if(id!==trapId||state!=='breach')return
+  if(paused){trapFrame=requestAnimationFrame(fall);return}
+  const p=Math.min(1,(gameTime()-start)/820),q=Math.min(1,p/.54)
+  const z=still?.83:.32+.78*(1-(1-q)**2)
+  face.style.transform='translate('+(-50-(still?0:16*(1-q)))+'%,-50%) scale('+z+')'
+  face.style.opacity=String(.76*Math.min(1,.24+p*4,(1-p)*2.8))
+  $('fail44').style.backgroundColor='rgba(2,4,5,'+(Math.max(0,p-.51)*2)+')'
+  if(p>=1){finish(true);return}
+  trapFrame=requestAnimationFrame(fall)
+ }
+ fall()
+}
+
 function saveDoor(e){
  if(state!=='breach'||paused||e?.isPrimary===false)return
- if(gameTime()>=breachEnd){r.breached=true;finish(true);return}
+ if(r.breached||gameTime()>=breachEnd)return failTrap44()
  if(breachEnd-gameTime()<=300)changeMind(2)
  clearTrap();sealRoom();wear();fx('slam')
  status('closed','已封门　·　请继续夜巡')
@@ -1224,6 +1284,9 @@ function pickupUI(key){
 }
 const meter=$('lockMeter'),mindLabel=$('sanity43')
 function status(s,message){
+ if(s==='search'&&(r.done||!pending44().length)){
+  s='clear';r.done=true;message='本间已查完　·　可继续夜巡'
+ }
  ask.hidden=s!=='closed'||r.done||r.visited||r.asked
  ask.disabled=ask.hidden
  state=s;if(s!=="search")aiming=false;equipment();refreshLedger();msg.textContent=message;msg.classList.toggle('walking',s==='walk')
@@ -1241,6 +1304,7 @@ function status(s,message){
  if(!r.locks){closeBtn.disabled=true;if(s==='attack')msg.textContent='门锁已坏，挡不住了！'}
  if(canWalk())nextBtn.disabled=false
  if(s==='closed'&&!r.locks&&!r.done)msg.textContent='门锁已坏，开门后无法关上。'
+ sync44()
  scene.querySelectorAll('button').forEach(b=>b.disabled=s!=='search'&&!(s==='clear'&&b.className==='pickFloor'))
 }
 const beastNames=['三声客','百眼童','噬心花','倒行者','渊瞳','人蜈','捧面人','浮魂','纵口','长臂客','人面树','叠面','裂面纸人','倒面新娘','帐中人','画皮','水祟','听筒蛛','辘轳首','无面客','鸦天狗','络新妇','笔仙','回身女','雨衣客','谢幕小丑']
@@ -1434,7 +1498,7 @@ function equipment(){
  $('camera').hidden=!bag.instant||(state!=='search'&&!(state==='closed'&&index===0))
  $('camera').disabled=state!=='search'||!bag.instant||!bag.film
  $('shots').textContent=!bag.film?'无相纸':(state==='closed'?'相纸':aiming?'取消':'拍照')+' ×'+bag.film
- $('camera').className=aiming?'aim':''
+ $('camera').className=aiming?'aim':'';points.classList.toggle('aim44',aiming)
  $('key').hidden=!bag.key||!index||state!=='closed'||inaccessible(rooms[index-1])
  $('bolt').hidden=!bag.bolt
  $('lamp').hidden=!bag.lamp
@@ -1446,7 +1510,7 @@ $('key').onclick=()=>{
 $('camera').onclick=()=>{
  if(paused||!bag.instant||!bag.film||state!=='search')return
  aiming=!aiming;fx();equipment()
- msg.textContent=aiming?'选择要拍摄的白圈':'点击白圈搜查'
+ recover44();msg.textContent=aiming?'选择要拍摄的白圈':'点击白圈搜查'
 }
 function snap(i){
  if(!bag.instant||!bag.film||state!=='search'||paused)return
@@ -1598,11 +1662,12 @@ function planRooms(full){
  rooms.forEach(assignReply);castRooms();rollSecrets(counts);assignCalm();supply();arrangeNight();index=0;saved=0
 }
 function arrive(first=false){
+ game.classList.remove("inside","danger");points.hidden=true;scene.getAnimations().forEach(a=>a.cancel());scene.style.setProperty("--dim","0")
  endCalm()
  clearAward()
  leaveDoor()
  stopKnocking()
- r=rooms[index];const here=r;preload('room'+r.view+'.webp').then(ok=>here.sceneReady=ok);prepare(r);prepare(rooms[index+1]);scene.replaceChildren();$('plate').textContent=r.number
+ r=rooms[index];const here=r;preload('room'+r.view+'.webp').then(ok=>here.sceneReady=ok);prepare(r);prepare(rooms[index+1]);scene.replaceChildren($('intruder'));$('plate').textContent=r.number
  scene.style.backgroundImage='url(room'+r.view+'.webp)';scene.style.transform=''
  if(first)for(const file of ['locker','quilt','under','wood','cloth'])preload(file+'.webp')
  if(storyMode&&[6,14].includes(index))preload('landing.webp')
@@ -1613,13 +1678,69 @@ function arrive(first=false){
  status('closed',index?(storyMode?['四楼','三楼','二楼'][Math.floor(index/8)]+'　·　':'')+'第 '+(index+1)+' / '+rooms.length+' 间　·　开门检查':'至少救出 '+targetCount()+' 人　·　遇到异常立即关门')
  corridor();playDoorEvent()
 }
+const points=$('points44')
+function pending44(){
+ return r.spots.map((_,i)=>i).filter(i=>!r.checked.has(i))
+}
+function align44(){
+ if(points.hidden||state!=='search')return
+ const room=$('room')
+ Object.assign(points.style,{left:(room.offsetLeft+scene.offsetLeft)+'px',top:(room.offsetTop+scene.offsetTop)+'px',width:scene.offsetWidth+'px',height:scene.offsetHeight+'px'})
+ // Move an obscured target a few pixels to clear the inventory on short displays.
+ const obstacles=[$('kit'),ledger,$('controls'),$('exitGame'),$('sound'),$('full')].filter(el=>!el.hidden).map(el=>el.getBoundingClientRect()).filter(b=>b.width&&b.height)
+ const area=points.getBoundingClientRect()
+ const placed=[]
+ for(const b of points.querySelectorAll('.spot')){
+  const [,x,y,w,h]=r.spots[+b.dataset.slot]
+  const limit=(v,n)=>Math.max(22,Math.min(n-22,v))
+  const cx=limit((x+w/2)*area.width/100,area.width),cy=limit((y+h/2)*area.height/100,area.height)
+  let left=cx,top=cy
+  outer:for(let d=0;d<=100;d+=5){
+   for(const [dx,dy] of [[0,d],[0,-d],[d,0],[-d,0],[d,d],[-d,d]]){
+    const u=limit(cx+dx,area.width),v=limit(cy+dy,area.height)
+    if(placed.some(([a,b])=>Math.abs(a-u)<36&&Math.abs(b-v)<36))continue
+    if(obstacles.some(o=>area.left+u>o.left-23&&area.left+u<o.right+23&&area.top+v>o.top-23&&area.top+v<o.bottom+23))continue
+    left=u;top=v;break outer
+   }
+  }
+  placed.push([left,top]);b.style.left=left+'px';b.style.top=top+'px'
+ }
+}
+function sync44(){
+ points.hidden=state!=='search'
+ points.replaceChildren()
+ if(points.hidden)return
+ const here=r
+ for(const i of pending44()){
+  const name=here.spots[i][0],b=document.createElement('button')
+  b.type='button';b.className='spot';b.dataset.slot=String(i)
+  b.title=name;b.setAttribute('aria-label',name)
+  const dot=document.createElement('span');dot.className='ring44';b.append(dot)
+  b.onclick=()=>{if(here===r&&b.isConnected!==false&&!reader.open)inspect(i)}
+  points.append(b)
+ }
+ align44()
+}
+function recover44(){
+ if(state!=='search'||paused)return
+ if(points.hidden||points.querySelectorAll('.spot').length!==pending44().length)sync44()
+ else align44()
+}
+window.addEventListener('resize',recover44)
+window.addEventListener('pageshow',recover44)
+window.visualViewport?.addEventListener('resize',recover44)
+if(window.ResizeObserver){
+ const watch44=new ResizeObserver(recover44)
+ for(const el of [scene,$('room'),$('kit'),ledger])watch44.observe(el)
+}
+if(window.MutationObserver)new MutationObserver(recover44).observe(points,{childList:true})
 function markers(){
  scene.querySelectorAll('button').forEach(b=>b.remove())
- showPickup();if(r.done)return
- r.spots.forEach(([name,x,y,w,h],i)=>{
- if(r.checked.has(i))return
- let b=document.createElement('button');b.className='spot';b.style.left=x+w/2+'%';b.style.top=y+h/2+'%';b.ariaLabel=b.title=name;b.onclick=()=>inspect(i);scene.append(b)
- })
+ showPickup()
+}
+function itemText44(key){
+ if(r.done||state==='clear')return items[key]+'已收好　·　本间已查完'
+ return useNotes[key]
 }
 openBtn.onclick=()=>{
  if(paused||state!='closed'||inaccessible(r))return
@@ -1648,7 +1769,7 @@ openBtn.onclick=()=>{
  }
  const firstSearch=!r.visited&&index===0
  r.visited=true;fx('open');game.classList.add('inside');markers()
- status('search',firstSearch?'点击白圈搜查　·　至少救出 '+targetCount()+' 人':'点击白圈搜查')
+ if(!r.rush)status('search','点击白圈搜查　·　剩 '+pending44().length+' 处'+(firstSearch?'　·　至少救出 '+targetCount()+' 人':''))
  openingEvent();roomWeather()
  if(r.rush){
  r.rush=false
@@ -1692,7 +1813,7 @@ function cancelInspection(){
  scene.getAnimations().forEach(a=>a.cancel())
 }
 async function inspect(i){
- if(state!='search'||r.checked.has(i)||paused||$('photo').open)return
+ if(!game.classList.contains('inside')||state!='search'||r.checked.has(i)||paused||$('photo').open)return
  hideItems();if(aiming)return snap(i)
  const spot=r.spots[i],name=spot[0],k=name.at(-1),view=views[k],occupied=r.kind!='e'&&r.target==i
  dangerVisible=false
@@ -1787,7 +1908,7 @@ function resolveSpot(i,spot){
  const breeze=!loot&&!picked&&r.kind==='e'&&r.checked.size===r.draftAt
  if(breeze)draft()
  const note=breeze?['窗帘动了一下，是风','窗框轻响了两声','风吹动了蚊帐','风掠过窗台','阳台门响了一下','窗玻璃轻轻震动'][r.view]:'这里没人'
- status(r.done?'clear':'search',loot?useNotes[loot]:picked?'收进了拾遗簿　·　'+(r.done?'本间已查完':'还剩 '+(r.spots.length-r.checked.size)+' 处'):r.done?'已经查完，是空房。':note+'　·　还剩 '+(r.spots.length-r.checked.size)+' 处')
+ status(r.done?'clear':'search',loot?itemText44(loot):picked?'收进了拾遗簿　·　'+(r.done?'本间已查完':'还剩 '+(r.spots.length-r.checked.size)+' 处'):r.done?'已经查完，是空房。':note+'　·　还剩 '+(r.spots.length-r.checked.size)+' 处')
  return
  }
  scene.querySelectorAll('button').forEach(b=>b.remove())
@@ -2210,8 +2331,8 @@ function finish(dead){
  clearTrap()
  leaveDoor();ask.hidden=true
  stopKnocking()
- cancelInspection();cancelAnimationFrame(tick);run++;state='end';game.classList.remove('danger');closeBtn.disabled=true
- music(dead||saved<targetCount()?'off':'warm');if(dead){fx('slam');tone(130,37,2,.3,'triangle')}
+ cancelInspection();cancelAnimationFrame(tick);run++;state='end';sync44();game.classList.remove('danger');closeBtn.disabled=true
+ music(dead||saved<targetCount()?'off':'warm');if(dead&&!r.breached){fx('slam');tone(130,37,2,.3,'triangle')}
  let e=$('end')
  const code=endingFor(dead)
  e.querySelector('h2').textContent=titles[code]
@@ -2310,7 +2431,7 @@ function returnHome(){
  for(const id of ['flight','play','prologue'])$(id).hidden=true
  $('room').style.transform='';actor.style.display='none';actor.className=''
  $('menu').hidden=false;chooseMode(false);game.className='';delete game.dataset.floor
- paused=false;state='menu';lastMove=-Infinity;deadline=0;offset=0
+ paused=false;state='menu';sync44();lastMove=-Infinity;deadline=0;offset=0
  epoch=Date.now();$('timer').textContent='00:00:00'
  // Discard sounds already scheduled on the previous game's output.
  if(ctx){
