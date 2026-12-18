@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="nightwatch-version" content="51"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+<meta name="nightwatch-version" content="52"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{margin:0;background:#020605;color:#e6e5d9;font:16px "Songti SC","SimSun","Noto Serif CJK SC",serif}
 main{position:fixed;inset:0;overflow:hidden;--pad:clamp(12px,3vmin,36px);--gap:calc(var(--pad) + 2.4vmin)}
 #hall,#room,#shade,#door,#grain,#flash,#frame{position:absolute;inset:0;pointer-events:none}
@@ -636,6 +636,14 @@ main:not(.playing.inside) #points44{display:none}
 @keyframes ping47{80%,100%{box-shadow:0 0 0 12px #ffffff00}0%{box-shadow:0 0 0 1px #ffffff9c}}
 #game.hold47 *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){#game #flight .steps,#duty47 *,#duty47 button:after{animation:none!important}#game #duty47{transition:none;transform:none}}
+
+#routes #returnCover{width:78px;left:0;padding-left:3px;height:44px}
+#safeChoice52{position:absolute;top:calc(100% + 3px);right:0;min-width:116px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;font:15px 'Songti SC',serif;color:#cfdfd8;letter-spacing:.12em;text-shadow:0 1px 4px black;touch-action:manipulation;background:linear-gradient(90deg,transparent,#0b2523ac 30%,#0b25236b)}
+#safe52{appearance:none;-webkit-appearance:none;width:19px;height:19px;margin:0;background:#091513c9;border:1px solid #92aaa3;border-radius:2px;display:grid;place-items:center;cursor:pointer}
+#safe52:checked{background:#a5c9be;border-color:#cdf1e4}
+#safe52:checked:after{content:"";width:5px;height:10px;border:solid #092e26;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(42deg)}
+#safe52:focus-visible{outline:2px solid #e3fdf2;outline-offset:3px}
+@media(max-height:440px){#menu:has(#routes:not([hidden])){top:44%}#routes{gap:5px}#menu:has(#routes:not([hidden])) .sub{margin:3% 0 6%}}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"><div id="intruder" aria-hidden="true"></div></div></div>
@@ -654,7 +662,7 @@ main:not(.playing.inside) #points44{display:none}
 <nav id="routes" aria-label="选择夜巡模式" hidden>
 <button id="start" class="mode"><span>体验版</span><small>12 间</small></button>
 <button id="story" class="mode"><span>剧情版</span><small>24 间</small></button>
-<button id="returnCover">‹ 返回</button></nav></section>
+<label id="safeChoice52" title="鬼怪与伪人仅显示马赛克轮廓"><input id="safe52" type="checkbox" aria-label="和谐版" aria-description="两种模式均适用，鬼怪与伪人仅显示马赛克轮廓">和谐版</label><button id="returnCover">‹ 返回</button></nav></section>
 <footer><span>SP &nbsp; ▷ &nbsp; CAM 04</span><span>2000.09.14 &nbsp; 02:17</span></footer>
 <button class="spot45" id="bait45" aria-label="查看指引" hidden><span class="ring44"></span></button>
 <section id="secret45" hidden><span id="time45"></span><article><b>四号楼　／　异常个体观察记录</b><p>编号　07　　观察对象　楼内留存个体</p>1999 年 9 月 14 日，门外人员经核实为王建国本人。楼内个体取走钥匙，沿原路线逐间清点人数。<p>每夜 02:17 重复巡查。无人指派，仍主动搜救六名学生。未见伤人行为。</p>该个体尚未意识到自己并非人类。<p><b>它似乎真的认为，自己有责任把他们带出去。</b></p></article><button id="find45" hidden>开门</button></section><div id="play" hidden><div id="points44" hidden></div><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span><span id="sanity43"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
@@ -837,7 +845,7 @@ function ambience(out,j){
  const a=rooms.find(x=>x.rescued)
  if(a&&!reduced()){
  const silhouette=$('echoActor')
- Object.assign(silhouette.style,{display:'block',height:'26vh',top:'58%',left:'19%',backgroundImage:'url('+picture(a.frames[4])+')',opacity:0})
+ Object.assign(silhouette.style,{display:'block',height:'26vh',top:'58%',left:'19%',backgroundImage:'url('+render52(a.frames[4],true)+')',opacity:0})
  silhouette.animate([{opacity:0},{opacity:.29},{opacity:0}],{duration:860})
  }
  }
@@ -1003,8 +1011,8 @@ function armTrap(){
  $('face44').style.backgroundImage=''
  Promise.all([preload(near),preload(shape)]).then(([a,b])=>{
   if(!a||!b||trapId!==id||r.breached)return
-  $('face44').style.backgroundImage='url('+picture(near)+')'
-  $('intruder').classList.remove('waiting44');$('intruder').style.backgroundImage='url('+picture(shape)+')'
+  $('face44').style.backgroundImage='url('+render52(near,true)+')'
+  $('intruder').classList.remove('waiting44');$('intruder').style.backgroundImage='url('+render52(shape,true)+')'
   trapReady=true
  })
  let stage=0
@@ -1518,6 +1526,45 @@ const frameInfo={"cast/s0-0.webp":["student0",0,11852],"cast/s0-1.webp":["studen
 Object.assign(frameInfo,{"p00.webp": ["year45", 0, 15198], "p01.webp": ["year45", 15198, 16094], "p02.webp": ["year45", 31292, 22876], "p03.webp": ["year45", 54168, 15128], "p04.webp": ["year45", 69296, 18344], "p10.webp": ["year45", 87640, 14074], "p11.webp": ["year45", 101714, 14876], "p12.webp": ["year45", 116590, 26934], "p13.webp": ["year45", 143524, 16042], "p14.webp": ["year45", 159566, 18594], "p20.webp": ["year45", 178160, 15606], "p21.webp": ["year45", 193766, 15398], "p22.webp": ["year45", 209164, 23056], "p23.webp": ["year45", 232220, 14056], "p24.webp": ["year45", 246276, 18292], "p30.webp": ["year45", 264568, 17638], "p31.webp": ["year45", 282206, 17314], "p32.webp": ["year45", 299520, 24862], "p33.webp": ["year45", 324382, 15732], "p34.webp": ["year45", 340114, 19576], "p40.webp": ["year45", 359690, 17120], "p41.webp": ["year45", 376810, 15996], "p42.webp": ["year45", 392806, 24216], "p43.webp": ["year45", 417022, 14780], "p44.webp": ["year45", 431802, 18272], "p50.webp": ["year45", 450074, 16288], "p51.webp": ["year45", 466362, 16872], "p52.webp": ["year45", 483234, 22732], "p53.webp": ["year45", 505966, 14190], "p54.webp": ["year45", 520156, 19096]})
 const packs=new Map(),pictures=new Map()
 const picture=src=>pictures.get(src)||src
+// Separate raw preload URLs from the only URLs characters can display.
+let safe52=false
+const blocks52=new Map()
+const blank52='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 16"><path fill="#91a7a5" d="M2 0h4v4H2zM1 4h6v7H5v5H3v-5H1z"/></svg>')
+function render52(src,masked){
+ if(!safe52||(!masked&&!/^cast\/[bd]/.test(src)))return picture(src)
+ return blocks52.get(src)||blank52
+}
+function mosaic52(src,img){
+ if(!safe52||!frameInfo[src]||blocks52.has(src)||/^cast\/(under|quilt)/.test(src))return
+ try{
+  const c=document.createElement('canvas'),w=c.width=Math.max(5,Math.round(16*img.naturalWidth/img.naturalHeight)),h=c.height=16
+  const g=c.getContext('2d',{willReadFrequently:true})
+  g.imageSmoothingQuality='high';g.drawImage(img,0,0,w,h)
+  // Discard all color and texture. Only coarse occupancy survives.
+  const pixels=g.getImageData(0,0,w,h).data
+  const out=document.createElement('canvas');out.width=w*12;out.height=h*12
+  const pen=out.getContext('2d'),palette=['#879794','#788986','#a0adaa','#657774','#909d9c']
+  let count=0
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   if(pixels[(y*w+x)*4+3]<64)continue
+   pen.fillStyle=palette[((x*71+y*43+x*y*17)^((x+3)*17))%5]
+   pen.fillRect(x*12,y*12,12,12);count++
+  }
+  if(count)blocks52.set(src,out.toDataURL('image/png'))
+ }catch{blocks52.set(src,blank52)}
+}
+const option52=$('safe52')
+try{option52.checked=localStorage.getItem('night.mosaic')==='on'}catch{}
+option52.onchange=()=>{
+ try{localStorage.setItem('night.mosaic',option52.checked?'on':'off')}catch{}
+}
+function select52(){
+ safe52=!!option52.checked
+ if(safe52)for(const src of cache.keys())if(frameInfo[src]&&!blocks52.has(src))cache.delete(src)
+ for(const id of ['actor','echoActor','intruder','face44','exposure','peek'])$(id).style.backgroundImage='none'
+ $('closeup').style.setProperty('--scene','none')
+}
+
 async function unpack(src){
  const info=frameInfo[src]
  if(!info||pictures.has(src))return picture(src)
@@ -1547,7 +1594,7 @@ function preload(src){
   const timeout=setTimeout(()=>finish(false),12000)
   function finish(ok){if(done)return;done=true;clearTimeout(timeout);resolve(ok)}
   img.src=url
-  img.decode().then(()=>finish(true),()=>finish(false))
+  img.decode().then(()=>{if(!done)mosaic52(src,img);finish(true)},()=>finish(false))
  })).catch(()=>false).then(ok=>{if(!ok)cache.delete(src);return ok})
  cache.set(src,ready);return ready
 }
@@ -1611,7 +1658,7 @@ function rollSecrets({walls,pairs}){
 }
 function prepare(room){
  if(!room||room.kind=='e')return
- if(!storyMode&&room.student!=null){
+ if(!storyMode&&room.student!=null&&!(safe52&&room.kind==='f')){
  const kind=views[room.spots[room.target][0].at(-1)]
  if(kind!=='locker')preload('cast/'+kind+'-'+room.student+'.webp')
  }
@@ -1755,7 +1802,7 @@ function snap(i){
  const shot=r
  $('exposure').style.backgroundImage='none'
  if(src)preload(src).then(ok=>{
-  if(ok&&shot===r&&$('photo').open&&print.dataset.spot===String(i))$('exposure').style.backgroundImage='url('+picture(src)+')'
+  if(ok&&shot===r&&$('photo').open&&print.dataset.spot===String(i))$('exposure').style.backgroundImage='url('+render52(src,kind==='g'||kind==='f')+')'
  })
  print.dataset.spot=String(i)
  print.className=r.double&&kind==='s'?'double':kind
@@ -2119,7 +2166,7 @@ async function inspect(i){
  status('inspect',k=='柜'?'拉开柜门……':k=='床'?'俯身查看床底……':'掀开棉被……')
  scene.style.transformOrigin=(spot[1]+spot[3]/2)+'% '+(spot[2]+spot[4]/2)+'%'
  scene.animate([{scale:'1'},{scale:'1.24',filter:'brightness(.72) blur(2px)'}],{duration:350,fill:'forwards',easing:'ease-out'})
- const portrait=!storyMode&&occupied&&view!='locker'&&r.kind!='g'?'cast/'+view+'-'+r.student+'.webp':null
+ const portrait=!storyMode&&!(safe52&&r.kind==='f')&&occupied&&view!='locker'&&r.kind!='g'?'cast/'+view+'-'+r.student+'.webp':null
  if(occupied)prepare(r)
  const waiting=setTimeout(()=>{if(id===inspectId&&state==='inspect')msg.textContent='正在加载画面……'},850)
  const loaded=await Promise.all([preload(view+'.webp'),preload(k=='柜'?'wood.webp':'cloth.webp'),occupied?r.ready:null,portrait?preload(portrait):false])
@@ -2131,9 +2178,9 @@ async function inspect(i){
  if(id!=inspectId)return
  const scrap=!occupied&&paperHere(i)
  const figure=$('peek')
- const seated=occupied&&!r.loop&&r.kind!=='g'&&(storyMode||view==='locker')
+ const seated=occupied&&!r.loop&&r.kind!=='g'&&(storyMode||view==='locker'||safe52&&r.kind==='f')
  figure.style.display=seated?'block':'none'
- figure.style.backgroundImage=seated?'url('+picture(r.kind=='g'?r.attack:storyMode?sprite(r,3):r.frames[0])+')':'none'
+ figure.style.backgroundImage=seated?'url('+render52(storyMode?sprite(r,3):r.frames[0],r.kind==='f')+')':'none'
  closeup.style.setProperty('--scene',portrait&&loaded[3]?'url('+picture(portrait)+')':'url('+view+'.webp)')
  if(!loaded[0]){
  scene.getAnimations().forEach(a=>a.cancel())
@@ -2141,8 +2188,8 @@ async function inspect(i){
  }
  dangerVisible=occupied&&r.kind==='f'
  if(dangerVisible)r.revealed=true
- if(!storyMode&&dangerVisible&&r.kind=='f')expressionCue(view)
- detail.hidden=false;detail.className=view+(scrap?' scrap':'')+(dangerVisible&&r.kind=='f'?' offbeat':'')+(occupied?' occupied':'')+(occupied&&r.kind=='g'?' haunted':'')
+ if(!storyMode&&!safe52&&dangerVisible&&r.kind=='f')expressionCue(view)
+ detail.hidden=false;detail.className=view+(scrap?' scrap':'')+(dangerVisible&&!safe52&&r.kind=='f'?' offbeat':'')+(occupied?' occupied':'')+(occupied&&r.kind=='g'?' haunted':'')
  closeup.style.setProperty('--direction',spot[1]>50?'-1':'1')
  soundTimer=setTimeout(()=>fx(k,spot[1]>50?.32:-.32),205)
  const back=occupied?840:1550
@@ -2252,7 +2299,7 @@ function resolveSpot(i,spot){
  function show(src,x,bottom,height,tilt,light,opacity=1,clip=0,target=actor){
  const motion='translate(-50%,-100%) rotate('+tilt+'deg)'
  const inset=clip?'inset(0 '+(side>0?20+clip:0)+'% 0 '+(side<0?20+clip:0)+'%)':'none'
- Object.assign(target.style,{display:'block',height:height+'px',left:x+'px',top:bottom+'px',opacity,clipPath:inset,backgroundImage:'url('+picture(src)+')',transform:motion,filter:'brightness('+light+') saturate(.78)'})
+ Object.assign(target.style,{display:'block',height:height+'px',left:x+'px',top:bottom+'px',opacity,clipPath:inset,backgroundImage:'url('+render52(src,ghost||mimic||target===$('echoActor')||src===r.attack)+')',transform:motion,filter:'brightness('+light+') saturate(.78)'})
  }
  // Keep the original hiding place and the paused game clock for both encounters.
  function haunt(){
@@ -2264,8 +2311,33 @@ function resolveSpot(i,spot){
  const began=gameTime(),duration=4000
  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
  const roomView=$('room')
+ // Four seconds of the same sound returning from opposite ends of the landing.
+ const echoes=[160,1080,1920,2630,3230],flicker=[340,1080,1530,2420,2810,3520]
+ let echo=0,lightTick=0
+ function loopSounds(elapsed){
+  while(echo<echoes.length&&elapsed>=echoes[echo]){
+   const i=echo++
+   if(!ctx||!bus||elapsed-echoes[i]>160)continue
+   const pan=(i%2?1:-1)*(.78-.13*i),v=(safe52?.62:1)*(.065+i*.011)
+   const main=layer(bus,pan),reflection=layer(bus,-pan*.85)
+   main(218,82,.44,v,'triangle',0,.04)
+   main(1180,210,.5,v*.8,'noise',.015,.16)
+   main(326+i*19,215,.57,v*.44,'sine',.01,.14)
+   main(332+i*19,222,.54,v*.35,'sine',.01,.14)
+   reflection(965,260,.38,v*.55,'noise',.16,.065)
+   reflection(196,84,.32,v*.53,'triangle',.17)
+   if(i===0||i===2){
+    main(56,88,1.76,v*.93,'sine',0,.61)
+    reflection(166,253,1.73,v*.38,'sine',.03,.65)
+   }
+  }
+  while(lightTick<flicker.length&&elapsed>=flicker[lightTick]){
+   const at=flicker[lightTick++]
+   if(ctx&&bus&&elapsed-at<100)tone(2380,420,.075,safe52?.026:.05,'noise',0,bus,.003)
+  }
+ }
  const beats=[90,870,1550,2150,2680,3150,3570]
- const dips=[[340,155,.36],[1080,110,.27],[1530,210,.43],[2420,120,.31],[2810,125,.41],[3520,210,.53]]
+ const dips=flicker.map((t,i)=>[t,[155,110,210,120,125,210][i],[.36,.27,.43,.31,.41,.53][i]])
  let pulse=0
  let step=-1
  function advance(){
@@ -2278,6 +2350,7 @@ function resolveSpot(i,spot){
  tone(820,240,.18,.12,'noise')
  return
  }
+ loopSounds(elapsed)
  const q=Math.min(1,elapsed/3230)
  const opacity=Math.min(1,elapsed/300,(duration-elapsed)/620)
  if(pulse<beats.length&&elapsed>=beats[pulse]){
@@ -2695,8 +2768,8 @@ for(const button of modeButtons){
 $('routes').onkeydown=e=>{
  if(!['ArrowDown','ArrowUp'].includes(e.key))return
  e.preventDefault()
- const choices=[...modeButtons,$('returnCover')]
- const next=(choices.indexOf(e.target)+(e.key==='ArrowDown'?1:2))%3
+ const choices=[...modeButtons,option52,$('returnCover')]
+ const next=(choices.indexOf(e.target)+(e.key==='ArrowDown'?1:choices.length-1))%choices.length
  choices[next].focus({preventScroll:true})
 }
 $('returnCover').onfocus=()=>highlightMode(null)
@@ -2715,6 +2788,7 @@ function awardEdge(ms){
  awardTimer=setTimeout(clearAward,2450)
 }
 async function loadNight(full,replay=false,retry=false){
+ if(!retry&&!replay)select52()
  const id=++prepId
  audio();music('off');state='preparing'
  $('end').close();game.className='';$('play').hidden=true;$('menu').hidden=true
@@ -2723,7 +2797,7 @@ async function loadNight(full,replay=false,retry=false){
  if(!retry)planRooms(full)
  const a=rooms[0],assets=new Set(['door.webp','objects.webp','hall.webp','room'+a.view+'.webp',...(a.frames||[]),a.far,a.attack,a.crouch].filter(Boolean))
  if(full){for(const file of ['desk47','stairs45','secret45','photo45'])assets.add(file+'.webp');if(a.point)assets.add(a.point)}
- if(!full&&a.student!=null){
+ if(!full&&a.student!=null&&!(safe52&&a.kind==='f')){
  const view=views[a.spots[a.target][0].at(-1)]
  if(view!=='locker')assets.add('cast/'+view+'-'+a.student+'.webp')
  }
