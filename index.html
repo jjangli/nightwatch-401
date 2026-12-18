@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="nightwatch-version" content="52"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+<meta name="nightwatch-version" content="53"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{margin:0;background:#020605;color:#e6e5d9;font:16px "Songti SC","SimSun","Noto Serif CJK SC",serif}
 main{position:fixed;inset:0;overflow:hidden;--pad:clamp(12px,3vmin,36px);--gap:calc(var(--pad) + 2.4vmin)}
 #hall,#room,#shade,#door,#grain,#flash,#frame{position:absolute;inset:0;pointer-events:none}
@@ -644,6 +644,9 @@ main:not(.playing.inside) #points44{display:none}
 #safe52:checked:after{content:"";width:5px;height:10px;border:solid #092e26;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(42deg)}
 #safe52:focus-visible{outline:2px solid #e3fdf2;outline-offset:3px}
 @media(max-height:440px){#menu:has(#routes:not([hidden])){top:44%}#routes{gap:5px}#menu:has(#routes:not([hidden])) .sub{margin:3% 0 6%}}
+#end .title53{display:flex;align-items:center;flex-wrap:wrap;column-gap:12px}
+#clear53{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:#b7dfd3;background:#123431;border:1px solid #497871;padding:4px 7px;font:12px/1.25 sans-serif;letter-spacing:.06em;border-radius:3px}
+#clear53 svg{width:13px;height:13px;fill:currentColor;stroke:none}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"><div id="intruder" aria-hidden="true"></div></div></div>
@@ -707,7 +710,7 @@ main:not(.playing.inside) #points44{display:none}
 <div class="stereoWave"><b style="--i:0;height:3%"></b><b style="--i:1;height:5%"></b><b style="--i:2;height:9%"></b><b style="--i:3;height:5%"></b><b style="--i:4;height:13%"></b><b style="--i:5;height:8%"></b><b style="--i:6;height:17%"></b><b style="--i:7;height:29%"></b><b style="--i:8;height:14%"></b><b style="--i:9;height:10%"></b><b style="--i:10;height:24%"></b><b style="--i:11;height:46%"></b><b style="--i:12;height:18%"></b><b style="--i:13;height:28%"></b><b style="--i:14;height:68%"></b><b style="--i:15;height:43%"></b><b style="--i:16;height:20%"></b><b style="--i:17;height:36%"></b><b style="--i:18;height:15%"></b><b style="--i:19;height:8%"></b><b style="--i:20;height:4%"></b></div></div>
 <div id="stereoText">佩戴耳机以获得最佳游戏体验</div>
 <div class="stereoSub" aria-hidden="true">L　 ───　 S T E R E O　 ───　 R</div></div><button id="skipIntro" type="button" aria-label="跳过开场">跳过  ›</button></section><dialog id="photo"><div id="print"><span id="exposure"></span></div><div id="caption"></div><button id="stow">收起照片</button></dialog><dialog id="note"><h2>值班须知</h2><p>你是今晚的值班宿管。逐间检查宿舍，把学生安全带下楼。</p><p>开门后，点白圈搜查。有人蹲下时，按提示安抚，等他走出房门。</p><p>每间门锁只能关三次，留意剩余耐久。敲门后别久留。</p><p><b>遇险及时关门。过早关门会消耗理智，理智耗尽则迷失。</b></p><button id="back">我知道了</button></dialog>
-<dialog id="reader" aria-label="宿舍拾遗"><div id="book45"></div><div hidden id="volume"><div class="binding" aria-hidden="true"></div><section id="sheet"></section><div class="ribbon" aria-hidden="true"></div></div><div class="paging"><button id="older">上一页</button><button id="putAway">收好</button><button id="newer">下一页</button></div></dialog><dialog id="pause"><h2>夜巡已暂停</h2><p>回到游戏后继续计时。</p><button id="resume">继续夜巡</button><button id="exitPaused">退出到主页</button></dialog><dialog id="end"><small>四号楼　/　夜间值班记录</small><h2></h2><p></p><div id="nightStats"></div><button id="replay">回放结局</button><button id="review" hidden></button><button id="again">重新夜巡</button><button id="home">返回首页</button><button id="reel" hidden aria-label="跳过结局演出"><span id="footage"><span class="watchman"></span><span class="watchman second"></span><span class="exitDoor"></span><svg><use href="#art-key"/></svg></span><span id="counter"></span><span id="line"></span><small>轻触跳过</small></button>
+<dialog id="reader" aria-label="宿舍拾遗"><div id="book45"></div><div hidden id="volume"><div class="binding" aria-hidden="true"></div><section id="sheet"></section><div class="ribbon" aria-hidden="true"></div></div><div class="paging"><button id="older">上一页</button><button id="putAway">收好</button><button id="newer">下一页</button></div></dialog><dialog id="pause"><h2>夜巡已暂停</h2><p>回到游戏后继续计时。</p><button id="resume">继续夜巡</button><button id="exitPaused">退出到主页</button></dialog><dialog id="end"><small>四号楼　/　夜间值班记录</small><div class="title53"><h2></h2><span hidden id="clear53"><svg aria-hidden="true" viewBox="0 0 14 14" width="13" height="13" fill="currentColor"><path d="M0 0h4v4H0zM5 5h4v4H5zM10 10h4v4h-4zM0 10h4v4H0z"/><path opacity=".55" d="M5 0h4v4H5zM0 5h4v4H0zM10 5h4v4h-4zM5 10h4v4H5z"/></svg>和谐版通关</span></div><p></p><div id="nightStats"></div><button id="replay">回放结局</button><button id="review" hidden></button><button id="again">重新夜巡</button><button id="home">返回首页</button><button id="reel" hidden aria-label="跳过结局演出"><span id="footage"><span class="watchman"></span><span class="watchman second"></span><span class="exitDoor"></span><svg><use href="#art-key"/></svg></span><span id="counter"></span><span id="line"></span><small>轻触跳过</small></button>
 </dialog></main><script>const $=id=>document.getElementById(id),game=$('game'),scene=$('scene'),actor=$('actor'),msg=$('msg'),closeBtn=$('closeDoor'),openBtn=$('openDoor'),nextBtn=$('next')
 let ctx,master,bus,noise,mute=false,beat=0,mode='quiet',musicTimer
 // Decode once, on the first user gesture. Keep oscillator fallbacks for older devices.
@@ -2742,6 +2745,7 @@ function finish(dead){
  music(dead||saved<targetCount()?'off':'warm');if(dead&&!r.breached){fx('slam');tone(130,37,2,.3,'triangle')}
  let e=$('end')
  const code=endingFor(dead)
+ $('clear53').hidden=!(safe52&&['dawn','all','seven'].includes(code))
  e.querySelector('h2').textContent=titles[code]
  $('nightStats').textContent='极限关门 '+perfect+' / '+eligible+'　·　惊险关门 '+closeCalls+' 次　·　理智 '+sanity
  e.querySelector('p').textContent='获救 '+saved+' / '+total+' 人。'+(dead?(r.breached?'走廊里的东西撞开了 '+r.number+' 的门。':(r.number)+' 室的「'+r.name+'」闯了出来。'):saved===total?'值班簿上的名字都打上了勾。天亮时，学生们把一封联名感谢信塞进了值班室。今晚你做得很好。':saved>=targetCount()?'你把他们平安带到了楼下。值班簿上还有 '+(total-saved)+' 个名字没能划去。':'带回的学生不足一半。楼上又响起了敲门声。')
