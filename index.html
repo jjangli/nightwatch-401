@@ -1,4 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="nightwatch-version" content="48"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{margin:0;background:#020605;color:#e6e5d9;font:16px "Songti SC","SimSun","Noto Serif CJK SC",serif}
 main{position:fixed;inset:0;overflow:hidden;--pad:clamp(12px,3vmin,36px);--gap:calc(var(--pad) + 2.4vmin)}
 #hall,#room,#shade,#door,#grain,#flash,#frame{position:absolute;inset:0;pointer-events:none}
@@ -549,7 +550,7 @@ main:not(.playing.inside) #points44{display:none}
 #game.fall44 #room{filter:grayscale(1) brightness(.52) blur(3px)}
 #game.fall44 #intruder,#game.fall44 #hud,.fall44 header{visibility:hidden}
 #face44{position:absolute;top:49%;left:50%;width:min(112vw,95vh);height:min(112vw,95vh);background:center center/contain no-repeat;filter:grayscale(1) contrast(.85) brightness(.78) blur(clamp(4px,1.35vmin,12px));mask-image:radial-gradient(ellipse,#000 36%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse,#000 36%,transparent 72%)}
-#prologue[data-shot=desk]:before{background:#000 url(office45.webp) center/contain no-repeat;animation:desk45 10s ease-out both}
+#prologue[data-shot=desk]:before{background:#000 url(desk47.webp) center/contain no-repeat;animation:desk45 10s ease-out both}
 @keyframes desk45{from{transform:scale(1.04);filter:brightness(.76)}to{transform:scale(1.24) translateX(6%);filter:brightness(.58)}}
 #flight .steps{background-image:url(stairs45.webp);animation-duration:5.5s;left:50%;translate:-50% 0;filter:brightness(.66) saturate(.72)}
 #flight.low .steps{filter:brightness(.45) saturate(.54) hue-rotate(30deg)}
@@ -587,6 +588,46 @@ main:not(.playing.inside) #points44{display:none}
 #game #prologue #introLines{font-family:"Songti SC","Noto Serif CJK SC",serif}
 #game[data-floor="3"] #room{background:radial-gradient(ellipse,#1f3b3c,#030707)}
 #game[data-floor="2"] #room{background:radial-gradient(ellipse,#17202b,#010204)}
+#flight{display:block;background:#080e0f url(stairs45.webp) center 63%/cover no-repeat;cursor:default}
+#game #flight .steps{position:absolute;inset:-5%;width:auto;height:auto;translate:none;scale:none;transform-origin:center;animation:down47 5.5s linear both;background:url(stairs45.webp) center 63%/cover no-repeat}
+#flight.low .steps{filter:brightness(.5) saturate(.52) hue-rotate(26deg)}
+#flight:after{opacity:1;background:linear-gradient(#00101744,transparent 35%,#020809b8 75%,#010608bd)}
+#floor45,#sub45,#skip45{z-index:2}
+#flight #skip45{position:absolute;right:max(4%,env(safe-area-inset-right));bottom:max(4%,env(safe-area-inset-bottom));font:14px sans-serif;color:#deded3;border:1px solid #aca99566;padding:0 18px;height:44px;touch-action:manipulation}
+@keyframes down47{from{transform:translateY(2%) scale(1)}12%{transform:translateY(.5%) scale(1.018)}24%{transform:translateY(1%) scale(1.04)}36%{transform:translateY(-.7%) scale(1.065)}48%{transform:translateY(-.2%) scale(1.085)}60%{transform:translateY(-1.9%) scale(1.11)}72%{transform:translateY(-1.4%) scale(1.13)}84%{transform:translateY(-3.2%) scale(1.15)}to{transform:translateY(-3%) scale(1.17)}}
+#duty47{display:none}
+#prologue[data-shot=desk]:before{animation:none;background:#081012 url(desk47.webp) center/cover;filter:blur(15px) brightness(.34);transform:scale(1.16);mask-image:none}
+#prologue[data-shot=desk] #duty47{display:block;position:absolute;width:min(100vw,132vh);width:min(100vw,132dvh);aspect-ratio:2/3;top:50%;left:50%;translate:-50% -50%;background:url(desk47.webp) center/100% 100%;transform-origin:50% 53%;transition:transform 1.4s ease-in-out,filter .42s;filter:brightness(.82);box-shadow:0 0 40px #000}
+@media(max-aspect-ratio:2/3){#prologue[data-shot=desk] #duty47{width:min(120vw,66.667dvh)}}
+#prologue:after,#prologue #introLines,#prologue #stamp{pointer-events:none}
+#prologue[data-shot=desk]:after{background:linear-gradient(#0209079c,transparent 32%,transparent 64%,#020707c9 88%)}
+#prologue[data-shot=desk] #introLines{bottom:max(12%,70px);text-shadow:0 2px 7px #000,0 0 15px #000}
+#prologue[data-shot=desk] #stamp{top:max(6%,env(safe-area-inset-top));font-size:clamp(11px,2.9vw,14px);letter-spacing:.06em}
+#prologue #duty47[data-scene=call]{transform:scale(1.32) translateX(9%);filter:brightness(.7)}
+#prologue #duty47[data-scene=off]{transform:scale(1.13);filter:brightness(.025)}
+#prologue #duty47[data-scene=keys]{transform:scale(1.2) translate(-9%,-9%);filter:brightness(.9)}
+#prologue #duty47[data-scene=leave]{transform:scale(1.28) translate(-10%,-11%);filter:brightness(0);transition:filter .34s,transform .55s}
+#duty47 i{position:absolute;display:block;pointer-events:none}
+#rotor47{left:68%;top:18.6%;width:31%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#96a7a695 0deg 37deg,#10161b95 54deg 90deg);mask-image:radial-gradient(transparent 19%,#000 25%,#000 63%,transparent 71%);filter:blur(3px)}
+#rotor47:after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(transparent 0 7deg,#111 7deg 8deg)}
+#receiver47,#brass47{inset:0;background:inherit}
+#receiver47{clip-path:polygon(14% 49%,15% 46%,17% 44%,24% 43%,38% 42.7%,45% 43.5%,47% 47%,47% 48%,37% 47%,36% 45.3%,26% 45.8%,24% 49.6%,15% 51%)}
+#brass47{clip-path:polygon(45% 59%,57% 58%,62% 54%,76% 53%,97% 57%,96% 68%,86% 73%,71% 75%,59% 74%,46% 65%)}
+#duty47:before,#brass47:before{content:"401";position:absolute;left:86%;top:56.65%;width:8%;height:3%;transform:rotate(17deg);background:#273124;color:#bbb198;display:grid;place-items:center;font:bold min(2.6vw,3.3vh) monospace;border-radius:10%;box-shadow:inset 0 0 3px #0a0905}
+#duty47:after{content:"2000\A  9 月\A  14";white-space:pre;position:absolute;top:3.4%;left:61.5%;width:15.8%;height:12%;transform:rotate(3deg);background:linear-gradient(#522517 26%,#b99d77 27%,#897351);color:#211509;font:bold min(3vw,4vh)/2 monospace;text-shadow:none;letter-spacing:0}
+#duty47:after{font-size:3cqw;line-height:5.75cqw}
+#duty47:after:first-line{color:#ddbd96}
+#duty47{container-type:inline-size}
+[data-scene=ring] #receiver47{animation:buzz47 .14s linear infinite}
+[data-scene=call] #receiver47,[data-scene=leave] #brass47{animation:lift47 .43s ease-in both}
+@keyframes buzz47{50%{transform:translate(1px,-2px)}}
+@keyframes lift47{to{transform:translateY(-13%) scale(1.5);opacity:0}}
+#duty47 button{position:absolute;translate:-50% -50%;width:22%;height:10%;min-width:48px;min-height:48px;background:none;border:0;padding:0;display:grid;place-items:center;touch-action:manipulation}
+#call47{left:31%;top:48%;width:32%;height:15%}#key47{left:71%;top:64%;width:36%;height:15%}
+#duty47 button:after{content:"";width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff 0 23%,#0b1718a6 27%);border:2px solid white;box-shadow:0 0 5px #000;animation:ping47 1.6s infinite}
+@keyframes ping47{80%,100%{box-shadow:0 0 0 12px #ffffff00}0%{box-shadow:0 0 0 1px #ffffff9c}}
+#game.hold47 *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#game #flight .steps,#duty47 *,#duty47 button:after{animation:none!important}#game #duty47{transition:none;transform:none}}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"><div id="intruder" aria-hidden="true"></div></div></div>
@@ -621,7 +662,7 @@ main:not(.playing.inside) #points44{display:none}
 <button id="answer" hidden>接听内线</button>
 <div id="take" hidden><svg><use id="illustration"/></svg><span id="itemTitle"></span></div>
 <div id="broken" hidden><div></div><div></div></div>
-<button id="flight" hidden aria-label="跳过下楼动画"><span class="steps"><span id="landing"></span></span><span id="floor45"></span><span id="sub45"></span><small id="skip45">跳过　›</small></button>
+<section id="flight" hidden aria-label="下楼"><span class="steps"><span id="landing"></span></span><span id="floor45"></span><span id="sub45"></span><button id="skip45">跳过　›</button></section>
 <section id="prep" hidden tabindex="-1" aria-label="夜巡准备">
  <div class="keyTray">
  <svg viewBox="0 0 112 118" width="106" height="112" aria-hidden="true">
@@ -638,7 +679,7 @@ main:not(.playing.inside) #points44{display:none}
  </div><button id="back38">返回首页</button>
 </section>
 <div id="award38" role="status" hidden><b>极限关门</b><div id="edge38"></div></div>
-<section id="prologue" hidden tabindex="-1" aria-label="开场动画"><span id="stamp"></span><span id="introLines"></span><div id="stereoCue" role="status">
+<section id="prologue" hidden tabindex="-1" aria-label="开场动画"><div id="duty47"><i id="rotor47"></i><i id="receiver47"></i><i id="brass47"></i><button id="call47" type="button" aria-label="接听电话" hidden></button><button id="key47" type="button" aria-label="拿起钥匙串" hidden></button></div><span id="stamp"></span><span id="introLines"></span><div id="stereoCue" role="status">
 <div class="stereoRow" aria-hidden="true">
 <div class="stereoWave"><b style="--i:0;height:3%"></b><b style="--i:1;height:5%"></b><b style="--i:2;height:9%"></b><b style="--i:3;height:5%"></b><b style="--i:4;height:13%"></b><b style="--i:5;height:8%"></b><b style="--i:6;height:17%"></b><b style="--i:7;height:29%"></b><b style="--i:8;height:14%"></b><b style="--i:9;height:10%"></b><b style="--i:10;height:24%"></b><b style="--i:11;height:46%"></b><b style="--i:12;height:18%"></b><b style="--i:13;height:28%"></b><b style="--i:14;height:68%"></b><b style="--i:15;height:43%"></b><b style="--i:16;height:20%"></b><b style="--i:17;height:36%"></b><b style="--i:18;height:15%"></b><b style="--i:19;height:8%"></b><b style="--i:20;height:4%"></b></div>
 <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" stroke-opacity=".2" stroke-width=".8"/>
@@ -784,7 +825,7 @@ function ambience(out,j){
   tone(230,72,.2,.065,'triangle',.43,out)
  }
  if(sanity<30&&!paused&&state==='closed'&&!reader.open){
- if(index&&!r.event){$('plate').textContent=rooms[index-1].number;plateTimer=setTimeout(()=>{$('plate').textContent=r.number},580)}
+ if(index&&!r.event&&(!storyMode||index%8!==0)){$('plate').textContent=rooms[index-1].number;plateTimer=setTimeout(()=>{$('plate').textContent=r.number},580)}
  const a=rooms.find(x=>x.rescued)
  if(a&&!reduced()){
  const silhouette=$('echoActor')
@@ -812,12 +853,12 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(
 let paused=false,blockedAt=0,offset=0
 const gameTime=()=>performance.now()-offset
 function pauseGame(){
- leaveDoor()
+ if(paused)return
+ if(state!=='handover'&&state!=='stairs')leaveDoor()
  if(state==='closed'&&r.asked&&!r.waited){r.asked=false;r.rush=false;status('closed','可以重新敲门')}
  stopKnocking()
- if(paused)return
  if(state=='menu'||state=='end'){ctx?.suspend().catch(()=>{});return}
- paused=true;blockedAt=performance.now()
+ game.classList.add('hold47');paused=true;blockedAt=performance.now()
  clearTimeout(musicTimer);ctx?.suspend().catch(()=>{})
  if(state==='inspect'&&!dangerVisible){cancelInspection();status('search','请重新检查刚才的位置')}
  $('pause').showModal()
@@ -825,7 +866,7 @@ function pauseGame(){
 $('pause').oncancel=e=>e.preventDefault()
 $('resume').onclick=()=>{
  const elapsed=performance.now()-blockedAt
- offset+=elapsed;epoch+=elapsed;paused=false;$('pause').close();audio();music(mode);recover44()
+ offset+=elapsed;epoch+=elapsed;game.classList.remove('hold47');paused=false;$('pause').close();audio();music(mode);recover44()
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()})
 window.addEventListener('pagehide',pauseGame)
@@ -949,10 +990,15 @@ function armTrap(){
  if(r.trapChecked||r.loop||!['g','f'].includes(r.kind)||r.clue!=null||r.guide)return
  const id=trapId,begin=gameTime(),strike=Math.random()<.4
  const shape=r.far||r.frames[4],near=r.attack
+ let trapReady=false
  $('intruder').style.backgroundImage='';$('intruder').classList.add('waiting44')
  $('face44').style.backgroundImage=''
- preload(near).then(ok=>{if(ok&&trapId===id&&!r.breached)$('face44').style.backgroundImage='url('+picture(near)+')'})
- preload(shape).then(ok=>{if(ok&&trapId===id){$('intruder').classList.remove('waiting44');$('intruder').style.backgroundImage='url('+picture(shape)+')'}})
+ Promise.all([preload(near),preload(shape)]).then(([a,b])=>{
+  if(!a||!b||trapId!==id||r.breached)return
+  $('face44').style.backgroundImage='url('+picture(near)+')'
+  $('intruder').classList.remove('waiting44');$('intruder').style.backgroundImage='url('+picture(shape)+')'
+  trapReady=true
+ })
  let stage=0
  function check(){
   if(id!==trapId)return
@@ -963,7 +1009,7 @@ function armTrap(){
    $('emergency').style.setProperty('--clock',String((breachEnd-now)/500))
   }else if(state!=='closed'||reader.open||$('photo').open)return
   else if(!stage&&now-begin>=5000){
-   if(!r.sceneReady){if(now-begin<8000)trapFrame=requestAnimationFrame(check);return}
+   if(!r.sceneReady||!trapReady){if(now-begin<8000)trapFrame=requestAnimationFrame(check);return}
    r.trapChecked=true;if(!strike)return;stage=1;game.classList.add('omen')
    if(ctx){trapBus=ctx.createGain();trapBus.connect(master)
     tone(107,57,.8,.27,'sine',0,trapBus,.22);tone(254,960,.74,.045,'triangle',0,trapBus,.18)
@@ -972,7 +1018,7 @@ function armTrap(){
    doorMotion('lever',650)
    breachEnd=now+760
   }else if(stage===1&&now>=breachEnd){
-   stage=2;changeMind(-30);status('breach','');game.classList.remove('omen');game.classList.add('breaching')
+   stage=2;changeMind(-30);if(!sanity)return finish(true);status('breach','');game.classList.remove('omen');game.classList.add('breaching')
    $('emergency').style.setProperty('--clock','1');$('emergency').hidden=false;breachEnd=gameTime()+500;trapWatch44(breachEnd,failTrap44)
    fx('slam');tone(118,43,.45,.32)
   }
@@ -1110,6 +1156,7 @@ function arrangeNight(){
  if(!types.includes(event))continue
  const candidates=rooms.map((a,i)=>i).filter(i=>{
  const a=rooms[i],n=rooms[i+1]
+ if(event==='call'&&n?.kind==='e')return false
  if(a.guide||a.clue!=null||i<1||a.event||a.loop||a.double)return false
  if(event==='steps'&&i<8)return false
  if(event==='plate'&&storyMode&&i%8===0)return false
@@ -1326,7 +1373,7 @@ function handover45(){
 }
 
 function endingFor(dead){
- if(dead&&r.breached)return 'lost';if(sanity<=0)return 'drift'
+ if(sanity<=0)return 'drift'
  if(dead)return 'lost'
  if(saved<targetCount())return 'short'
  if(finale45)return 'seven'
@@ -1843,12 +1890,10 @@ function planRooms(full){
  let draw
  for(let tries=0;tries<80;tries++){
  draw=shuffle([...pool])
- const first=draw.slice(0,16)
- if(!storyMode||first.filter(k=>k==='s').length>=5&&first.filter(k=>k==='e').length>=2&&first.filter(k=>'se'.includes(k)).length>=7&&first.filter(k=>'gf'.includes(k)).length>=4)break
+ if(!draw.join('').includes('ss'))break
  if(tries===79){
- const sorted=[...pool].sort(),prefix=[...'eesssssggff']
- for(const k of prefix)sorted.splice(sorted.indexOf(k),1)
- draw=[...shuffle(prefix),...shuffle(sorted)]
+  draw=shuffle([...pool].filter(k=>k!=='s'))
+  for(let k=0;k<total;k++)draw.splice(2*k,0,'s')
  }
  }
  rooms=draw.map((kind,i)=>{
@@ -1887,7 +1932,7 @@ function align44(){
  const room=$('room')
  Object.assign(points.style,{left:(room.offsetLeft+scene.offsetLeft)+'px',top:(room.offsetTop+scene.offsetTop)+'px',width:scene.offsetWidth+'px',height:scene.offsetHeight+'px'})
  // Move an obscured target a few pixels to clear the inventory on short displays.
- const obstacles=[$('kit'),ledger,$('controls'),$('exitGame'),$('sound'),$('full')].filter(el=>!el.hidden).map(el=>el.getBoundingClientRect()).filter(b=>b.width&&b.height)
+ const obstacles=[$('kit'),ledger,...scene.querySelectorAll('.pickFloor'),$('controls'),$('exitGame'),$('sound'),$('full')].filter(el=>!el.hidden).map(el=>el.getBoundingClientRect()).filter(b=>b.width&&b.height)
  const area=points.getBoundingClientRect()
  const placed=[]
  for(const b of points.querySelectorAll('.spot')){
@@ -1898,7 +1943,7 @@ function align44(){
   outer:for(let d=0;d<=100;d+=5){
    for(const [dx,dy] of [[0,d],[0,-d],[d,0],[-d,0],[d,d],[-d,d]]){
     const u=limit(cx+dx,area.width),v=limit(cy+dy,area.height)
-    if(placed.some(([a,b])=>Math.abs(a-u)<36&&Math.abs(b-v)<36))continue
+    if(placed.some(([a,b])=>Math.abs(a-u)<44&&Math.abs(b-v)<44))continue
     if(obstacles.some(o=>area.left+u>o.left-23&&area.left+u<o.right+23&&area.top+v>o.top-23&&area.top+v<o.bottom+23))continue
     left=u;top=v;break outer
    }
@@ -2110,7 +2155,7 @@ function resolveSpot(i,spot){
  const breeze=!loot&&!picked&&r.kind==='e'&&r.checked.size===r.draftAt
  if(breeze)draft()
  const note=breeze?['窗帘动了一下，是风','窗框轻响了两声','风吹动了蚊帐','风掠过窗台','阳台门响了一下','窗玻璃轻轻震动'][r.view%6]:'这里没人'
- status(r.done?'clear':'search',loot?itemText44(loot):picked?'收进了手记　·　'+(r.done?'本间已查完':'还剩 '+(r.spots.length-r.checked.size)+' 处'):r.done?'已经查完，是空房。':note+'　·　还剩 '+(r.spots.length-r.checked.size)+' 处')
+ status(r.done?'clear':'search',loot?itemText44(loot):picked?'收进了手记　·　'+(r.done?'本间已查完':'还剩 '+(r.spots.length-r.checked.size)+' 处'):r.done?(r.rescued?'同学已获救，本间已查完。':'已经查完，是空房。'):note+'　·　还剩 '+(r.spots.length-r.checked.size)+' 处')
  if(picked)readPaper(found.length-1,false,true)
  return
  }
@@ -2626,7 +2671,7 @@ async function loadNight(full,replay=false,retry=false){
  $('try38').hidden=true;$('prepText').textContent=($('seal').textContent||'四号楼')+'　·　夜巡准备'
  if(!retry)planRooms(full)
  const a=rooms[0],assets=new Set(['door.webp','objects.webp','hall.webp','room'+a.view+'.webp',...(a.frames||[]),a.far,a.attack,a.crouch].filter(Boolean))
- if(full){for(const file of ['office45','stairs45','secret45','photo45'])assets.add(file+'.webp');if(a.point)assets.add(a.point)}
+ if(full){for(const file of ['desk47','stairs45','secret45','photo45'])assets.add(file+'.webp');if(a.point)assets.add(a.point)}
  if(!full&&a.student!=null){
  const view=views[a.spots[a.target][0].at(-1)]
  if(view!=='locker')assets.add('cast/'+view+'-'+a.student+'.webp')
@@ -2695,8 +2740,66 @@ function prologue(full){
  screen.focus({preventScroll:true})
  if(ctx){introBus=ctx.createGain();introBus.connect(master)}
  const s=layer(introBus)
+ const desk=$('duty47'),phone=$('call47'),key=$('key47'),fan=$('rotor47')
+ let answered=null,taken=null,ringBus,lastRing=-4000,lastTick=-1000
+ function stopRing(){ringBus?.disconnect();ringBus=null}
+ function ring(){
+  if(!ctx)return
+  stopRing();ringBus=ctx.createGain();ringBus.connect(introBus)
+  const bell=layer(ringBus,-.25)
+  for(const d of [0,.12,.24,.36,.48,.82,.94,1.06,1.18]){
+   bell(864,858,.3,.043,'sine',d);bell(1135,1122,.23,.027,'sine',d+.03);bell(3000,980,.045,.04,'noise',d)
+  }
+ }
+ function interact(which){
+  if(!full||paused||id!==openingId||state!=='intro'||which.hidden)return
+  which.hidden=true
+  if(which===phone){stopRing();answered=gameTime();handset(introBus)}
+  else taken=gameTime()
+ }
+ phone.onclick=()=>interact(phone);key.onclick=()=>interact(key)
+ phone.hidden=key.hidden=true
+ function deskFrame(elapsed){
+  const now=gameTime(),call=answered==null?0:now-answered,exit=taken==null?0:now-taken
+  const phase=answered==null?(elapsed<1850?0:1):taken!=null?(exit<1250?7:8):call<1900?2:call<4000?3:call<6450?4:call<8150?5:6
+  if(phase===1&&elapsed-lastRing>3500){lastRing=elapsed;ring()}
+  if(phase<5&&elapsed-lastTick>=1000){lastTick=elapsed;s?.(2160,780,.036,.017,'noise')}
+  const spin=answered==null?elapsed:answered-begin+Math.min(call,5800)*(1-Math.min(call,5800)/11600)
+  if(!reduced()){fan.style.transform='rotate('+spin*.43+'deg)';fan.style.opacity=String(.82*Math.max(0,1-call/5800))}
+  if(phase!==prev){
+   prev=phase;screen.dataset.shot=phase===8?'hall':'desk'
+   desk.dataset.scene=['idle','ring','call','call','call','off','keys','leave','gone'][phase]
+   phone.hidden=phase!==1;key.hidden=phase!==6
+   stamp.textContent=phase<=1?'2000.09.14   02:17   /   四号楼 · 值班室':''
+   lines.textContent=['','','「老师，我是401的。」','「我们寝室明明只有六个人……」','「可刚才点名，有七个人答应了。」','','','','四楼　 /　 多出来的人'][phase]
+   if(phase===0)s?.(103,94,7,.047,'sine',0,.44)
+   if(phase===3)s?.(1670,620,3.9,.025,'noise',0,.13)
+   if(phase===5&&s){
+    s(3210,350,.13,.16,'noise');s(116,39,.26,.17)
+    for(let j=0;j<6;j++)tread(introBus,j,.17+j*.18)
+    for(let d of [.55,1.18]){s(140,43,.24,.16,'triangle',d);s(640,150,.14,.13,'noise',d)}
+   }
+   if(phase===6)s?.(2100,120,.14,.08,'noise')
+   if(phase===7&&s){
+    s(775,185,.19,.08,'noise')
+    for(const [base,count,gain] of [[0,9,1],[.23,7,.78],[.52,5,.52],[.76,3,.32]]){
+     for(let j=0;j<count;j++){
+      const d=base+j*.016+Math.random()*.018,f=1230+Math.random()*2250
+      s(f,f*.997,.14+Math.random()*.19,.018*gain,'sine',d)
+      s(f*1.43,f*1.42,.09,.008*gain,'sine',d)
+      s(4500,810,.04,.025*gain,'noise',d)
+     }
+    }
+    s(420,115,.53,.07,'noise',.39)
+    for(let i=0;i<4;i++)tread(introBus,i,.9+i*.44,true)
+   }
+  }
+  if(phase===1&&elapsed>5700)lines.textContent='接听电话'
+  if(phase===6&&call>11600)lines.textContent='拿起钥匙串'
+ }
  function finishIntro(){
  if(id!==openingId||paused)return
+ stopRing();phone.hidden=key.hidden=true
  openingId++;introBus?.disconnect();introBus=null
  screen.hidden=true;$('menu').hidden=false;start(full,true)
  }
@@ -2705,7 +2808,7 @@ function prologue(full){
  if(id!==openingId)return
  if(paused){requestAnimationFrame(advance);return}
  const t=gameTime()-begin
- const cue=t-(full?15000:4000)
+ const cue=full?(taken===null?-1:gameTime()-taken-3200):t-4000
  if(cue>=2800){finishIntro();return}
  if(cue>=0){
  if(prev!==5){
@@ -2722,32 +2825,12 @@ function prologue(full){
  }
  requestAnimationFrame(advance);return
  }
- const n=!full?4:t<3000?0:t<4800?1:t<6700?2:t<9000?3:t<12000?4:6
- if(n!==prev){
- prev=n
- screen.dataset.shot=!full?'hall':n<4?'desk':n===6?'hall':'dark'
- stamp.textContent=full&&n<4?'2000.09.14   02:17   /   四号楼 · 值班室':full?'':'2000.09.14   02:17   /   四号宿舍楼'
- lines.textContent=full?['','「老师，我是401的。」','「我们寝室明明只有六个人……」','「可刚才点名，有七个人答应了。」','','','四楼　 /　 多出来的人'][n]:'你是今晚的值班宿管。带学生下楼。'
- if(s&&full&&n===4){for(let j=0;j<6;j++)s(155,53,.18,.14,'triangle',j*.21);s(240,44,.45,.22,'noise',1.4)}
-
- if(s){
- if(n===0){
- for(let j=0;j<9;j++)s(2160,780,.036,.018,'noise',j)
- s(460,290,2,.04,'noise',0,.35)
- for(const d of [0,.125,.25,.375,.5,.95,1.075,1.2,1.325]){
- s(864,858,.3,.046,'sine',d);s(1135,1122,.23,.028,'sine',d+.03);s(3000,980,.045,.04,'noise',d)
- }
- }
- if(n===1)handset(introBus)
- if(n===2)s(1500,1100,2.6,.021,'noise',0,.31)
- if(n===4&&full){s(3300,510,.11,.17,'noise');s(143,34,.71,.19);s(800,150,1,.066,'noise',.065)}
- if(n===4){
- s(670,315,4,.072,'noise',0,.56)
- for(const [i,f] of [1594,2356,1721,2603].entries()){
- s(f,f*.98,.31,.024,'sine',.32+i*.079);s(3550,700,.07,.044,'noise',.32+i*.079)
- }
- }
- }
+ if(full)deskFrame(t)
+ else if(prev!==4){
+ prev=4;screen.dataset.shot='hall'
+ stamp.textContent='2000.09.14   02:17   /   四号宿舍楼'
+ lines.textContent='你是今晚的值班宿管。带学生下楼。'
+ s?.(670,315,4,.072,'noise',0,.56)
  }
  requestAnimationFrame(advance)
  }
