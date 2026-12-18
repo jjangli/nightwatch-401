@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="nightwatch-version" content="49"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+<meta name="nightwatch-version" content="51"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{margin:0;background:#020605;color:#e6e5d9;font:16px "Songti SC","SimSun","Noto Serif CJK SC",serif}
 main{position:fixed;inset:0;overflow:hidden;--pad:clamp(12px,3vmin,36px);--gap:calc(var(--pad) + 2.4vmin)}
 #hall,#room,#shade,#door,#grain,#flash,#frame{position:absolute;inset:0;pointer-events:none}
@@ -552,7 +552,7 @@ main:not(.playing.inside) #points44{display:none}
 #face44{position:absolute;top:49%;left:50%;width:min(112vw,95vh);height:min(112vw,95vh);background:center center/contain no-repeat;filter:grayscale(1) contrast(.85) brightness(.78) blur(clamp(4px,1.35vmin,12px));mask-image:radial-gradient(ellipse,#000 36%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse,#000 36%,transparent 72%)}
 #prologue[data-shot=desk]:before{background:#000 url(desk47.webp) center/contain no-repeat;animation:desk45 10s ease-out both}
 @keyframes desk45{from{transform:scale(1.04);filter:brightness(.76)}to{transform:scale(1.24) translateX(6%);filter:brightness(.58)}}
-#flight .steps{background-image:url(stairs45.webp);animation-duration:5.5s;left:50%;translate:-50% 0;filter:brightness(.66) saturate(.72)}
+#flight .steps{background-image:url(stairs45.webp);animation-duration:var(--stairTime,3s);left:50%;translate:-50% 0;filter:brightness(.66) saturate(.72)}
 #flight.low .steps{filter:brightness(.45) saturate(.54) hue-rotate(30deg)}
 #landing{display:none}
 #floor45,#sub45{position:absolute;left:0;width:100%;text-align:center;top:61%;font:22px "Songti SC",serif;letter-spacing:.19em;text-shadow:0 1px 6px black}
@@ -589,12 +589,20 @@ main:not(.playing.inside) #points44{display:none}
 #game[data-floor="3"] #room{background:radial-gradient(ellipse,#1f3b3c,#030707)}
 #game[data-floor="2"] #room{background:radial-gradient(ellipse,#17202b,#010204)}
 #flight{display:block;background:#080e0f url(stairs45.webp) center 63%/cover no-repeat;cursor:default}
-#game #flight .steps{position:absolute;inset:-5%;width:auto;height:auto;translate:none;scale:none;transform-origin:center;animation:down47 5.5s linear both;background:url(stairs45.webp) center 63%/cover no-repeat}
+#game #flight .steps{position:absolute;inset:-5%;width:auto;height:auto;translate:none;scale:none;transform-origin:center;animation:down47 var(--stairTime,3s) linear both;background:url(stairs45.webp) center 63%/cover no-repeat}
 #flight.low .steps{filter:brightness(.5) saturate(.52) hue-rotate(26deg)}
 #flight:after{opacity:1;background:linear-gradient(#00101744,transparent 35%,#020809b8 75%,#010608bd)}
 #floor45,#sub45,#skip45{z-index:2}
 #flight #skip45{position:absolute;right:max(4%,env(safe-area-inset-right));bottom:max(4%,env(safe-area-inset-bottom));font:14px sans-serif;color:#deded3;border:1px solid #aca99566;padding:0 18px;height:44px;touch-action:manipulation}
-@keyframes down47{from{transform:translateY(2%) scale(1)}12%{transform:translateY(.5%) scale(1.018)}24%{transform:translateY(1%) scale(1.04)}36%{transform:translateY(-.7%) scale(1.065)}48%{transform:translateY(-.2%) scale(1.085)}60%{transform:translateY(-1.9%) scale(1.11)}72%{transform:translateY(-1.4%) scale(1.13)}84%{transform:translateY(-3.2%) scale(1.15)}to{transform:translateY(-3%) scale(1.17)}}
+@keyframes down47{0%{transform:translate(0%,0.25%) rotate(0deg) scale(1.00000)}4%{transform:translate(-0.23%,0.6%) rotate(-0.1deg) scale(1.00500)}7%{transform:translate(-0.41%,1.49%) rotate(-0.23deg) scale(1.00875)}11%{transform:translate(-0.52%,1.04%) rotate(-0.26deg) scale(1.01375)}18%{transform:translate(-0.34%,-0.07%) rotate(-0.16deg) scale(1.02250)}24%{transform:translate(0%,-0.15%) rotate(0deg) scale(1.03000)}28%{transform:translate(0.24%,0.11%) rotate(0.12deg) scale(1.03500)}31%{transform:translate(0.43%,0.94%) rotate(0.25deg) scale(1.03875)}35%{transform:translate(0.54%,0.53%) rotate(0.27deg) scale(1.04375)}42%{transform:translate(0.34%,-0.65%) rotate(0.15deg) scale(1.05250)}48%{transform:translate(0%,-0.75%) rotate(0deg) scale(1.06000)}52%{transform:translate(-0.21%,-0.51%) rotate(-0.11deg) scale(1.06500)}55%{transform:translate(-0.39%,0.26%) rotate(-0.22deg) scale(1.06875)}59%{transform:translate(-0.48%,-0.13%) rotate(-0.24deg) scale(1.07375)}66%{transform:translate(-0.3%,-1.34%) rotate(-0.14deg) scale(1.08250)}72%{transform:translate(0%,-1.39%) rotate(0deg) scale(1.09000)}76%{transform:translate(0.19%,-1.11%) rotate(0.08deg) scale(1.09500)}79%{transform:translate(0.33%,-0.36%) rotate(0.18deg) scale(1.09875)}83%{transform:translate(0.4%,-0.78%) rotate(0.21deg) scale(1.10375)}90%{transform:translate(0.18%,-1.83%) rotate(0.1deg) scale(1.11250)}96%{transform:translate(0.04%,-1.66%) rotate(0.02deg) scale(1.12000)}100%{transform:translate(0%,-1.72%) rotate(0deg) scale(1.12500)}}
+#flight:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 22%,#010506 0%,#030809de 44%,#02040566 95%);opacity:0;animation:lamp51 var(--stairTime,3s) linear both}
+#flight.low:before{animation-name:lampLow51}
+@keyframes lamp51{0%,41%,49%,100%{opacity:0}42%{opacity:.11}43%{opacity:.36}45.5%{opacity:.31}47%{opacity:.1}}
+@keyframes lampLow51{0%,61%,70%,100%{opacity:0}62.5%{opacity:.32}65%{opacity:.29}67%{opacity:.08}}
+#game.hold47 #flight:before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#game #flight:before{animation:none!important;opacity:0}}
+
+@media(max-height:400px){#floor45{top:49%;font-size:19px}#sub45{top:62%;font-size:14px}}
 #duty47{display:none}
 #prologue[data-shot=desk]:before{animation:none;background:#081012 url(desk47.webp) center/cover;filter:blur(15px) brightness(.34);transform:scale(1.16);mask-image:none}
 #prologue[data-shot=desk] #duty47{display:block;position:absolute;width:min(100vw,132vh);width:min(100vw,132dvh);aspect-ratio:2/3;top:50%;left:50%;translate:-50% -50%;background:url(desk47.webp) center/100% 100%;transform-origin:50% 53%;transition:transform 1.4s ease-in-out,filter .42s;filter:brightness(.82);box-shadow:0 0 40px #000}
@@ -1346,17 +1354,19 @@ function farewell(){
  msg.textContent=(storyMode?roster45:names)[r.student]+'　「'+words+'」'
 
 }
+const stairMs=3000
 function stairwell(){
+ $('flight').style.setProperty('--stairTime',stairMs+'ms')
  if(ctx){radioBus?.disconnect();radioBus=ctx.createGain();radioBus.connect(master)}
  const floor=index===8?'三':'二'
  $('landing').textContent=floor+' 楼'
  $('flight').hidden=false
  $('flight').className=index===16?'descending low':'descending'
- for(let i=0;i<5;i++)tread(radioBus,i,i*.66,true)
+ for(let i=0;i<4;i++)tread(radioBus,i,.20+i*.72,true)
  $('floor45').textContent=index===8?'三楼　·　它在学习':'二楼　·　去年的夜巡'
- $('sub45').textContent=index===8?(found.includes(0)?'照片上有七个人。':'楼下也有脚步声。'):(found.includes(2)?'练习本最后几行，换了笔迹。':'楼下的钟，也停在两点十七分。')
+ $('sub45').textContent=index===8?(found.includes(0)?'照片上有七个人。':'楼下也有脚步声。'):(found.includes(2)?'最后几行，笔迹变了。':'楼下的钟也停在 02:17。')
  const began=gameTime()
- function descend(){if(state!=='stairs')return;if(gameTime()-began>=5500&&!paused)return enterFloor();interlude=setTimeout(descend,110)}
+ function descend(){if(state!=='stairs')return;const left=stairMs-(gameTime()-began);if(!paused&&left<=0)return enterFloor();interlude=setTimeout(descend,paused?100:Math.min(100,Math.ceil(left)))}
  descend()
 }
 function enterFloor(){
