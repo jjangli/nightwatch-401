@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="nightwatch-version" content="55"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+<meta name="nightwatch-version" content="56"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{margin:0;background:#020605;color:#e6e5d9;font:16px "Songti SC","SimSun","Noto Serif CJK SC",serif}
 main{position:fixed;inset:0;overflow:hidden;--pad:clamp(12px,3vmin,36px);--gap:calc(var(--pad) + 2.4vmin)}
 #hall,#room,#shade,#door,#grain,#flash,#frame{position:absolute;inset:0;pointer-events:none}
@@ -687,6 +687,25 @@ html:lang(ja) #game #controls button{font-size:14px;gap:3px}
 @media(max-width:370px){
  html:lang(en) #game #kit :is(#bolt,#lamp),html:lang(ja) #game #kit :is(#bolt,#lamp){font-size:0}
 }
+.traces56{position:absolute;inset:0;pointer-events:none;overflow:hidden;filter:brightness(.88) saturate(.68)}
+.trace56{position:absolute;pointer-events:none;filter:drop-shadow(-2px 3px 2px #010605c9)}
+.ajar56{background:linear-gradient(90deg,#413f32,#a19b7a 18%,#171c16 24%,#020504 35% 83%,#605e48 92%,#201f18);clip-path:polygon(52% 0,100% 3%,95% 100%,0 97%)}
+.wet56{background:linear-gradient(166deg,#131c20ac 25%,#93b7b694 44%,#10212bd6 54%,#253e40cc 66%,#99b8b8af);clip-path:polygon(0 37%,37% 24%,52% 0,81% 15%,74% 37%,100% 49%,91% 68%,63% 70%,47% 98%,12% 86%,24% 60%)}
+.cap56{border-radius:40%;background:linear-gradient(#ccc7a9,#686758 51%,#1c221d)}
+.flask56{transform-origin:50% 86%;rotate:var(--lean)}
+.flask56 i{position:absolute;inset:0;background:url(objects.webp) 0 100% / 300% 200% no-repeat;clip-path:inset(2.1%);filter:brightness(1.16)}
+.tip56{animation:tip56 .63s .34s backwards ease-in}
+@keyframes tip56{0%,14%{rotate:0deg}76%{rotate:var(--lean)}87%{rotate:calc(var(--lean) * .91)}100%{rotate:var(--lean)}}
+.slipper56{border-radius:45% 39% 38% 46%;background:radial-gradient(ellipse at 45% 74%,#474c42,#767766 49%,#b2b49a 70%);box-shadow:inset 1px -2px #2a3431}
+.slipper56:not(.sole56):before{content:"";position:absolute;inset:14% -4% 44%;border-radius:45% 45% 15% 15%;background:linear-gradient(90deg,#263532,#718d86 25%,#486862 60%,#1c2826);border-bottom:2px solid #141e1f}
+.sole56{background:repeating-linear-gradient(160deg,#514d43 0 2px,#999482 2px 4px);border:1px solid #b0ab99}
+.basin56{border-radius:40% 40% 50% 50% / 80% 80% 22% 22%;background:linear-gradient(95deg,#454f4a,#c3c5af 22%,#9ba69b 55%,#45504b 85%,#202b2a);border-bottom:3px solid #263b48}
+.basin56:before{content:"";position:absolute;inset:0 15% 62%;border-radius:50%;background:radial-gradient(ellipse,#6e7870 48%,#c8c9b2 60%,#777b6a 78%)}
+.sheet56{background:repeating-linear-gradient(0deg,#25454c52 0 1px,transparent 1px 7px),linear-gradient(93deg,#3c4840,#a6b6ab 19%,#52615d 35%,#bec2a5 52%,#344342 76%,#93a699);clip-path:polygon(0 0,96% 6%,90% 44%,100% 88%,77% 80%,57% 100%,20% 73%,5% 80%,10% 37%)}
+.pillow56{border-radius:9% 32% 12% 27%;background:radial-gradient(ellipse at 53% 29%,#dad5b7,#989b81 56%,#4e534a 83%);box-shadow:inset 3px -2px #555b4f}
+.book56,.page56{background:linear-gradient(135deg,#d0c6ac,#938d76);clip-path:polygon(18% 0,100% 8%,78% 100%,0 78%)}
+.book56{background:linear-gradient(165deg,#628184,#2f4c53 68%,#b8b7a3 71%);border-left:4px solid #222b2a}
+.faded56{background:linear-gradient(156deg,#b28963,#80533e 66%,#cec2a9 70%)}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"><div id="intruder" aria-hidden="true"></div></div></div>
@@ -1830,8 +1849,8 @@ $('camera').onclick=()=>{
 }
 function snap(i){
  if(!bag.instant||!bag.film||state!=='search'||paused)return
- const spot=r.spots[i],kind=r.target===i?r.kind:'e'
- const label=r.double&&kind==='s'?'学生 ＋ 异常':{e:'无人',s:'学生',g:'异常',f:'异常'}[kind]
+ const spot=r.spots[i],kind=r.kind==='e'||r.target!==i?'e':r.kind==='g'?'g':'s'
+ const label={e:'无人',s:'学生',g:'异常'}[kind]
  r.photos??={}
  if(!r.photos[i]){
  bag.film--;r.photos[i]=label
@@ -1842,14 +1861,14 @@ function snap(i){
  print.style.backgroundImage=scene.style.backgroundImage
  const x=spot[1]+spot[3]/2,y=spot[2]+spot[4]/2
  print.style.backgroundPosition=Math.max(0,Math.min(100,(x-14)/.72))+'% '+Math.max(0,Math.min(100,(y-19)/.62))+'%'
- const src=kind==='s'?r.frames[4]:kind==='e'?'':r.kind==='g'?r.far:r.attack
+ const src=kind==='s'?r.frames[4]:kind==='e'?'':r.far
  const shot=r
  $('exposure').style.backgroundImage='none'
  if(src)preload(src).then(ok=>{
-  if(ok&&shot===r&&$('photo').open&&print.dataset.spot===String(i))$('exposure').style.backgroundImage='url('+render52(src,kind==='g'||kind==='f')+')'
+  if(ok&&shot===r&&$('photo').open&&print.dataset.spot===String(i))$('exposure').style.backgroundImage='url('+render52(src,kind==='g')+')'
  })
  print.dataset.spot=String(i)
- print.className=r.double&&kind==='s'?'double':kind
+ print.className=kind
  $('caption').textContent=r.number+'　'+spot[0]+'　·　'+label
  $('photo').showModal()
  msg.textContent=spot[0]+'　·　'+label+'　｜　相纸剩 '+bag.film+' 张'
@@ -1862,6 +1881,65 @@ function safeguard(){
  msg.textContent='门栓挡住了撞击，已经断了'
 }
 const windows37=[[43,11,15,39],[42,19,15,27],[44,13,14,31],[20,1,10,41],[43,14,11,39],[70,14,8,27]]
+function dangerClue56(a){return storyMode&&a.kind==='g'&&a.clue!=null}
+function traces56(){
+ const [name,x,y,w,h]=r.spots[r.target],cx=x+w/2,dir=cx<50?1:-1
+ const clamp=(p,edge)=>Math.min(100-edge,Math.max(edge,p))
+ const layer=document.createElement('div')
+ layer.className='traces56';layer.setAttribute('aria-hidden','true')
+ scene.append(layer)
+ function add(type,left,top,width,height,angle=0,flip=1){
+  const p=document.createElement('div')
+  p.className='trace56 '+type
+  Object.assign(p.style,{left:clamp(left,width/2+.4)+'%',top:top+'%',width:width+'%',height:height+'%',transform:'translate(-50%,-50%) rotate('+angle+'deg) scaleX('+flip+')'})
+  layer.append(p);return p
+ }
+ const j=r.seed%5-2
+ const floor=Math.min(88,Math.max(74,y+h+4))
+ if(name.endsWith('柜')){
+  const edge=cx+dir*w*.32
+  add('ajar56',edge,y+h*.5,w*.31,h*.96,-dir*1.8,dir)
+  const base=clamp(cx+dir*3,15)
+  add('wet56',base+dir*10,floor+1,23,5,j,dir)
+  const flask=add('flask56',base,floor-9,17,21)
+  flask.style.setProperty('--lean',dir*86+'deg')
+  flask.innerHTML='<i></i>'
+  add('cap56',base+dir*19,floor-1,2.5,2.3,26)
+ }else if(name.endsWith('床')){
+  const b=clamp(cx,13)
+  add('slipper56',b-dir*6,floor-2,6,12,dir*(46+j),dir)
+  add('slipper56 sole56',b+dir*4,floor+1,6,12,-dir*67,-dir)
+  add('basin56',b+dir*15,floor-5,13,9,-dir*12)
+ }else{
+  const upper=name.includes('上铺')
+  add('sheet56',cx+dir*w*.29,y+h+(upper?6:5),w*.71,upper?20:17,dir*5,dir)
+  if(upper){
+   add('pillow56',cx+dir*w*.39,y+h*.52,w*.91,8,dir*(23+j),dir)
+  }else{
+   const p=clamp(cx+dir*5,14)
+   add('page56',p+dir*6,floor+4,10,7,dir*16)
+   add('book56',p+dir*1,floor+2,9,7,-dir*10)
+   add('book56 faded56',p-dir*7,floor-1,9,7,dir*26)
+  }
+ }
+}
+function revealTraces56(){
+ if(r.weather)return
+ r.weather=true
+ if(reduced()||r.seed%3===0)return
+ const p=scene.querySelector('.flask56,.basin56,.pillow56,.faded56')
+ if(!p)return
+ const flask=p.classList.contains('flask56')
+ if(flask)p.classList.add('tip56')
+ else p.animate([{translate:'0 -9%',rotate:'-6deg'},{translate:'0 0',rotate:'3deg'},{translate:'0 0',rotate:'0deg'}],{duration:440,delay:380,fill:'backwards'})
+ const here=r
+ fallTimer=setTimeout(()=>{
+  if(r!==here||paused||state!=='search'||!ctx)return
+  tone(185,59,.16,.12,'triangle')
+  tone(1300,280,.14,.06,'noise')
+  if(flask||p.classList.contains('basin56'))tone(747,592,.26,.047,'sine',.09)
+ },flask?815:600)
+}
 function belongings(){
  const [left,top,width,height]=windows37[r.view]
  const view=document.createElement('div');view.className='viewGlass'
@@ -1883,16 +1961,14 @@ function belongings(){
  }
  const loose=r.disturbed
  const k=r.spots[r.target][0]
- if(r.clue!=null&&r.kind==='g'){
-  const x=r.spots[r.target][1]+r.spots[r.target][3]/2
-  places[0]=[side<0?Math.max(16,x):Math.min(83,x),86];places[1]=[side<0?22:78,92]
-  prop(1,1,14,side*59);prop(4,1,11,-side*32);prop(3,0,16,side*81)
+ if(dangerClue56(r)){
+  traces56()
  }else if(r.view<3||n%2){
   const flask=prop(n%2?3:0,0,18)
   if(loose&&k.endsWith('柜'))flask.classList.add(side<0?'downLeft':'downRight')
  }
  if(r.clue==null&&(r.view<3||n%3===0))prop(n%3?1:4,1,13,loose&&k.endsWith('床')?side*43:n%17-8)
- if(n%4!==0||r.view>=3)prop(n%3?2:5,2,n%3?15:23,n%9-4)
+ if(!dangerClue56(r)&&(n%4!==0||r.view>=3))prop(n%3?2:5,2,n%3?15:23,n%9-4)
  if(loose&&k.endsWith('被')){
   const [_,x,y,w,h]=r.spots[r.target]
   const crease=document.createElement('div')
@@ -1914,6 +1990,7 @@ function corridor(){
 }
 let fallTimer
 function roomWeather(){
+ if(dangerClue56(r))return revealTraces56()
  if(r.weather||reduced()||r.rush||r.event==='light')return
  r.weather=true
  if(Math.random()>.45)return
@@ -1945,6 +2022,21 @@ function start(full=false,planned=false){
 }
 const roster45=['陈浩','林远','许文博','周明','徐磊','沈川']
 function sprite(a,p){return 'p'+a.student+p+'.webp'}
+function assignPoint56(a){
+ a.guide=true;a.point=sprite(a,2)
+ const rest=shuffle(maps[a.view].filter(p=>!a.spots.includes(p)))
+ if(a.spots.length===3)a.spots.push(rest.pop())
+ a.hint=rest.pop()||['床头小柜',43,53,10,14]
+ delete a.reply
+}
+function carryPoint56(){
+ if(!storyMode||!r.guide||r.kind!=='f'||r.baitShown)return
+ const next=rooms.slice(index+1).find(a=>a.kind==='f'&&!a.double)
+ if(!next)return
+ r.guide=false
+ assignPoint56(next)
+ delete next.event
+}
 function planner45(c){
  total=6
  const empty=2+roll(2),safe=6-c.pairs+empty
@@ -1970,21 +2062,20 @@ function planner45(c){
  rooms.forEach(assignReply);castRooms()
  const solo=rooms.filter(a=>a.kind==='s'&&!a.double)
  const eligibleGuide=solo.filter(a=>rooms.slice(rooms.indexOf(a)+3).some(b=>b.kind==='f'))
- const guide=choose(eligibleGuide)
+ // Leave a later mimic for a missed cue when the room order permits.
+ const reserve=eligibleGuide.filter(a=>rooms.slice(rooms.indexOf(a)+3).filter(b=>b.kind==='f').length>1)
+ const guide=choose(reserve.length?reserve:eligibleGuide)
  const candidates=rooms.slice(rooms.indexOf(guide)+3).filter(a=>a.kind==='f')
- const fake=choose(candidates.filter(a=>a.number<400).length?candidates.filter(a=>a.number<400):candidates)
+ const pool=candidates.length>1?candidates.slice(0,-1):candidates
+ const lower=pool.filter(a=>a.number<400)
+ const fake=choose(lower.length?lower:pool)
  for(const a of rooms){
   if(a.loop){a.name='鬼打墙';a.route='normal'}
   if(a.double){a.name='重影';a.attack='cast/d'+roll(4)+'-'+a.student+'.webp'}
   if(a.frames)a.frames=[3,4,0,1,0,1,0,1].map(j=>sprite(a,j))
   if(a.kind==='e')a.draftAt=1+roll(a.spots.length-1)
  }
- for(const a of [guide,fake]){
-  a.guide=true;a.point=sprite(a,2)
-  const rest=shuffle(maps[a.view].filter(p=>!a.spots.includes(p)))
-  if(a.spots.length===3)a.spots.push(rest.pop())
-  a.hint=rest.pop()||['床头小柜',43,53,10,14]
- }
+ for(const a of [guide,fake])assignPoint56(a)
  const draw=roll(10)
  for(const a of shuffle(solo.filter(a=>!a.guide)).slice(0,draw<2?0:draw<7?1:2)){
   const behavior=choose(['hht','ccch','chhh','tttc','cch','hhhc'][a.student].split(''))
@@ -2566,6 +2657,10 @@ function resolveSpot(i,spot){
   }
   t-=r.hesitate;period=2000;p=t/2000
  }
+ // Do not skip the half-second cue on a slow frame or after reopening.
+ if(mimic&&r.guide&&!r.baitShown&&state==='walk'&&t>=1000){
+  r.baitShown=true;t=1000;t0=gameTime()-t;r.walkStart=t0;deadline=t0+period
+ }
  if(r.guide&&state!=='attack'&&t>=(mimic?0:480)&&t<(mimic?turn:1330)){
   const z=stride(mimic?2:3),dir=r.hint[1]+r.hint[3]/2<50?-1:1
   show(r.point,box.x+box.width*(z.x+.048*dir),box.y+box.height*z.foot,box.height*.385,0,.87)
@@ -2772,6 +2867,7 @@ nextBtn.onclick=()=>{
  else clearPassage()
  }
  if(index===rooms.length-1)return handover45()
+ carryPoint56()
  const previous=r,stairs=downstairs()
  if(!stairs)fx('next');index++
  if(stairs){leaveDoor();stopKnocking();status('stairs','');stairwell();return}
