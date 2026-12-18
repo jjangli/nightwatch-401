@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="nightwatch-version" content="56"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+<meta name="nightwatch-version" content="57"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{margin:0;background:#020605;color:#e6e5d9;font:16px "Songti SC","SimSun","Noto Serif CJK SC",serif}
 main{position:fixed;inset:0;overflow:hidden;--pad:clamp(12px,3vmin,36px);--gap:calc(var(--pad) + 2.4vmin)}
 #hall,#room,#shade,#door,#grain,#flash,#frame{position:absolute;inset:0;pointer-events:none}
@@ -706,6 +706,58 @@ html:lang(ja) #game #controls button{font-size:14px;gap:3px}
 .book56,.page56{background:linear-gradient(135deg,#d0c6ac,#938d76);clip-path:polygon(18% 0,100% 8%,78% 100%,0 78%)}
 .book56{background:linear-gradient(165deg,#628184,#2f4c53 68%,#b8b7a3 71%);border-left:4px solid #222b2a}
 .faded56{background:linear-gradient(156deg,#b28963,#80533e 66%,#cec2a9 70%)}
+#game #secret45.file45{
+ background:radial-gradient(ellipse at 50% 36%,#121a19a3,#030707f5 90%),url(secret45.webp) center/cover;
+ padding:max(16px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom));
+ grid-template-rows:minmax(0,auto) auto;row-gap:16px;overflow:hidden;align-content:center
+}
+#game #secret45.file45 article{
+ position:relative;box-sizing:border-box;width:min(90vw,490px);max-height:calc(100% - 3px);min-height:0;overflow:auto;
+ padding:clamp(19px,5.8vw,34px) clamp(20px,6.2vw,37px);overscroll-behavior:contain;touch-action:pan-y;
+ background:linear-gradient(90deg,#79562924,transparent 3%,transparent 96%,#72572a0c),radial-gradient(ellipse at 42% 22%,#f6efdd,#e8ddc3);
+ border:1px solid #e0d1b0;box-shadow:1px 3px 0 #b6a98c,3px 6px 0 #776349,0 15px 36px #000b;
+ color:#231f18;font:500 clamp(16px,4.25vw,18px)/1.78 "Songti SC","STSong","Noto Serif CJK SC",serif;
+ letter-spacing:.018em;text-align:left;text-shadow:none;animation:unfold57 .4s ease-out both;scrollbar-color:#837661 #e8ddc3;scrollbar-width:thin
+}
+#secret45.file45 article *{text-shadow:none;opacity:1;filter:none}
+#secret45.file45 article p{font:inherit;letter-spacing:inherit;color:#231f18;margin:0 0 .78em;text-align:start;text-wrap:pretty}
+#secret45.file45 article .folio57{display:flex;align-items:center;justify-content:space-between;gap:9px;color:#514737;font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.1em}
+#secret45.file45 article .folio57 span{color:#772d22;border:1.5px solid currentColor;padding:3px 7px;letter-spacing:.15em;transform:rotate(-3deg);font-size:14px}
+#secret45.file45 article h2{margin:.55em 0 .28em;color:#231f18;font:700 clamp(18px,5vw,23px)/1.42 "Songti SC",serif;letter-spacing:.025em;text-align:left}
+#secret45.file45 article .meta57{color:#4f4334;font:500 14px/1.6 system-ui,sans-serif;letter-spacing:.03em;margin-bottom:1.1em}
+#secret45.file45 article .note57{padding:.6em 0 .6em .85em;border-left:3px solid #82372b;color:#62241c;font-weight:700;background:linear-gradient(90deg,#8035270d,transparent);margin:1em 0 0}
+#game #secret45.file45 #find45{position:static;margin:0;min-width:165px;width:auto;padding:0 26px;height:46px;border:1px solid #a9ad9b88;background:linear-gradient(#243535,#152321);box-shadow:0 3px 10px #0006;color:#f0ebd9}
+#game #secret45.return45 #find45{width:auto;min-width:165px;padding-inline:20px}
+#game #secret45.visit45 #find45{min-width:0}
+#game #secret45.visit45{animation:enter57 .7s ease-out}
+#game #secret45.cut57{transition:none;background:#000}
+#game:has(.bend45:not([hidden])) #panel{animation:warp57 5.5s ease-in both!important}
+#game.hold47 #panel,#game.hold47 #secret45{animation-play-state:paused!important}
+#game:has(.door57:not([hidden])) #panel{animation:focus57 1.25s ease-out both!important}
+#game #secret45.door57{transition:background-color .62s}
+#game #secret45.door57 #find45{animation:enter57 .55s .38s backwards}
+@keyframes unfold57{from{opacity:0;transform:translateY(10px) rotate(-1.3deg)}to{opacity:1;transform:none}}
+@keyframes enter57{from{opacity:0}to{opacity:1}}
+@keyframes warp57{0%{transform:none}24%{transform:scale(1.1) rotate(-3deg)}51%{transform:scale(1.21) rotate(6deg) skewX(2deg);filter:brightness(.64)}74%{transform:scale(1.39) rotate(-10deg);filter:brightness(.95)}91%{transform:scale(1.74) rotate(16deg) skewY(4deg);filter:blur(2px) brightness(.65)}100%{transform:scale(2.15) rotate(35deg);filter:blur(7px) brightness(.05)}}
+@keyframes focus57{from{filter:brightness(.2) blur(5px);transform:scale(1.09)}to{filter:brightness(1.05);transform:none}}
+#game #reel.seven #footage{animation:none;transition:filter 1s,opacity 1.3s;filter:brightness(.83) saturate(.45)}
+#game #reel.seven.shot0 .watchman:first-child{display:block;animation:depart57 2.6s ease-out both;transform-origin:bottom}
+@keyframes depart57{from{opacity:.52;transform:translateX(4%) scale(.92)}to{opacity:0;transform:translateX(-28%) scale(.55)}}
+#game #reel.seven.shot1 #footage{background-image:linear-gradient(#03080675,#040808cc),url(desk47.webp);filter:sepia(.28) brightness(.86)}
+#game #reel.seven.shot1 svg{opacity:1;animation:swingKey 2.5s ease-out both;transform-origin:15% 64%}
+#game #reel.seven.shot2 #footage{opacity:.07}
+#game #reel.seven #line{z-index:2;color:#f6f0de;font:500 clamp(17px,2.8vmin,24px)/1.82 "Songti SC",serif;letter-spacing:.055em;text-wrap:balance;text-shadow:0 2px 8px #000,0 1px 18px #000;animation:enter57 .46s both}
+#game #reel.seven.shot2 #line{bottom:46%;transform:translateY(50%);animation:unveil57 1.15s both}
+@keyframes unveil57{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}
+html:lang(en) #game #secret45.file45 article{letter-spacing:0;font-family:Georgia,serif;line-height:1.56}
+@media(max-height:520px){
+ #game #secret45.file45{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);gap:13px;padding-inline:4vw}
+ #game #secret45.file45 article{width:min(100%,580px);padding:14px 23px;line-height:1.55}
+ #game #secret45.file45 #find45{min-width:0;width:115px;padding:0 5px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ #game:has(.bend45:not([hidden])) #panel,#game:has(.door57:not([hidden])) #panel,#game #secret45.file45 article,#game #reel.seven *{animation:none!important}
+}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"><div id="intruder" aria-hidden="true"></div></div></div>
@@ -727,7 +779,7 @@ html:lang(ja) #game #controls button{font-size:14px;gap:3px}
 <label id="safeChoice52" title="鬼怪与变异后的伪人仅显示马赛克轮廓"><input id="safe52" type="checkbox" aria-label="和谐版" aria-description="两种模式均适用，鬼怪与变异后的伪人仅显示马赛克轮廓">和谐版</label><button id="returnCover">‹ 返回</button></nav></section>
 <footer><span>SP &nbsp; ▷ &nbsp; CAM 04</span><span>2000.09.14 &nbsp; 02:17</span></footer>
 <button class="spot45" id="bait45" aria-label="查看指引" hidden><span class="ring44"></span></button>
-<section id="secret45" hidden><span id="time45"></span><article><b>四号楼　／　异常个体观察记录</b><p>编号　07　　观察对象　楼内留存个体</p>1999 年 9 月 14 日，门外人员经核实为王建国本人。楼内个体取走钥匙，沿原路线逐间清点人数。<p>每夜 02:17 重复巡查。无人指派，仍主动搜救六名学生。未见伤人行为。</p>该个体尚未意识到自己并非人类。<p><b>它似乎真的认为，自己有责任把他们带出去。</b></p></article><button id="find45" hidden>开门</button></section><div id="play" hidden><div id="points44" hidden></div><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span><span id="sanity43"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
+<section id="secret45" hidden><span id="time45"></span><article tabindex="0"><div class="folio57">1999.09.14 &nbsp; / &nbsp; 02:17 <span>409</span></div><h2>四号楼　／　异常个体观察记录</h2><p class="meta57">编号　07　　观察对象　楼内留存个体</p><p>1999 年 9 月 14 日，门外人员经核实为王建国本人。楼内个体取走钥匙，沿原路线逐间清点人数。</p><p>每夜 02:17 重复巡查。无人指派，仍主动搜救六名学生。未见伤人行为。</p><p>该个体尚未意识到自己并非人类。</p><p class="note57">它似乎真的认为，自己有责任把他们带出去。</p></article><button id="find45" hidden>开门</button></section><div id="play" hidden><div id="points44" hidden></div><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span><span id="sanity43"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
 <div id="change43" role="status" hidden></div><div id="controls"><button id="calm43" hidden>安抚</button><button id="openDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l9-2v20L6 20m9-16h4v17m-8-9h1"/></svg><span id="openLabel">开门</span></button><button id="closeDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-5-9h2"/></svg>关门</button><button id="next"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg><span>下一间</span></button></div></div>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <linearGradient id="metal" x2="0.2" y2="1"><stop stop-color="#665843"/><stop offset=".3" stop-color="#edd29b"/><stop offset=".57" stop-color="#a28354"/><stop offset="1" stop-color="#523d2a"/></linearGradient>
@@ -935,7 +987,8 @@ function pauseGame(){
  if(state!=='handover'&&state!=='stairs')leaveDoor()
  if(state==='closed'&&r.asked&&!r.waited){r.asked=false;r.rush=false;status('closed','可以重新敲门')}
  stopKnocking()
- if(state=='menu'||state=='end'){ctx?.suspend().catch(()=>{});return}
+ if(state==='end'&&!$('reel').hidden)clearTimeout(endingTimer)
+ if(state==='menu'||(state==='end'&&$('reel').hidden)){ctx?.suspend().catch(()=>{});return}
  game.classList.add('hold47');paused=true;blockedAt=performance.now()
  clearTimeout(musicTimer);ctx?.suspend().catch(()=>{})
  if(state==='inspect'&&!dangerVisible){cancelInspection();status('search','请重新检查刚才的位置')}
@@ -944,7 +997,9 @@ function pauseGame(){
 $('pause').oncancel=e=>e.preventDefault()
 $('resume').onclick=()=>{
  const elapsed=performance.now()-blockedAt
- offset+=elapsed;epoch+=elapsed;game.classList.remove('hold47');paused=false;$('pause').close();audio();music(mode);recover44()
+ offset+=elapsed;epoch+=elapsed;game.classList.remove('hold47');paused=false;$('pause').close();audio()
+ if(state==='end'&&!$('reel').hidden){scheduleReel57();return}
+ music(mode);recover44()
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()})
 window.addEventListener('pagehide',pauseGame)
@@ -1449,6 +1504,50 @@ function qualified45(){
  return storyMode&&saved===6&&ordinary45()>=5&&keys45()===3&&perfect>=5&&sanity>0&&index===23
 }
 let finale45=false
+let scoreBus57=null,scoreSource57=null,loading57=false
+function prepareScore57(){
+ if(!ctx||loading57||effects.has('score57'))return
+ loading57=true
+ fetch('score57.mp3').then(res=>res.arrayBuffer()).then(data=>ctx.decodeAudioData(data,b=>{effects.set('score57',b);loading57=false},()=>{loading57=false})).catch(()=>{loading57=false})
+}
+function silence57(){
+ if(!scoreBus57)return
+ const g=scoreBus57.gain,t=ctx.currentTime
+ g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.045)
+ if(scoreSource57)try{scoreSource57.stop(t+.05)}catch{}
+ scoreSource57=scoreBus57=null
+}
+function cue57(n){
+ if(!ctx)return
+ silence57()
+ const out=scoreBus57=ctx.createGain(),t=ctx.currentTime
+ out.connect(master)
+ const [offset,duration]=[[0,5.5],[6,5.5],[12,1.9],[14.5,4],[19,4.9],[24,8.5]][n]
+ const score=effects.get('score57')
+ if(score&&score.duration>=32.5){
+  const a=scoreSource57=ctx.createBufferSource()
+  a.buffer=score;a.connect(out);a.start(t,offset,duration);return
+ }
+ const l=layer(out,-.44),c=layer(out),r=layer(out,.44)
+ if(n===0||n===3||n===5){
+  const d=n===5?2.7:.13
+  for(let i=0;i<7;i++)(i%2?r:l)(1480+i*140,1450+i*140,.25,.039,'sine',d+i*.042)
+  c(182,62,.32,.22,'triangle',d+.22)
+ }
+ if(n===0)[330,311,220,247,165,164].forEach((f,i)=>c(f,f,1,.089,'sine',2.15+i*.44))
+ if(n===1){
+  for(let j=0;j<9;j++){const d=5.23*(1-(1-j/9)**1.5),p=j%2?l:r
+   p(155,64,.43,.18,'triangle',d);p(1200,196,.59,.14,'noise',d)}
+  c(198,93,5.48,.15,'sine',0,4.7);r(280,2400,5.47,.17,'noise',0,4.92)
+ }
+ if(n===2){c(1320,85,.38,.24,'noise');c(188,49,.88,.26,'triangle')}
+ if(n===3){l(331,329,3,.106);r(329,329,3,.09)}
+ if(n===4){l(3000,820,.32,.19,'noise');r(2800,330,.28,.13,'noise',.21)}
+ if(n>=4)(n===4?[147,220,294]:[147,220,330,294,175,262,349,440,220,330,165]).forEach((f,i)=>{
+  const d=n===4?.34+i*.14:[0,.07,.17,1.38,2.64,2.77,3.45,4.25,5.35,5.49,6.53][i]
+  c(f,f,Math.min(2.75,duration-d),.096,'sine',d,.044)
+ })
+}
 function handover45(){
  if(!qualified45())return finish(false)
  leaveDoor();clearTrap();stopKnocking();cancelInspection();hideItems();clearAward();music('off')
@@ -1456,7 +1555,7 @@ function handover45(){
  state='handover';game.dataset.phase=state;sync44();game.classList.remove('inside');$('play').hidden=true
  layer.hidden=false;layer.className='';btn.hidden=true;label.textContent='四号楼　 /　 交班'
  $('plate').textContent='401';$('panel').getAnimations().forEach(a=>a.cancel())
- tone(1811,1705,.29,.057);tone(140,40,.35,.18,'triangle',.4)
+ audio();prepareScore57();cue57(0)
  let last=-1
  function frame(){
  if(id!==run||state!=='handover')return
@@ -1466,22 +1565,21 @@ function handover45(){
  last=phase
  if(phase===1){
  layer.className='return45';label.textContent='2000.09.14　 02:17　 /　 已到 6 人'
- for(const d of [0,.125,.25,.375,.5,.95,1.075,1.2,1.325]){tone(864,858,.3,.046,'sine',d);tone(1135,1122,.23,.028,'sine',d+.03)}
+ 
  }
  if(phase===2){
  layer.className='bend45';label.textContent=''
- for(let j=0;j<7;j++)tone(130,46,.33,.19,'triangle',j*.7)
- tone(54,118,5.3,.11,'sine',0,master,1)
+ cue57(1)
  }
- if(phase===3){layer.className='';label.textContent=''}
+ if(phase===3){cue57(2);layer.className='cut57';label.textContent=''}
  if(phase===4){
- $('plate').textContent='409';layer.className='return45';btn.hidden=false;btn.textContent='开 门'
+ cue57(3);$('plate').textContent='409';layer.className='return45 door57';btn.hidden=false;btn.textContent='开 门';btn.setAttribute('aria-label','开 门')
  btn.onclick=()=>{
  if(paused||id!==run)return
- fx('open');layer.className='visit45';btn.className='spot45';btn.innerHTML='<span class="ring44"></span>';btn.setAttribute('aria-label','翻阅桌上档案')
+ audio();fx('open');layer.className='visit45';btn.className='spot45';btn.innerHTML='<span class="ring44"></span>';btn.setAttribute('aria-label','翻阅桌上档案')
  btn.onclick=()=>{
  if(paused||id!==run)return
- tone(1250,194,.36,.12,'noise');layer.className='file45';btn.className='';btn.textContent='合上档案';btn.setAttribute('aria-label','合上档案')
+ audio();cue57(4);layer.className='file45';layer.querySelector('article').scrollTop=0;btn.className='';btn.textContent='合上档案';btn.setAttribute('aria-label','合上档案')
  btn.onclick=()=>{if(!paused&&id===run){finale45=true;layer.hidden=true;$('play').hidden=false;finish(false)}}
  }
  }
@@ -1510,9 +1608,18 @@ const reels={seven:['玻璃门外，王建国正走向校门。','玻璃门内�
  other:['值班室的桌上有两串钥匙。','你翻开排班表，今晚只轮到你。','撤离名单背面，有人给你留了言。'],
  zero:['监控回放　你一次次等到最后才关门。','失踪登记　四号楼值班员，凌晨两点十七分失联。','学生辨认记录　「给我们开门的那个人，没见过。」']
 }
-let endingCode,frameNo=0
+let endingCode,frameNo=0,reelDue57=0,reelStep57=null
+function scheduleReel57(){
+ clearTimeout(endingTimer)
+ if(!reelStep57||paused||$('reel').hidden)return
+ const next=reelStep57
+ endingTimer=setTimeout(()=>{
+  if(!paused&&reelStep57===next&&!$('reel').hidden)next()
+ },Math.max(0,reelDue57-gameTime()))
+}
 function playReel(code){
  endingCode=code
+ if(code==='seven'){audio();cue57(5)}
  if(code==='zero'){
  music('quiet')
  $('seal').textContent='零号楼'
@@ -1527,12 +1634,14 @@ function playReel(code){
  if(code==='zero'&&frame===2){music('off');woodTap()}
  if(code==='zero'&&frame===0)for(const d of [.9,2.17])tone(108,44,.28,.19,'sine',d)
  if((code==='lost'||code==='drift')&&frame===1)for(const d of [0,.2,.4])tone(849,815,.18,.06,'sine',d)
- if(frame<2)endingTimer=setTimeout(()=>cut(frame+1),2600)
- else endingTimer=setTimeout(stopReel,3300)
+ reelStep57=frame<2?()=>cut(frame+1):stopReel
+ reelDue57=gameTime()+(frame<2?2600:3300)
+ scheduleReel57()
  }
  cut(0)
 }
 function stopReel(){
+ reelStep57=null;silence57()
  clearTimeout(endingTimer);$('reel').hidden=true
  if($('end').open)$('again').focus({preventScroll:true})
 }
@@ -2149,7 +2258,7 @@ function arrive(first=false){
  scene.style.backgroundImage='url(room'+r.view+'.webp)';scene.style.transform=''
  if(first)for(const file of ['locker','quilt','under','wood','cloth'])preload(file+'.webp')
  if(storyMode&&[6,14].includes(index))preload('stairs45.webp')
- belongings();if(storyMode)preload('photo45.webp');if(rooms[index+1])preload('room'+rooms[index+1].view+'.webp')
+ belongings();if(storyMode){preload('photo45.webp');if(index>=16)prepareScore57()};if(rooms[index+1])preload('room'+rooms[index+1].view+'.webp')
  game.dataset.floor=Math.floor(r.number/100)
  scene.style.filter=(storyMode?['','','brightness(.72) saturate(.51) hue-rotate(20deg) ','brightness(.84) saturate(.69) hue-rotate(12deg) ','brightness(.92) sepia(.13) '][game.dataset.floor]:'')+'brightness(1.1) hue-rotate('+((index%4-2)*8)+'deg)'
  $('door').animate([{opacity:.05,scale:1.16},{opacity:1,scale:1}],{duration:650})
@@ -2879,7 +2988,7 @@ function finish(dead){
  leaveDoor();ask.hidden=true
  stopKnocking()
  cancelInspection();cancelAnimationFrame(tick);run++;state='end';sync44();game.classList.remove('danger');closeBtn.disabled=true
- music(dead||saved<targetCount()?'off':'warm');if(dead&&!r.breached){fx('slam');tone(130,37,2,.3,'triangle')}
+ music(dead||finale45||saved<targetCount()?'off':'warm');if(dead&&!r.breached){fx('slam');tone(130,37,2,.3,'triangle')}
  let e=$('end')
  const code=endingFor(dead)
  $('clear53').hidden=!(safe52&&['dawn','all','seven'].includes(code))
