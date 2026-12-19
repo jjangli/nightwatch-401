@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="nightwatch-version" content="57"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+<meta name="nightwatch-version" content="69"><title>夜巡 · 四号宿舍楼</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{margin:0;background:#020605;color:#e6e5d9;font:16px "Songti SC","SimSun","Noto Serif CJK SC",serif}
 main{position:fixed;inset:0;overflow:hidden;--pad:clamp(12px,3vmin,36px);--gap:calc(var(--pad) + 2.4vmin)}
 #hall,#room,#shade,#door,#grain,#flash,#frame{position:absolute;inset:0;pointer-events:none}
@@ -1217,8 +1217,12 @@ function supply(){
  }
  if(Math.random()<1/3){
   const pool=shuffle(rooms.filter(a=>a.kind!=='e'&&!a.loop&&!a.double&&(!a.item||safeRoom(a))))
-  for(const a of pool.slice(0,1+roll(storyMode?5:3)))a.reply=choose(['door','cabinet','bed'])
+  for(const a of pool.slice(0,1+roll(storyMode?5:3)))if(a.kind!=='g')a.reply=choose(['door','cabinet','bed'])
  }
+ // Only a knock arms the rush. Never force a player to forfeit clues or supplies.
+ const count=storyMode?1+roll(2):Number(Math.random()<.60)
+ const ghosts=shuffle(rooms.filter(a=>a.kind==='g'&&!a.loop&&!a.double&&!a.item&&a.clue==null&&a.paper==null))
+ for(const a of ghosts.slice(0,count))a.reply=choose(['door','cabinet','bed'])
 }
 function giveItem(){
  const k=r.item
@@ -2557,7 +2561,7 @@ function planRooms(full){
 function arrive(first=false){
  $('bait45').hidden=true
  $('play').hidden=false
- game.classList.remove("inside","danger");points.hidden=true;scene.getAnimations().forEach(a=>a.cancel());scene.style.setProperty("--dim","0")
+ game.classList.remove("inside","danger");points.hidden=true;resetLens68();scene.getAnimations().forEach(a=>a.cancel());scene.style.setProperty("--dim","0")
  endCalm()
  clearAward()
  leaveDoor()
@@ -2815,6 +2819,24 @@ function expressionCue(view){
  closeup.style.setProperty('--lift',brow?'-1.45%':cabinet?'-1.25%':'-1.05%')
 }
 let dangerVisible=false,inspectId=0,actionTimer,exitTimer,soundTimer
+// Only the phone uses a room push-in. Desktop zoom lives inside #closeup.
+let lens68=null
+function touchLens68(){
+ return !reduced()&&window.matchMedia?.('(pointer: coarse) and (hover: none) and (max-width: 1024px)')?.matches
+}
+function resetLens68(){
+ lens68?.cancel()
+ lens68=null
+ scene.style.transformOrigin=''
+}
+function retreat68(duration){
+ const origin=scene.style.transformOrigin
+ resetLens68()
+ if(!origin||!touchLens68())return
+ scene.style.transformOrigin=origin
+ lens68=scene.animate([{scale:'1.18'},{scale:'1'}],{duration,fill:'none',easing:'ease-out'})
+}
+window.addEventListener('resize',resetLens68)
 function cancelInspection(){
  stall61=null
  clearDen()
@@ -2825,7 +2847,7 @@ function cancelInspection(){
  draftLayer?.remove();draftLayer=null
  scene.style.setProperty('--dim','0')
  detail.className='';detail.hidden=true
- scene.getAnimations().forEach(a=>a.cancel())
+ resetLens68();scene.getAnimations().forEach(a=>a.cancel())
 }
 async function inspect(i){
  if(!game.classList.contains('inside')||state!='search'||r.checked.has(i)||paused||$('photo').open)return
@@ -2834,8 +2856,11 @@ async function inspect(i){
  dangerVisible=false
  const id=++inspectId
  status('inspect',k=='柜'?'拉开柜门……':k=='床'?'俯身查看床底……':'掀开棉被……')
- scene.style.transformOrigin=(spot[1]+spot[3]/2)+'% '+(spot[2]+spot[4]/2)+'%'
- scene.animate([{scale:'1'},{scale:'1.24',filter:'brightness(.72) blur(2px)'}],{duration:350,fill:'forwards',easing:'ease-out'})
+ resetLens68()
+ if(touchLens68()){
+  scene.style.transformOrigin=(spot[1]+spot[3]/2)+'% '+(spot[2]+spot[4]/2)+'%'
+  lens68=scene.animate([{scale:'1'},{scale:'1.24',filter:'brightness(.72) blur(2px)'}],{duration:350,fill:'none',easing:'ease-out'})
+ }
  const portrait=!storyMode&&occupied&&view!='locker'&&r.kind!='g'?'cast/'+view+'-'+r.student+'.webp':null
  if(occupied)prepare(r)
  const waiting=setTimeout(()=>{if(id===inspectId&&state==='inspect')msg.textContent='正在加载画面……'},850)
@@ -2864,7 +2889,7 @@ async function inspect(i){
  closeup.style.setProperty('--cover','url('+picture(cover+'.webp')+')')
  closeup.style.setProperty('--scene',portrait&&loaded[3]?'url('+picture(portrait)+')':'url('+picture(interior+'.webp')+')')
  if(!loaded[0]){
- scene.getAnimations().forEach(a=>a.cancel())
+ resetLens68();scene.getAnimations().forEach(a=>a.cancel())
  fx(k,spot[1]>50?.32:-.32);resolveSpot(i,spot);return
  }
  const openedAt=gameTime()
@@ -2909,12 +2934,11 @@ async function inspect(i){
  if(id!==inspectId)return
  if(paused||lurking&&gameTime()-openedAt<back){exitTimer=setTimeout(leaveView,50);return}
  detail.classList.add('returning')
- scene.getAnimations().forEach(a=>a.cancel())
- scene.animate([{scale:'1.18'},{scale:'1'}],{duration:320,easing:'ease-out'})
+ retreat68(230)
  exitTimer=setTimeout(function finishView(){
  if(id!==inspectId)return
  if(paused){exitTimer=setTimeout(finishView,100);return}
- clearDen();detail.hidden=true;detail.className=''
+ resetLens68();clearDen();detail.hidden=true;detail.className=''
  resolveSpot(i,spot)
  },230)
  },back)
@@ -3248,11 +3272,10 @@ function resolveSpot(i,spot,fromDen=false){
   if(!withdrawing){
    withdrawing=true
    detail.classList.add('returning')
-   scene.getAnimations().forEach(a=>a.cancel())
-   scene.animate([{scale:'1.18'},{scale:'1'}],{duration:195,easing:'ease-out'})
+   retreat68(165)
   }
   if(t>=release+165){
-   denVisible=false;clearDen();detail.hidden=true;detail.className=''
+   denVisible=false;resetLens68();clearDen();detail.hidden=true;detail.className=''
   }
  }
  function move(now){
