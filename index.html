@@ -158,7 +158,6 @@ dialog{max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contai
 #lever{background:url(door.webp) center/100% 100%;transform-origin:25.7% 57.35%}
 #panel:before{content:"";background:url(door.webp) -6cqw center/100% 100% no-repeat}
 #ask{position:absolute;left:50%;translate:-50% -50%;top:59%;height:46px;min-width:118px;border-color:#cfb88f9c;background:#0e0d0bd6;color:#fae9c6;box-shadow:0 2px 12px #0006;letter-spacing:.2em}
-#ask.busy{opacity:.78}#ask.busy span{font-size:0}#ask.busy span:after{content:"听…";font-size:16px}
 #msg{border-radius:2px}
 @media(orientation:portrait){
  #panel{top:10%;height:min(76%,183vw,calc(90% - var(--bottom) - 83px))}
@@ -671,9 +670,6 @@ html:lang(en) #game #stereoCue{padding:0 5%;text-wrap:balance}
 html:lang(en) #game #end button:not(#reel){font-size:14px;padding-inline:6px}
 html:lang(en) #game #end h2{font-size:21px}
 html:lang(en) #game #sub45{font-size:clamp(12px,3.5vw,16px)}
-html:lang(en) #game #ask.busy span:after{content:"Listen…"}
-html:lang(zh-TW) #game #ask.busy span:after{content:"聽…"}
-html:lang(ja) #game #ask.busy span:after{content:"聞く…"}
 html:lang(ja) #game :is(button,#safeChoice52,#msg,#line,#hud,#introLines){letter-spacing:.02em}
 html:lang(ja) #game #skipIntro{width:110px}
 html:lang(ja) #game #controls button{font-size:14px;gap:3px}
@@ -1147,8 +1143,15 @@ const ask=$('ask'), voiceLines={
  f:['老师……是你吗？','我在里面……','这里就我一个人。','老师，我等你好久了。','你怎么才来啊？']
 }
 function assignReply(room){
+ // A quiet knock back is independent of the scripted doorway rush.
+ const draw=Math.random()
+ if(room.kind!=='e'&&draw<.20){
+  const at=room.spots[room.target][0]
+  room.tap63=Math.random()<.33?'door':at.endsWith('柜')?'cabinet':'bed'
+  return
+ }
  const odds=room.kind==='s'?.30:room.kind==='f'?.20:0
- if(!odds||Math.random()>=odds)return
+ if(!odds||draw>=.20+odds)return
  room.late=Math.random()<.08
  room.words=room.late?'老师……别走。':voiceLines[room.kind][Math.floor(Math.random()*5)]
  room.strange=room.kind==='f'&&Math.random()<.32
@@ -1160,7 +1163,6 @@ function leaveDoor(){
  conversation++;clearTimeout(listenTimer);clearTimeout(echoTimer)
  askBus?.disconnect();askBus=null
  for(const id of ['footShade','transomShade','lever'])$(id).getAnimations().forEach(a=>a.cancel())
- ask.classList.remove('busy')
 }
 function doorMotion(id,duration){
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
@@ -1363,21 +1365,38 @@ $('emergency').onclick=saveDoor
 document.addEventListener('click',e=>{
  if(state==='closed'&&e.target.closest('button')&&e.target.closest('button')!==ask)clearTrap()
 },true)
-function pounding(){
- const kind=r.reply,side=kind==='door'?0:r.spots[r.target][1]>50?.52:-.52
+function pounding(kind){
+ const x=r.spots[r.target],pan=kind==='door'?0:Math.max(-.62,Math.min(.62,(x[1]+x[3]/2-50)/65))
  if(ctx&&!askBus){askBus=ctx.createGain();askBus.connect(master)}
- const t=layer(askBus,side)
- for(let j=0,count=2+roll(2);j<count;j++){
-  const d=j*.25
+ const t=layer(askBus,pan)
+ let d=0
+ const count=2+roll(2)
+ for(let j=0;j<count;j++){
+  const gain=(j===0?1:.68+Math.random()*.4),pitch=.94+Math.random()*.11
   if(t){
-   t(kind==='door'?145:111,48,.32,.32,'sine',d)
-   t(kind==='cabinet'?1500:760,129,.25,.16,'noise',d)
-   if(kind==='bed')t(495,397,.39,.042,'triangle',d+.04)
-   if(kind==='cabinet')t(323,183,.18,.069,'triangle',d+.07)
+   const hit=(f,end,len,v,type,delay=0)=>t(f*pitch,end*pitch,len,v*gain,type,d+delay)
+   // Palm impact followed by the resonance of the contacted surface.
+   hit(830,133,.078,.155,'noise')
+   if(kind==='door'){
+    hit(135,58,.29,.33,'sine')
+    hit(214,160,.18,.084,'triangle',.012)
+    hit(490,150,.27,.11,'noise',.023)
+   }else if(kind==='cabinet'){
+    hit(180,82,.22,.25,'sine')
+    hit(335,301,.13,.075,'triangle',.018)
+    hit(1880,420,.093,.13,'noise',.063)
+    hit(1190,310,.072,.075,'noise',.116)
+   }else{
+    hit(116,49,.26,.245,'sine')
+    hit(431,424,.38,.061,'sine',.015)
+    hit(653,642,.26,.043,'sine',.031)
+    hit(1680,270,.16,.082,'noise',.055)
+   }
   }
+  if(kind==='door'&&!reduced())$('panel').animate([{translate:'0'},{translate:'3px 0'},{translate:'-2px 0'},{translate:'0'}],{duration:172,delay:d*1000})
+  d+=.21+Math.random()*.13+(j===1?.09:0)
  }
- if(kind==='door'&&!reduced())$('panel').animate([{translate:'0'},{translate:'4px'},{translate:'-3px'},{translate:'0'}],{duration:240,iterations:2})
- msg.textContent={door:'门板被重重拍响。',cabinet:'柜门在里面砰砰作响。',bed:'铁床架震了几下。'}[kind]
+ msg.textContent=mute||!ctx||ctx.state!=='running'?{door:'门板被重重拍响。',cabinet:'柜门在里面砰砰作响。',bed:'铁床架震了几下。'}[kind]:''
 }
 // Render short, independent impacts once. The door's resonant frequencies stay fixed.
 const woodBank=[]
@@ -1444,18 +1463,20 @@ function hallSteps(){
 ask.onclick=()=>{
  if(paused||state!=='closed'||r.visited||r.asked||r.done)return
  leaveDoor();audio()
- const token=conversation
- r.asked=true;ask.disabled=true;ask.classList.add('busy')
- msg.textContent='……';woodTap();armTrap();if(r.reply){r.rush=true;r.late=false;prepare(r)}
+ const token=conversation,here=r,impact=here.reply||here.tap63
+ here.asked=true;ask.disabled=true;ask.hidden=true
+ msg.textContent=''
+ woodTap();armTrap()
+ if(here.reply){here.rush=true;here.late=false;prepare(here)}
  listenTimer=setTimeout(()=>{
- if(token!==conversation||paused||state!=='closed')return
- ask.hidden=true;ask.classList.remove('busy')
- r.waited=true
- if(r.reply){r.rush=true;r.late=false;pounding()}else if(r.words&&!r.late){
- msg.textContent='「'+r.words+'」'
- if(Math.random()<.4)doorMotion('footShade',1150)
- }else msg.textContent='没有回应。'
- },r.reply?930+Math.random()*380:1360+Math.random()*990)
+  if(token!==conversation||paused||state!=='closed'||here!==r)return
+  here.waited=true
+  if(impact){pounding(impact);return}
+  if(here.words&&!here.late){
+   msg.textContent='「'+here.words+'」'
+   if(Math.random()<.4)doorMotion('footShade',1150)
+  }else msg.textContent=mute||!ctx||ctx.state!=='running'?'没有回应。':''
+ },impact?965+Math.random()*570:1200+Math.random()*720)
 }
 function lastCall(previous){
  const token=conversation,prior=msg.textContent
