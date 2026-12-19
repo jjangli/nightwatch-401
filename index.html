@@ -758,6 +758,11 @@ html:lang(en) #game #secret45.file45 article{letter-spacing:0;font-family:Georgi
 @media(prefers-reduced-motion:reduce){
  #game:has(.bend45:not([hidden])) #panel,#game:has(.door57:not([hidden])) #panel,#game #secret45.file45 article,#game #reel.seven *{animation:none!important}
 }
+#detail.haunted #peek{left:50%;bottom:6%;height:76%;aspect-ratio:7/6;filter:brightness(.8) saturate(.68) drop-shadow(0 6px 8px #000b);mask-image:none}
+#detail.haunted.under #peek{height:51%;aspect-ratio:2;bottom:10%;filter:brightness(.72) saturate(.62) drop-shadow(0 3px 4px #000d)}
+#detail.haunted.quilt #peek{height:69%;bottom:11%;left:49%}
+#detail.haunted #peek canvas{width:100%;height:100%;display:block}
+#detail.haunted #peek:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#01060866,transparent 28%);mask-image:radial-gradient(ellipse,black 20%,transparent 71%)}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"><div id="intruder" aria-hidden="true"></div></div></div>
@@ -1765,7 +1770,7 @@ function preload(src){
   const timeout=setTimeout(()=>finish(false),12000)
   function finish(ok){if(done)return;done=true;clearTimeout(timeout);resolve(ok)}
   img.src=url
-  img.decode().then(()=>{if(!done)mosaic52(src,img);finish(true)},()=>finish(false))
+  img.decode().then(()=>{if(!done){mosaic52(src,img);if(!safe52)keepDen(src,img)}finish(true)},()=>finish(false))
  })).catch(()=>false).then(ok=>{if(!ok)cache.delete(src);return ok})
  cache.set(src,ready);return ready
 }
@@ -2372,6 +2377,105 @@ openBtn.onclick=()=>{
  tick=requestAnimationFrame(enter)
  }
 }
+// Articulated hiding poses. All bones use coordinates in units of original height.
+// pivot at hips, turn thighs up, fold shins down. Low creatures fold outer legs instead.
+const denImages=new Map()
+function keepDen(src,img){
+ if(!/^cast\/b\d+-[0246]\.webp$/.test(src))return
+ if(denImages.size>=5)denImages.delete(denImages.keys().next().value)
+ denImages.set(src,img)
+}
+let denTick=0
+function clearDen(){
+ cancelAnimationFrame(denTick);denTick=0
+ $('peek').querySelector?.('canvas')?.remove()
+}
+const bones59=[
+// hip, resting angle, family (1 scuttler, 2 floor crawler, 3 trailing cloth)
+ [.54,11,0],[.50,-6,1],[.58,-11,3],[.48,9,2],[.57,12,3],[.52,-7,2],
+ [.59,-14,0],[.57,7,3],[.55,-8,0],[.54,19,2],[.59,-11,3],[.55,12,0],
+ [.55,-12,0],[.60,7,3],[.56,-9,3],[.56,15,0],[.56,-15,3],[.50,7,1],
+ [.62,-16,0],[.54,14,0],[.56,8,3],[.52,-8,1],[.58,10,0],[.49,12,2],
+ [.56,-18,3],[.58,18,0]]
+function hideFigure59(figure,view,img,form,direction,began){
+ const canvas=document.createElement('canvas'),g=canvas.getContext('2d')
+ if(!g||!img?.naturalWidth)return false
+ const [hip,angle,family]=bones59[form],wide=family===1||family===2
+ const under=view==='under',bed=view==='quilt'
+ const W=canvas.width=under?720:560,H=canvas.height=under?360:480
+ const aspect=img.naturalWidth/img.naturalHeight
+ const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+ const rad=Math.PI/180,sign=angle>0?1:-1
+ const lean=(under?65:bed?39:7)*direction+angle*.64
+ const start=under?260:bed?420:460
+ const rise=under?16:bed?24:11
+ // Texture slices overlap across a joint by a few pixels to avoid seams.
+ function part(x,y,w,h,px,py,turn,dx=0,dy=0){
+  g.save();g.translate(px+dx,py+dy);g.rotate(turn*rad)
+  g.drawImage(img,x*img.naturalWidth,y*img.naturalHeight,w*img.naturalWidth,h*img.naturalHeight,
+   (x-.5)*aspect-px,y-py,w*aspect,h)
+  g.restore()
+ }
+ function draw(a){
+  g.clearRect(0,0,W,H)
+  g.save()
+  g.translate(W*.5,H*.91);g.scale(W*.48,H*.091)
+  const shade=g.createRadialGradient(0,0,0,0,0,1)
+  shade.addColorStop(0,'#000e');shade.addColorStop(1,'#0000')
+  g.fillStyle=shade;g.fillRect(-1,-1,2,2);g.restore()
+  const scale=wide?Math.min(H*.85,W*.94/aspect):Math.min(H*(under?1.04:1.17),W*.91/(aspect+.16))
+  g.save()
+  g.translate(W*(wide?.5:under?.5-direction*.14:bed?.5-direction*.09:.5),H*(wide?.465:under?.55:.745)-rise*a)
+  g.scale(scale,scale)
+  if(wide){
+   g.rotate(rad*(angle*(1-a*.82)+(under?direction*4:0)))
+   g.translate(0,-.5)
+   const span=family===1?.24:.19
+   for(const s of [-1,1]){
+    const x=s<0?0:1-span
+    part(x,0,span,1,s*(.5-span)*aspect,.52,-s*(family===1?25:14)*(1-a),0,.015)
+   }
+   part(span-.035,0,1.07-2*span,1,0,.5,0)
+  }else{
+   g.translate(0,-hip)
+   const fold=under?116:bed?130:149
+   const knee=hip+(1-hip)*.49,leg=(1-hip)*.49
+   function bent(s){
+    const x=s===1?.485:0,px=s*aspect*.11
+    const theta=(under||bed?direction:s)*(fold-27*a+(s*sign)*5)
+    const shiftX=-leg*Math.sin(rad*theta),shiftY=leg*(Math.cos(rad*theta)-1)
+    g.save()
+    g.globalAlpha=s===direction?.82:1
+    part(x,hip-.045,.515,knee-hip+.07,px,hip,theta)
+    part(x,knee-.034,.515,1-knee+.034,px,knee,(under?direction*56:bed?direction*30:s*14)*(1-.6*a),shiftX,shiftY)
+    g.restore()
+   }
+   bent(direction)
+   if(family===3)bent(-direction)
+   part(0,0,1,hip+.052,0,hip,lean*(1-.23*a)-a*sign*5,0,.013*(1-a))
+   if(family!==3)bent(-direction)
+  }
+  g.restore()
+  // Fade limbs into the bedding or floor contact, without covering the head.
+  g.save();g.globalCompositeOperation='destination-in'
+  const grad=g.createLinearGradient(0,H*.84,0,H)
+  grad.addColorStop(0,'#000');grad.addColorStop(1,'#0000')
+  g.fillStyle=grad;g.fillRect(0,0,W,H);g.restore()
+ }
+ draw(0);figure.append(canvas)
+ if(!reduced){
+  let last=0
+  function next(){
+   const t=(paused?blockedAt-offset:gameTime())-began
+   const step=Math.max(0,Math.min(5,Math.floor((t-start)/96)))
+   if(last!==step){last=step;draw([0,.07,.17,.43,.67,1][step])}
+   if(step<5)denTick=requestAnimationFrame(next)
+  }
+  denTick=requestAnimationFrame(next)
+ }
+ return true
+}
+
 const detail=$('detail'), closeup=$('closeup')
 const views={'柜':'locker','被':'quilt','床':'under'}
 // The lip corner, or the brow when the hand covers the mouth, in still coordinates.
@@ -2392,6 +2496,7 @@ function expressionCue(view){
 }
 let dangerVisible=false,inspectId=0,actionTimer,exitTimer,soundTimer
 function cancelInspection(){
+ clearDen()
  $('bait45').hidden=true
  endCalm()
  $('echoActor').style.display='none'
@@ -2422,13 +2527,27 @@ async function inspect(i){
  if(id!=inspectId)return
  const scrap=!occupied&&paperHere(i)
  const figure=$('peek')
+ clearDen()
+ const lurking=occupied&&r.kind==='g'
+ let hiddenArt=lurking&&!safe52?denImages.get(r.far):null
+ if(lurking&&!hiddenArt&&typeof Image!=='undefined'){
+  const pic=new Image();pic.src=render52(r.far,true)
+  try{await pic.decode();hiddenArt=pic}catch{}
+  if(id!==inspectId)return
+ }
  const seated=occupied&&!r.loop&&r.kind!=='g'&&(storyMode||view==='locker')
- figure.style.display=seated?'block':'none'
+ figure.style.display=seated||lurking?'block':'none'
  figure.style.backgroundImage=seated?'url('+render52(storyMode?sprite(r,3):r.frames[0],false)+')':'none'
  closeup.style.setProperty('--scene',portrait&&loaded[3]?'url('+picture(portrait)+')':'url('+view+'.webp)')
  if(!loaded[0]){
  scene.getAnimations().forEach(a=>a.cancel())
  fx(k,spot[1]>50?.32:-.32);resolveSpot(i,spot);return
+ }
+ const openedAt=gameTime()
+ if(lurking){
+  let drawn=false
+  try{drawn=hideFigure59(figure,view,hiddenArt,r.loop?11:r.form,spot[1]>50?-1:1,openedAt)}catch{}
+  if(!drawn)figure.style.backgroundImage='url('+render52(r.far,true)+')'
  }
  dangerVisible=occupied&&r.kind==='f'
  if(dangerVisible)r.revealed=true
@@ -2436,21 +2555,37 @@ async function inspect(i){
  detail.hidden=false;detail.className=view+(scrap?' scrap':'')+(dangerVisible&&r.kind=='f'?' offbeat':'')+(occupied?' occupied':'')+(occupied&&r.kind=='g'?' haunted':'')
  closeup.style.setProperty('--direction',spot[1]>50?'-1':'1')
  soundTimer=setTimeout(()=>fx(k,spot[1]>50?.32:-.32),205)
- const back=occupied?840:1550
+ const back=lurking?1160:occupied?840:1550
+ if(lurking){
+  // Only seal the door after the covering has physically cleared the hiding place.
+  const exposed=openedAt+(view==='under'?155:view==='locker'?375:410)
+  function revealed(){
+   if(id!==inspectId||state!=='inspect')return
+   if(paused||gameTime()<exposed){requestAnimationFrame(revealed);return}
+   dangerVisible=true;r.revealed=true
+   if(r.loop)closeBtn.disabled=true
+   if(ctx&&bus){
+    const pan=spot[1]>50?.4:-.4,near=layer(bus,pan)
+    near(view==='locker'?435:950,120,.32,.068,'noise',0,.035)
+    near(102,58,.36,.064,'triangle',.09,.06)
+   }
+  }
+  requestAnimationFrame(revealed)
+ }
  actionTimer=setTimeout(()=>{
  if(id!==inspectId)return
  if(i===r.slot)msg.textContent='摸到了一样东西。';else if(scrap)msg.textContent='有张旧纸。';else if(occupied)msg.textContent='有动静……';else msg.textContent=k=='床'?'床底没人。':k=='柜'?'柜子里没人。':'被子里没人。'
  },865)
  exitTimer=setTimeout(function leaveView(){
  if(id!==inspectId)return
- if(paused){exitTimer=setTimeout(leaveView,100);return}
+ if(paused||lurking&&gameTime()-openedAt<back){exitTimer=setTimeout(leaveView,50);return}
  detail.classList.add('returning')
  scene.getAnimations().forEach(a=>a.cancel())
  scene.animate([{scale:'1.18'},{scale:'1'}],{duration:320,easing:'ease-out'})
  exitTimer=setTimeout(function finishView(){
  if(id!==inspectId)return
  if(paused){exitTimer=setTimeout(finishView,100);return}
- detail.hidden=true;detail.className=''
+ clearDen();detail.hidden=true;detail.className=''
  resolveSpot(i,spot)
  },230)
  },back)
@@ -2541,6 +2676,20 @@ function resolveSpot(i,spot){
  return {x:lane[i],foot,size:(floor-horizon)*1.02*pose,angle,clip}
  }
  function show(src,x,bottom,height,tilt,light,opacity=1,clip=0,target=actor){
+ // Match the first wide shot to the actual bunk, floor opening or cabinet.
+ if(ghost&&src===r.far&&target===actor){
+  const t=Math.max(0,gameTime()-t0),p=Math.min(1,t/(r.loop?540:Math.min(365,period*.21)))
+  if(p<1){
+   const box=scene.getBoundingClientRect(),w=box.width,h=box.height
+   const x0=box.x+w*xx,y0=box.y+h*((spot[2]+spot[4])/100-(locker?.025:.008))
+   const h0=Math.min(h*(locker?.258:under?.12:.157),w*spot[3]/100*(locker?1.85:1.45))
+   const u=p*p*(3-2*p)
+   x=x0+(x-x0)*u;bottom=y0+(bottom-y0)*(upper?p*p:u)
+   height=h0+(height-h0)*u;tilt=tilt*u-side*(under?51:locker?8:29)*(1-u)
+   light=.66+(light-.66)*u
+   if(r.loop)opacity=Math.max(opacity,.82*(1-u))
+  }
+ }
  const motion='translate(-50%,-100%) rotate('+tilt+'deg)'
  const inset=clip?'inset(0 '+(side>0?20+clip:0)+'% 0 '+(side<0?20+clip:0)+'%)':'none'
  Object.assign(target.style,{display:'block',height:height+'px',left:x+'px',top:bottom+'px',opacity,clipPath:inset,backgroundImage:'url('+render52(src,ghost||src===r.attack||state==='attack')+')',transform:motion,filter:'brightness('+light+') saturate(.78)'})
@@ -2896,7 +3045,7 @@ function resolveSpot(i,spot){
  status('clear',(storyMode?roster45:names)[r.student]+' 已获救　·　可以去下一间了');farewell()}
  let id=++run;setTimeout(()=>{if(id==run)music('quiet')},1050)
  }
- tick=requestAnimationFrame(move)
+ if(ghost)move(gameTime()+offset);else tick=requestAnimationFrame(move)
 }
 function flashLamp(){
  msg.textContent='手电亮了，快关门！'
