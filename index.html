@@ -1284,7 +1284,7 @@ function clearTrap(){
 }
 function armTrap(){
  clearTrap()
- if(r.trapChecked||r.loop||!['g','f'].includes(r.kind)||r.clue!=null||r.guide)return
+ if(r.trapChecked||r.calmMimic||r.loop||!['g','f'].includes(r.kind)||r.clue!=null||r.guide)return
  const id=trapId,begin=gameTime(),strike=Math.random()<.4
  const shape=r.far||r.frames[4],near=r.attack
  let trapReady=false
@@ -1528,10 +1528,24 @@ function arrangeNight(){
  }
 }
 let sanity=100,panicCount=0,calmTask=null,mindTimer
+function assignMimic66(){
+ const count=storyMode?1+roll(2):Number(Math.random()<.35)
+ if(!count)return
+ const candidates=rooms.filter(a=>a.kind==='f'&&!a.double&&!a.guide)
+ // Reserve the last mimic for pointing compensation if the guide is earlier.
+ const last=rooms.filter(a=>a.kind==='f').at(-1)
+ const pool=storyMode?candidates.filter(a=>a!==last):candidates
+ for(const a of shuffle(pool).slice(0,count)){
+  a.calmMimic=true
+  a.need=2+roll(2)
+  a.crouch=storyMode?sprite(a,3):'cast/s'+a.student+'-8.webp'
+  delete a.reply
+ }
+}
 function assignCalm(){
  const singles=shuffle(rooms.filter(a=>a.kind==='s'&&!a.double))
- const fake=[]
- for(const a of [...singles.slice(0,(storyMode?2:1)+roll(2)),...fake]){
+ assignMimic66()
+ for(const a of singles.slice(0,(storyMode?2:1)+roll(2))){
   a.need=2+roll(2)
   a.crouch='cast/s'+a.student+'-8.webp'
  }
@@ -2433,7 +2447,7 @@ function assignPoint56(a){
 }
 function carryPoint56(){
  if(!storyMode||!r.guide||r.kind!=='f'||r.baitShown)return
- const next=rooms.slice(index+1).find(a=>a.kind==='f'&&!a.double)
+ const next=rooms.slice(index+1).find(a=>a.kind==='f'&&!a.double&&!a.calmMimic)
  if(!next)return
  r.guide=false
  assignPoint56(next)
@@ -2484,6 +2498,7 @@ function planner45(c){
   if(behavior==='h')a.hesitate=800+roll(501)
   else {a.fall=behavior==='t';a.need=a.fall?1:2+roll(2);a.crouch=sprite(a,a.fall?4:3)}
  }
+ assignMimic66()
  const keys=shuffle([6,7,8])
  for(let f=0;f<3;f++){
   const floor=rooms.slice(f*8,f*8+8)
