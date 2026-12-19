@@ -763,12 +763,96 @@ html:lang(en) #game #secret45.file45 article{letter-spacing:0;font-family:Georgi
 #detail.haunted.quilt #peek{height:69%;bottom:11%;left:49%}
 #detail.haunted #peek canvas{width:100%;height:100%;display:block}
 #detail.haunted #peek:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#01060866,transparent 28%);mask-image:radial-gradient(ellipse,black 20%,transparent 71%)}
+
+#detail.haunted.occupied.returning{animation-duration:165ms}
+#scene .pickFloor{
+ --ink61:#f1d290;position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:84px;height:76px;top:77%;padding:0;gap:0;transform:translate(-50%,-50%);
+ cursor:pointer;touch-action:manipulation;letter-spacing:0;border-radius:6px;
+ background:radial-gradient(ellipse at center,#efc67342,#101b19a6 52%,transparent 73%);
+ filter:drop-shadow(0 3px 3px #000a);isolation:isolate;z-index:4
+}
+#scene .pickFloor>*{pointer-events:none}
+#scene .pickFloor svg{display:block;width:57px;height:48px;stroke:none;fill:none;filter:drop-shadow(2px 2px 1px #060705) brightness(1.19)}
+#scene .pickFloor small{display:block;background:#0b1413ed;color:#ffe8b4;border:1px solid #d2b778ad;border-radius:3px;font:600 12px/18px system-ui;white-space:nowrap;padding:0 5px;text-shadow:0 1px #000}
+#scene .pickFloor:before{
+ content:"";position:absolute;inset:8px 10px 23px;pointer-events:none;
+ --g61:linear-gradient(currentColor,currentColor);color:var(--ink61);
+ background:var(--g61) left top,var(--g61) left top,var(--g61) right top,var(--g61) right top,var(--g61) left bottom,var(--g61) left bottom,var(--g61) right bottom,var(--g61) right bottom;
+ background-repeat:no-repeat;background-size:10px 2px,2px 10px;filter:drop-shadow(0 0 2px #342009);
+ animation:mark61 2.25s ease-in-out infinite
+}
+@keyframes mark61{50%{scale:1.09;opacity:.69}}
+#scene .pickFloor:after{left:auto;right:9px;top:6px;width:6px;height:6px;box-shadow:0 0 7px 2px #f9dc89;animation:none}
+#scene .pickFloor:active:enabled{transform:translate(-50%,-50%) scale(.96);filter:brightness(1.3)}
+#scene .pickFloor:focus-visible,#kit button:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px}
+#game #kit{z-index:7;gap:5px;height:auto;flex-wrap:nowrap;max-width:none;align-items:center}
+#game #kit button{
+ min-height:50px;min-width:95px;gap:5px;padding:0 9px;white-space:nowrap;border-radius:4px;
+ color:#f0ead3;background:linear-gradient(#213c38f7,#0e211ff7);box-shadow:inset 0 1px #fff2,0 3px 8px #0008;border:1px solid #9baea0;
+ font:600 14px system-ui;touch-action:manipulation
+}
+#game #kit #camera:before{width:38px;height:34px}
+#game #kit #camera.aim{border-color:#efc77f;background:linear-gradient(#89512c,#3e2317)}
+#game #kit #key svg{width:37px;height:34px}
+#game #kit :is(#bolt,#lamp){background:#091310ce;color:#cfdbcd;font:12px/14px system-ui;align-items:center;flex-direction:column;gap:1px;padding:2px 4px;border-radius:3px;border-bottom:2px solid #8ab19c}
+#game #kit :is(#bolt,#lamp) svg{width:34px;height:28px;filter:drop-shadow(0 1px 1px #000)}
+#game #take.pickup-film:before{display:none}
+#game #take.pickup-film svg{display:block}
+#game #take{pointer-events:none;z-index:10}
+#game #take #itemTitle{color:#f6e5bf;box-shadow:0 0 0 1px #beab785e}
+@media(max-width:410px),(max-height:560px){
+ #game #kit{gap:3px}
+ #game #kit button{padding:0 5px;min-width:83px;height:48px;min-height:48px;gap:3px;font-size:12px}
+ #game #kit #camera:before,#game #kit #key svg{width:30px;height:29px}
+ #game #kit :is(#bolt,#lamp){padding:2px;font-size:0;line-height:0;gap:0}
+ #game #kit :is(#bolt,#lamp) svg{width:25px;height:25px}
+ #game #kit #shots{font-size:12px;padding:0}
+}
+@media(max-width:360px){#game #kit button{flex-direction:column;gap:0}#game #kit #key svg,#game #kit #camera:before{height:26px}}
+@media(orientation:landscape) and (max-height:560px){
+ #game #kit{top:53px;right:var(--side);display:grid;grid-template-columns:repeat(2,1fr);justify-items:end}
+ #game #kit button{grid-column:1/-1;grid-row:1;min-width:80px;max-width:106px}
+ #game #kit :is(#bolt,#lamp){grid-row:2}
+ #game #kit #bolt{grid-column:1}
+ #game #kit #lamp{grid-column:2}
+ #scene .pickFloor{height:64px;width:76px;top:68%}
+ #scene .pickFloor svg{height:39px;width:48px}
+}
+@media(prefers-reduced-motion:reduce){#scene .pickFloor:before{animation:none}}
+#game #kit [role="button"]{box-sizing:border-box;cursor:pointer;justify-content:center;min-height:46px;min-width:44px;touch-action:manipulation}
+#game #kit [role="button"]:focus-visible{outline:2px solid #f1ce85}
+#game #kit [role="button"]:active{background:#37493f}
+#game #take #itemTitle{display:inline-block;width:max-content;max-width:85vw;white-space:normal}
+@media(max-width:370px){#game #kit{gap:2px}#game #kit button{min-width:76px}}
+#supply62{box-sizing:border-box;width:min(395px,92vw);padding:0;margin:auto;color:#f2ead5;border:1px solid #837961;background:linear-gradient(145deg,#182d2a,#0b1717 72%);box-shadow:0 18px 80px #000,0 0 0 4px #102221;max-height:89vh;max-height:89dvh;overflow:auto;overscroll-behavior:contain;text-align:left}
+#supply62::backdrop{background:#020608d9;backdrop-filter:blur(4px)}
+#supply62[open]{animation:open62 .24s ease-out}
+@keyframes open62{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+#supply62 .bar62{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #baa3784d;padding:13px 22px;font:600 15px/1.4 system-ui;color:#e6cc95}
+#type62{font-size:14px;color:#bcdbce;border:1px solid #659087;padding:3px 9px}
+#supply62 .inside62{padding:0 22px 22px}
+#supply62 .plate62{display:grid;place-items:center;background:radial-gradient(ellipse,#9a92652e,transparent 68%),repeating-linear-gradient(0deg,#718c7d0d 0 1px,transparent 1px 19px),repeating-linear-gradient(90deg,#718c7d0d 0 1px,transparent 1px 19px);margin:14px 0}
+#supply62 svg{width:85%;height:clamp(100px,22vh,164px);fill:none;stroke:none;filter:drop-shadow(0 7px 6px #0009)}
+#supply62 h2{font:700 25px/1.3 serif;letter-spacing:.03em;margin:0 0 10px;color:#ffebbf}
+#supply62 p{margin:0 0 10px;letter-spacing:0;font:500 17px/1.55 system-ui;color:#f4f3e8}
+#supply62 #note62{font-size:16px;color:#ccdbd3}
+#game #supply62 #ok62{margin:8px 0 0;width:100%;height:50px;font:600 17px system-ui;border:1px solid #89aaa1;color:#f2f4e8;background:#214942;touch-action:manipulation}
+@media(max-height:540px) and (min-width:520px){
+ #supply62{width:min(92vw,675px);max-height:95dvh}
+ #supply62 .bar62{padding:6px 16px}
+ #supply62 .inside62{display:grid;grid-template-columns:26% 1fr;gap:16px;align-items:center;padding:12px 16px}
+ #supply62 h2{font-size:21px;margin:0 0 5px}
+ #supply62 p,#supply62 #note62{font-size:16px;line-height:1.36;margin:5px 0}
+ #game #supply62 #ok62{height:45px;margin:4px 0 0}
+}
+@media(prefers-reduced-motion:reduce){#supply62[open]{animation:none}}
 </style>
 <body><main id="game">
 <div id="hall"></div><div id="room"><div id="scene"><div id="intruder" aria-hidden="true"></div></div></div>
-<div id="detail" hidden aria-hidden="true"><div id="closeup"><div class="interior"></div><div id="peek"></div><div class="leaf left"></div><div class="leaf right"></div><div class="fold"></div><div class="beam"></div></div></div>
+
 <div id="door"><div id="panel"><div id="plate"></div><div class="slit"><span id="footShade"></span></div><div class="transom"><span id="transomShade"></span></div><div id="lever"></div></div></div>
-<div id="shade"></div><div id="echoActor" aria-hidden="true"></div><div id="actor"></div><div id="flash"></div>
+<div id="shade"></div><div id="echoActor" aria-hidden="true"></div><div id="actor"></div><div id="detail" hidden aria-hidden="true"><div id="closeup"><div class="interior"></div><div id="peek"></div><div class="leaf left"></div><div class="leaf right"></div><div class="fold"></div><div class="beam"></div></div></div><div id="flash"></div>
 <div id="shade43" aria-hidden="true"></div><div id="veil43" aria-hidden="true"></div><div id="fail44" aria-hidden="true"><div id="face44"></div></div><div id="grain"></div>
 <div id="frame"><i></i><i></i><i></i><i></i></div>
 <header><div class="rec"><em></em> REC <span id="timer">00:00:00</span></div>
@@ -784,18 +868,61 @@ html:lang(en) #game #secret45.file45 article{letter-spacing:0;font-family:Georgi
 <label id="safeChoice52" title="鬼怪与变异后的伪人仅显示马赛克轮廓"><input id="safe52" type="checkbox" aria-label="和谐版" aria-description="两种模式均适用，鬼怪与变异后的伪人仅显示马赛克轮廓">和谐版</label><button id="returnCover">‹ 返回</button></nav></section>
 <footer><span>SP &nbsp; ▷ &nbsp; CAM 04</span><span>2000.09.14 &nbsp; 02:17</span></footer>
 <button class="spot45" id="bait45" aria-label="查看指引" hidden><span class="ring44"></span></button>
-<section id="secret45" hidden><span id="time45"></span><article tabindex="0"><div class="folio57">1999.09.14 &nbsp; / &nbsp; 02:17 <span>409</span></div><h2>四号楼　／　异常个体观察记录</h2><p class="meta57">编号　07　　观察对象　楼内留存个体</p><p>1999 年 9 月 14 日，门外人员经核实为王建国本人。楼内个体取走钥匙，沿原路线逐间清点人数。</p><p>每夜 02:17 重复巡查。无人指派，仍主动搜救六名学生。未见伤人行为。</p><p>该个体尚未意识到自己并非人类。</p><p class="note57">它似乎真的认为，自己有责任把他们带出去。</p></article><button id="find45" hidden>开门</button></section><div id="play" hidden><div id="points44" hidden></div><div id="kit" hidden><span id="bolt" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>门栓</span><span id="lamp" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>手电</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span><span id="sanity43"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
+<section id="secret45" hidden><span id="time45"></span><article tabindex="0"><div class="folio57">1999.09.14 &nbsp; / &nbsp; 02:17 <span>409</span></div><h2>四号楼　／　异常个体观察记录</h2><p class="meta57">编号　07　　观察对象　楼内留存个体</p><p>1999 年 9 月 14 日，门外人员经核实为王建国本人。楼内个体取走钥匙，沿原路线逐间清点人数。</p><p>每夜 02:17 重复巡查。无人指派，仍主动搜救六名学生。未见伤人行为。</p><p>该个体尚未意识到自己并非人类。</p><p class="note57">它似乎真的认为，自己有责任把他们带出去。</p></article><button id="find45" hidden>开门</button></section><div id="play" hidden><div id="points44" hidden></div><div id="kit" hidden><span id="bolt" aria-label="铁门栓" title="铁门栓" hidden><svg aria-hidden="true"><use href="#art-bolt"/></svg>自动</span><span id="lamp" aria-label="强光手电" title="强光手电" hidden><svg aria-hidden="true"><use href="#art-lamp"/></svg>自动</span><button id="key" hidden><svg aria-hidden="true"><use href="#art-key"/></svg>钥匙 · 返回</button><button id="camera" hidden><span id="shots"></span></button></div><button id="ledger" hidden></button><div id="hud"><span id="lockMeter"></span><span id="sanity43"></span></div><button id="emergency" hidden>紧急关门</button><button id="ask" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h12v18H4M12 12h1M18 9q3 3 0 6M21 6q5 6 0 12"/></svg><span>敲门</span></button><div id="msg" aria-live="polite"></div>
 <div id="change43" role="status" hidden></div><div id="controls"><button id="calm43" hidden>安抚</button><button id="openDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l9-2v20L6 20m9-16h4v17m-8-9h1"/></svg><span id="openLabel">开门</span></button><button id="closeDoor"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-5-9h2"/></svg>关门</button><button id="next"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg><span>下一间</span></button></div></div>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<linearGradient id="steel61" x2="0" y2="1"><stop stop-color="#43514e"/><stop offset=".13" stop-color="#dbd6ba"/><stop offset=".24" stop-color="#fff9df"/><stop offset=".4" stop-color="#99a7a0"/><stop offset=".66" stop-color="#60685f"/><stop offset=".86" stop-color="#292e2c"/><stop offset="1" stop-color="#828073"/></linearGradient>
+<linearGradient id="brass61" x2=".7" y2="1"><stop stop-color="#ffebac"/><stop offset=".36" stop-color="#b58542"/><stop offset=".54" stop-color="#ffe5a2"/><stop offset=".83" stop-color="#916632"/><stop offset="1" stop-color="#d5a059"/></linearGradient>
+<radialGradient id="glass61" cx=".58" cy=".45"><stop stop-color="#fff9d0"/><stop offset=".18" stop-color="#e5c674"/><stop offset=".29" stop-color="#635544"/><stop offset=".66" stop-color="#f5dfb0"/><stop offset=".91" stop-color="#888571"/><stop offset="1" stop-color="#262e2c"/></radialGradient>
+<pattern id="grip61" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L5 6M5 0L0 6" stroke="#181e1c" opacity=".57" stroke-width=".9"/></pattern>
+<g id="blade61" stroke="#433521" stroke-width="1.2" stroke-linejoin="round">
+<path fill-rule="evenodd" d="M-8 11Q-18 3-12-7L-7-12H7L13-6V5L7 12H5V56L0 62L-5 56V49L-1 46L-5 42V38L-2 35L-5 30V22H-9V17H-6V11ZM-6-4A6 4 0 1 0 6-4A6 4 0 1 0-6-4"/>
+<path d="M-9 2L-5 7H5L10 1M2 12V54" fill="none" stroke="#fff3bc" stroke-width="1.6"/><path d="M0 15V54M-4 2H4" stroke="#594932"/>
+</g>
+<symbol id="art-key" viewBox="0 0 120 100">
+<circle cx="62" cy="20" r="16" fill="none" stroke="#463e35" stroke-width="7"/><circle cx="62" cy="20" r="16" fill="none" stroke="url(#steel61)" stroke-width="4"/>
+<use href="#blade61" transform="translate(49 30) rotate(39)" fill="url(#steel61)"/><use href="#blade61" transform="translate(74 30) rotate(-34)" fill="url(#metal)"/>
+<use href="#blade61" transform="translate(64 36) rotate(-10) scale(.9)" fill="url(#steel61)"/><use href="#blade61" transform="translate(54 34) rotate(15)" fill="url(#brass61)"/>
+<path d="M47 13Q43 26 55 30" fill="none" stroke="#eee5ca" stroke-width="3"/>
+<g transform="translate(76 22) rotate(-27)"><rect width="21" height="36" rx="5" fill="#923c2a" stroke="#d79e70"/><circle cx="10" cy="5" r="3" fill="#2b2722" stroke="#dcbd85"/><path d="M11 14L5 24H16M13 13V29" stroke="#ffdfa3" stroke-width="2" fill="none"/></g></symbol>
+<symbol id="art-bolt" viewBox="0 0 120 100">
+<g transform="rotate(-16 60 50)" stroke="#272c27" stroke-linejoin="round">
+<path d="M6 25H84V72H6ZM90 25H114V72H90Z" fill="url(#case)" stroke-width="4"/>
+<path d="M6 23H84V68H6ZM90 23H114V68H90Z" fill="url(#metal)" stroke="#dbca97"/>
+<path d="M10 34H80V54H10Z" fill="#171e1e"/>
+<rect x="11" y="35" width="99" height="17" rx="4" fill="url(#steel61)"/>
+<path d="M21 31H34V57H21ZM66 31H79V57H66ZM93 31H111V57H93Z" fill="url(#steel61)"/>
+<path d="M47 44V75" stroke-width="11"/><path d="M47 44V75" stroke="#b8b197" stroke-width="7"/><circle cx="47" cy="74" r="9" fill="url(#steel61)"/>
+<path d="M12 26h6m53 0h7M10 61l6-2m46 5h6m28-3h8" stroke="#eadbad"/>
+<g fill="#43433b"><circle cx="13" cy="29" r="2.7"/><path d="M11.6 30.4l2.8-2.8" stroke="#cbc8ae"/><circle cx="13" cy="62" r="2.7"/><path d="M11.6 63.4l2.8-2.8" stroke="#cbc8ae"/><circle cx="77" cy="29" r="2.7"/><path d="M75.6 30.4l2.8-2.8" stroke="#cbc8ae"/><circle cx="77" cy="62" r="2.7"/><path d="M75.6 63.4l2.8-2.8" stroke="#cbc8ae"/><circle cx="102" cy="29" r="2.7"/><path d="M100.6 30.4l2.8-2.8" stroke="#cbc8ae"/><circle cx="102" cy="62" r="2.7"/><path d="M100.6 63.4l2.8-2.8" stroke="#cbc8ae"/></g></g></symbol>
+<symbol id="art-lamp" viewBox="0 0 120 100">
+<g transform="rotate(-32 60 50)" stroke="#171e20" stroke-width="1.5">
+<path d="M11 42C-18 58 36 85 21 58" stroke="#ae854c" stroke-width="3" fill="none"/>
+<rect x="5" y="34" width="76" height="32" rx="6" fill="url(#steel61)"/>
+<rect x="14" y="35" width="45" height="30" fill="url(#grip61)"/>
+<rect x="32" y="39" width="21" height="10" rx="3" fill="#2e3634"/><rect x="41" y="40" width="10" height="7" rx="2" fill="#ba563c"/>
+<path d="M57 33H68L83 23H99V77H83L68 67H57Z" fill="url(#steel61)"/>
+<path d="M62 33V67M66 33V67M83 24V76M87 24V76" stroke="#343f39" stroke-width="2"/>
+<ellipse cx="98" cy="50" rx="15" ry="27" fill="#27302f" stroke="#d9cdb1" stroke-width="2"/>
+<ellipse cx="99" cy="50" rx="12" ry="23" fill="url(#glass61)"/><path d="M92 45Q94 33 101 33" fill="none" stroke="white" stroke-width="2.4"/></g></symbol>
+<symbol id="art-film" viewBox="0 0 120 100">
+<g transform="rotate(12 68 50)"><rect x="40" y="10" width="66" height="80" rx="2" fill="#c8b795" stroke="#3f392e"/><rect x="45" y="15" width="56" height="55" fill="url(#case)"/></g>
+<g transform="rotate(-12 50 49)"><rect x="16" y="9" width="67" height="82" rx="2" fill="#f4e6c7" stroke="#806846"/><rect x="21" y="14" width="57" height="56" fill="url(#case)"/>
+<path d="M21 15H77L21 51Z" fill="#ecd8af" opacity=".15"/>
+<rect x="12" y="40" width="76" height="24" rx="1" fill="#1b4240" stroke="#a7956b"/>
+<path d="M14 44H86M14 60H86" stroke="#cda868"/><path d="M20 49H48M20 53H37M20 56H43" stroke="#f8edd4" stroke-width="2"/>
+<path d="M58 47V58M63 47V58M68 47V58M73 47V58" stroke="#ddb442" stroke-width="3"/><path d="M78 47V58" stroke="#e66040" stroke-width="3"/>
+<path d="M22 78h15m-15 4h22" stroke="#8a7962"/></g></symbol>
+
 <linearGradient id="metal" x2="0.2" y2="1"><stop stop-color="#665843"/><stop offset=".3" stop-color="#edd29b"/><stop offset=".57" stop-color="#a28354"/><stop offset="1" stop-color="#523d2a"/></linearGradient>
 <linearGradient id="case" x2="0.3" y2="1"><stop stop-color="#707975"/><stop offset=".3" stop-color="#384240"/><stop offset="1" stop-color="#101616"/></linearGradient>
 
-<symbol id="art-key" viewBox="0 0 120 100"><g transform="rotate(-34 60 50)" stroke="#302318" stroke-width="2" fill="url(#metal)"><path fill-rule="evenodd" d="M47 43H114V57H106V65H96V56H89V61H77V54H47A21 21 0 1 1 47 43M35 48A9 9 0 1 0 17 48A9 9 0 1 0 35 48"/><path d="M49 47H111" stroke="#ecd6a2"/></g></symbol>
-<symbol id="art-bolt" viewBox="0 0 120 100"><g stroke="#191914" fill="url(#metal)" stroke-width="2"><rect x="6" y="26" width="108" height="48" rx="4" fill="url(#case)"/><path d="M13 39H108V53H13Z"/><path d="M19 32H31V62H19ZM80 32H92V62H80ZM45 46H54V81H45Z"/><circle cx="50" cy="80" r="7"/></g></symbol>
-<symbol id="art-lamp" viewBox="0 0 120 100"><g transform="rotate(-32 60 50)" fill="url(#case)" stroke="#161815" stroke-width="2"><path d="M9 37H76L91 27H110V73H91L76 63H9Z"/><path d="M13 38V62M20 38V62M74 38V62M90 29V71" stroke="#85877a"/><ellipse cx="108" cy="50" rx="7" ry="23" fill="#e7dca6"/><rect x="46" y="42" width="16" height="9" fill="#984234"/></g></symbol>
+
+
+
 </defs></svg>
 <button id="answer" hidden>接听内线</button>
-<div id="take" hidden><svg><use id="illustration"/></svg><span id="itemTitle"></span></div>
+
 <div id="broken" hidden><div></div><div></div></div>
 <section id="flight" hidden aria-label="下楼"><span class="steps"><span id="landing"></span></span><span id="floor45"></span><span id="sub45"></span><button id="skip45">跳过　›</button></section>
 <section id="prep" hidden tabindex="-1" aria-label="夜巡准备">
@@ -826,6 +953,7 @@ html:lang(en) #game #secret45.file45 article{letter-spacing:0;font-family:Georgi
 <div class="stereoWave"><b style="--i:0;height:3%"></b><b style="--i:1;height:5%"></b><b style="--i:2;height:9%"></b><b style="--i:3;height:5%"></b><b style="--i:4;height:13%"></b><b style="--i:5;height:8%"></b><b style="--i:6;height:17%"></b><b style="--i:7;height:29%"></b><b style="--i:8;height:14%"></b><b style="--i:9;height:10%"></b><b style="--i:10;height:24%"></b><b style="--i:11;height:46%"></b><b style="--i:12;height:18%"></b><b style="--i:13;height:28%"></b><b style="--i:14;height:68%"></b><b style="--i:15;height:43%"></b><b style="--i:16;height:20%"></b><b style="--i:17;height:36%"></b><b style="--i:18;height:15%"></b><b style="--i:19;height:8%"></b><b style="--i:20;height:4%"></b></div></div>
 <div id="stereoText">佩戴耳机以获得最佳游戏体验</div>
 <div class="stereoSub" aria-hidden="true">L　 ───　 S T E R E O　 ───　 R</div></div><button id="skipIntro" type="button" aria-label="跳过开场">跳过  ›</button></section><dialog id="photo"><div id="print"><span id="exposure"></span></div><div id="caption"></div><button id="stow">收起照片</button></dialog><dialog id="note"><h2>值班须知</h2><p>你是今晚的值班宿管。逐间检查宿舍，把学生安全带下楼。</p><p>开门后，点白圈搜查。有人蹲下时，按提示安抚，等他走出房门。</p><p>每间门锁只能关三次，留意剩余耐久。敲门后别久留。</p><p><b>遇险及时关门。过早关门会消耗理智，理智耗尽则迷失。</b></p><button id="back">我知道了</button></dialog>
+<dialog id="supply62" aria-labelledby="name62" aria-describedby="how62 note62"><div class="bar62"><span id="found62"></span><span id="type62"></span></div><div class="inside62"><div class="plate62"><svg viewBox="0 0 120 100" aria-hidden="true"><use id="art62"/></svg></div><div><h2 id="name62"></h2><p id="how62"></p><p id="note62"></p><button type="button" id="ok62" autofocus></button></div></div></dialog>
 <dialog id="reader" aria-label="宿舍拾遗"><div id="book45"></div><div hidden id="volume"><div class="binding" aria-hidden="true"></div><section id="sheet"></section><div class="ribbon" aria-hidden="true"></div></div><div class="paging"><button id="older">上一页</button><button id="putAway">收好</button><button id="newer">下一页</button></div></dialog><dialog id="pause"><h2>夜巡已暂停</h2><p>回到游戏后继续计时。</p><button id="resume">继续夜巡</button><button id="exitPaused">退出到主页</button></dialog><dialog id="end"><small>四号楼　/　夜间值班记录</small><div class="title53"><h2></h2><span hidden id="clear53"><svg aria-hidden="true" viewBox="0 0 14 14" width="13" height="13" fill="currentColor"><path d="M0 0h4v4H0zM5 5h4v4H5zM10 10h4v4h-4zM0 10h4v4H0z"/><path opacity=".55" d="M5 0h4v4H5zM0 5h4v4H0zM10 5h4v4h-4zM5 10h4v4H5z"/></svg>和谐版通关</span></div><p></p><div id="nightStats"></div><button id="replay">回放结局</button><button id="review" hidden></button><button id="again">重新夜巡</button><button id="home">返回首页</button><button id="reel" hidden aria-label="跳过结局演出"><span id="footage"><span class="watchman"></span><span class="watchman second"></span><span class="exitDoor"></span><svg><use href="#art-key"/></svg></span><span id="counter"></span><span id="line"></span><small>轻触跳过</small></button>
 </dialog></main><script>const $=id=>document.getElementById(id),game=$('game'),scene=$('scene'),actor=$('actor'),msg=$('msg'),closeBtn=$('closeDoor'),openBtn=$('openDoor'),nextBtn=$('next')
 let ctx,master,bus,noise,mute=false,beat=0,mode='quiet',musicTimer
@@ -1044,14 +1172,41 @@ function doorMotion(id,duration){
 const safeRoom=a=>a.kind==='e'||(a.kind==='s'&&!a.double)
 const roll=n=>Math.floor(Math.random()*n)
 const choose=a=>a[roll(a.length)]
+function ambush60(a){
+ const draw=Math.random()
+ const tier=draw<.15?0:draw<.50?1:draw<.85?2:3
+ const limits=[1150,1350,1600,1850,2100]
+ a.pace=tier
+ a.duration=limits[tier]+roll(limits[tier+1]-limits[tier]+1)
+ a.lift=Math.random()<.27
+}
+function cost60(progress){
+ if(progress<.25)return -14
+ if(progress<.5)return -10+Math.round((progress-.25)*20)
+ if(progress<.7)return -3+Math.round((progress-.5)*10)
+ return progress<.85?0:3
+}
+// Leave the first encounter readable, and space out the fastest rolls.
+function space61(){
+ const ghosts=rooms.filter(a=>a.kind==='g'&&!a.loop)
+ let previous=false
+ ghosts.forEach((a,i)=>{
+  if(!i&&a.pace<2){a.pace=2;a.duration=1600+roll(251)}
+  if(a.pace===0&&(previous||a.route!=='normal')){
+   a.pace=1;a.duration=1450+roll(151)
+  }
+  previous=a.pace===0
+ })
+}
 function supply(){
  bag={instant:storyMode?1:0,film:storyMode?2:0,key:0,bolt:0,lamp:0};aiming=false
  for(const a of rooms){
   a.locks=3
   a.disturbed=a.kind!=='e'&&Math.random()<.2
-  a.duration=a.kind==='g'&&Math.random()<.2?1500:2000
+  if(a.kind==='g'&&!a.loop)ambush60(a);else a.duration=2000
   a.seed=roll(10000)
  }
+ space61()
  if(storyMode){
   const early=rooms.slice(0,16),calm=shuffle(early.filter(safeRoom)),risks=shuffle(early.filter(a=>a.kind==='g'&&!a.loop&&a.clue==null))
   const mode=roll(3),goods=shuffle(['film','key',...(mode!==1?['bolt']:[]),...(mode!==0?['lamp']:[])])
@@ -1099,11 +1254,17 @@ function canWalk(){
 }
 function showPickup(){
  if(!r.loose||!r.item)return
+ const here=r
  const b=document.createElement('button')
  b.className='pickFloor';b.ariaLabel='捡起'+items[r.item]
- b.innerHTML=r.item==='film'?'<span></span>':'<svg viewBox="0 0 120 100"><use href="#art-'+r.item+'"/></svg>'
+ b.type='button'
+ b.innerHTML='<svg aria-hidden="true" viewBox="0 0 120 100"><use href="#art-'+r.item+'"/></svg><small>'+items[r.item]+'</small>'
  b.style.left=(r.seed%2?42:61)+'%'
- b.onclick=()=>{if(paused||!['search','clear'].includes(state)||!r.item)return;const key=r.item;giveItem();b.remove();equipment();msg.textContent=itemText44(key)}
+ b.onclick=()=>{
+  if(here!==r||paused||reader.open||$('photo').open||!['search','clear'].includes(state)||!r.item)return
+  const key=r.item;aiming=false;giveItem();b.remove();equipment();msg.textContent=itemText44(key)
+  recover44()
+ }
  scene.append(b)
 }
 let trapDeadline44,trapFrame,trapId=0,trapBus,breachEnd=0
@@ -1393,6 +1554,9 @@ function assessDoor(left){
  const attacking=state==='attack'
  const edge=attacking&&left>0&&left<=300
  if(r.double){if(edge)changeMind(2);return}
+ if(r.kind==='g'&&attacking){
+  changeMind(cost60((r.duration-left)/r.duration));return
+ }
  const elapsed=attacking?(r.kind==='f'?2000-Math.min(1000,left):(r.duration-left)*2000/r.duration):
    state==='inspect'?0:state==='calm'?500:Math.min(1000,Math.max(0,gameTime()-r.walkStart))
  const delta=pressure(elapsed,panicCount)
@@ -1407,9 +1571,11 @@ $('calm43').onclick=()=>{
 }
 
 function scoreDoor(ms){
- if(ms<=0||r.scored||r.loop||ms>500&&r.span-ms<1000)return
+ const windowMs=r.double?500:350
+ const nearAt=r.kind==='g'?Math.min(1000,r.span*.62):1000
+ if(ms<=0||r.scored||r.loop||ms>windowMs&&r.span-ms<nearAt)return
  r.scored=true
- if(ms<=500){
+ if(ms<=windowMs){
  perfect++;r.perfect=true;awardEdge(ms)
  if(!sample('perfect')){
  for(const [freq,d] of [[1175,.14],[1760,.18],[2349,.22]])tone(freq,freq*.994,.68,.1,'sine',d)
@@ -1654,17 +1820,54 @@ $('reel').onclick=stopReel
 $('replay').onclick=()=>playReel(endingCode)
 $('seal').textContent='四号楼'
 
-let takeTimer,breakTimer
+let breakTimer
 function hideItems(){
- clearTimeout(takeTimer);clearTimeout(breakTimer)
- $('take').hidden=true;$('broken').hidden=true
+ clearTimeout(breakTimer)
+ $('broken').hidden=true
 }
-function pickupUI(key){
- $('take').className='pickup-'+key
- if(key!=='film')$('illustration').setAttribute('href','#art-'+key)
- $('itemTitle').textContent=key==='film'?'相纸 +'+r.quantity+'　·　现有 '+bag.film+' 张':items[key]
- $('take').hidden=false
- takeTimer=setTimeout(()=>$('take').hidden=true,1350)
+const card62=$('supply62')
+const notes62=[
+ ['新获得道具','随身道具','手动使用','自动生效','知道了',
+  ['备用相纸','点「拍照」，再点想查看的白圈。','每拍一个新位置消耗一张。照片能提供线索，但未必看得出伪装。'],
+  ['备用钥匙','回到门外，点「钥匙 · 返回」就能回到上一间。','只能用一次。上一间已查完或已封门时，返回按钮不会出现。'],
+  ['铁门栓','来不及关门时，门栓会替你挡下一次扑击。','已自动装好，不用点。挡住后门栓会断裂。'],
+  ['强光手电','伪人变异时，强光会让它停住一秒。','手电会自动闪一次。趁它停住，赶紧关门。']],
+ ['新獲得道具','隨身道具','手動使用','自動生效','知道了',
+  ['備用相紙','點「拍照」，再點想查看的白圈。','每拍一個新位置消耗一張。照片能提供線索，但未必看得出偽裝。'],
+  ['備用鑰匙','回到門外，點鑰匙按鈕就能回到上一間。','只能用一次。上一間已查完或已封門時，返回按鈕不會出現。'],
+  ['鐵門栓','來不及關門時，門栓會替你擋下一次撲擊。','已自動裝好，不用點。擋住後門栓會斷裂。'],
+  ['強光手電','偽人變異時，強光會讓它停住一秒。','手電會自動閃一次。趁它停住，趕緊關門。']],
+ ['Item found','In your kit','Manual','Automatic','Got it',
+  ['Spare film','Tap the camera, then tap a white circle to inspect that spot.','Each new spot costs one shot. A photo can miss a disguise.'],
+  ['Spare key','Outside the room, tap the key to return to the previous room.','One use. The button only appears if that room is unfinished and unsealed.'],
+  ['Door bolt','If you miss the door, the bolt stops one attack.','Already fitted. It breaks after one use.'],
+  ['Flashlight','When a mimic changes, the flash freezes it for one second.','It fires automatically, once. Close the door while the mimic is frozen.']],
+ ['道具を入手','所持品','手動で使用','自動で発動','確認',
+  ['予備フィルム','カメラをタップし、調べたい白い丸を選びます。','新しい場所を撮るたびに1枚消費します。写真では変装を見抜けないこともあります。'],
+  ['予備の鍵','廊下で鍵のボタンを押すと、前の部屋に戻れます。','使用は一度だけ。調査済み、または封鎖された部屋には戻れません。'],
+  ['かんぬき','扉を閉め損ねたとき、一度だけ襲撃を防ぎます。','装着済みです。自動で作動した後に壊れます。'],
+  ['懐中電灯','偽物が姿を変えると、光で一秒間動きを止めます。','自動で一度だけ光ります。その間に扉を閉めてください。']]
+]
+function pickupUI(key,review=false){
+ const locale=Math.max(0,['zh-CN','zh-TW','en','ja'].indexOf(document.documentElement?.lang))
+ const words=notes62[locale],pos=['film','key','bolt','lamp'].indexOf(key)
+ if(pos<0)return
+ const [title,how,note]=words[pos+5]
+ $('found62').textContent=words[review?1:0]
+ $('type62').textContent=words[pos<2?2:3]
+ $('art62').setAttribute('href','#art-'+key)
+ $('name62').textContent=title+(pos===0?'  +'+r.quantity:'')
+ $('how62').textContent=how
+ $('note62').textContent=note
+ $('ok62').textContent=words[4]
+ if(!card62.open)card62.showModal()
+ card62.scrollTop=0
+}
+card62.oncancel=e=>e.preventDefault()
+$('ok62').onclick=()=>{
+ if(paused||!card62.open)return
+ card62.close()
+ recover44()
 }
 const meter=$('lockMeter'),mindLabel=$('sanity43')
 function status(s,message){
@@ -1683,7 +1886,10 @@ function status(s,message){
  $('hud').append(meter)
  game.classList.toggle('danger',s=='attack')
  latchUI()
- if(s==='attack')closeBtn.dataset.lane=String(roll(4))
+ if(s==='attack'){
+  const fast=r.kind==='g'&&r.duration<1450
+  closeBtn.dataset.lane=String(roll(fast?2:4))
+ }
  else if(s!=='inspect')delete closeBtn.dataset.lane
  if(!r.locks){closeBtn.disabled=true;if(s==='attack')msg.textContent='门锁已坏，挡不住了！'}
  if(canWalk())nextBtn.disabled=false
@@ -1941,6 +2147,16 @@ let bag,aiming=false
 const items={film:'备用相纸',key:'备用钥匙',bolt:'铁门栓',lamp:'强光手电'}
 const useNotes={film:'点「拍照」，再选白圈',key:'关门后可返回上一间未查完的宿舍',bolt:'门栓已装好',lamp:'手电已接通'}
 
+for(const key of ['bolt','lamp']){
+ const badge=$(key)
+ badge.setAttribute('role','button');badge.tabIndex=0
+ badge.onclick=()=>{
+  if(paused||!storyMode||!bag[key]||!['closed','search','clear'].includes(state)||reader.open||$('photo').open)return
+  if(state==='closed')clearTrap()
+  hideItems();pickupUI(key,true)
+ }
+ badge.onkeydown=e=>{if(!e.repeat&&['Enter',' '].includes(e.key)){e.preventDefault();badge.onclick()}}
+}
 function equipment(){
  const idle=['closed','search','clear'].includes(state)
  $('kit').hidden=!storyMode||!idle
@@ -2274,7 +2490,18 @@ const points=$('points44')
 function pending44(){
  return r.spots.map((_,i)=>i).filter(i=>!r.checked.has(i))
 }
+function place61(){
+ if(!r?.loose||!r.item||!['search','clear'].includes(state))return
+ const b=scene.querySelector('.pickFloor')
+ if(!b||!b.offsetWidth)return
+ const box=scene.getBoundingClientRect(),half=b.offsetHeight/2
+ const bar=$('controls').getBoundingClientRect(),note=msg.getBoundingClientRect()
+ const bottom=Math.min(box.bottom-3,bar.top-6,note.top-4)
+ const y=Math.max(half+4,Math.min(box.height*.81,bottom-box.top-half))
+ b.style.top=y+'px'
+}
 function align44(){
+ place61()
  if(points.hidden||state!=='search')return
  const room=$('room')
  Object.assign(points.style,{left:(room.offsetLeft+scene.offsetLeft)+'px',top:(room.offsetTop+scene.offsetTop)+'px',width:scene.offsetWidth+'px',height:scene.offsetHeight+'px'})
@@ -2287,8 +2514,8 @@ function align44(){
   const limit=(v,n)=>Math.max(22,Math.min(n-22,v))
   const cx=limit((x+w/2)*area.width/100,area.width),cy=limit((y+h/2)*area.height/100,area.height)
   let left=cx,top=cy
-  outer:for(let d=0;d<=100;d+=5){
-   for(const [dx,dy] of [[0,d],[0,-d],[d,0],[-d,0],[d,d],[-d,d]]){
+  outer:for(let d=0;d<=160;d+=5){
+   for(const [dx,dy] of [[0,d],[0,-d],[d,0],[-d,0],[d,d],[-d,d],[d,-d],[-d,-d]]){
     const u=limit(cx+dx,area.width),v=limit(cy+dy,area.height)
     if(placed.some(([a,b])=>Math.abs(a-u)<44&&Math.abs(b-v)<44))continue
     if(obstacles.some(o=>area.left+u>o.left-23&&area.left+u<o.right+23&&area.top+v>o.top-23&&area.top+v<o.bottom+23))continue
@@ -2301,7 +2528,7 @@ function align44(){
 function sync44(){
  points.hidden=state!=='search'
  points.replaceChildren()
- if(points.hidden)return
+ if(points.hidden){place61();return}
  const here=r
  for(const i of pending44()){
   const name=here.spots[i][0],b=document.createElement('button')
@@ -2314,6 +2541,7 @@ function sync44(){
  align44()
 }
 function recover44(){
+ if(state==='clear')place61()
  if(state!=='search'||paused)return
  if(points.hidden||points.querySelectorAll('.spot').length!==pending44().length)sync44()
  else align44()
@@ -2323,7 +2551,7 @@ window.addEventListener('pageshow',recover44)
 window.visualViewport?.addEventListener('resize',recover44)
 if(window.ResizeObserver){
  const watch44=new ResizeObserver(recover44)
- for(const el of [scene,$('room'),$('kit'),ledger])watch44.observe(el)
+ for(const el of [scene,$('room'),$('kit'),ledger,msg])watch44.observe(el)
 }
 if(window.MutationObserver)new MutationObserver(recover44).observe(points,{childList:true})
 function markers(){
@@ -2407,7 +2635,9 @@ function hideFigure59(figure,view,img,form,direction,began){
  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
  const rad=Math.PI/180,sign=angle>0?1:-1
  const lean=(under?65:bed?39:7)*direction+angle*.64
- const start=under?260:bed?420:460
+ const fast=!r.loop
+ const early=fast&&r.lift
+ const start=fast?(under?155:bed?410:375)-(early?135:0):(under?260:bed?420:460)
  const rise=under?16:bed?24:11
  // Texture slices overlap across a joint by a few pixels to avoid seams.
  function part(x,y,w,h,px,py,turn,dx=0,dy=0){
@@ -2467,7 +2697,7 @@ function hideFigure59(figure,view,img,form,direction,began){
   let last=0
   function next(){
    const t=(paused?blockedAt-offset:gameTime())-began
-   const step=Math.max(0,Math.min(5,Math.floor((t-start)/96)))
+   const step=Math.max(0,Math.min(5,Math.floor((t-start)/(fast?(early?66:42):96))))
    if(last!==step){last=step;draw([0,.07,.17,.43,.67,1][step])}
    if(step<5)denTick=requestAnimationFrame(next)
   }
@@ -2496,6 +2726,7 @@ function expressionCue(view){
 }
 let dangerVisible=false,inspectId=0,actionTimer,exitTimer,soundTimer
 function cancelInspection(){
+ stall61=null
  clearDen()
  $('bait45').hidden=true
  endCalm()
@@ -2564,6 +2795,10 @@ async function inspect(i){
    if(paused||gameTime()<exposed){requestAnimationFrame(revealed);return}
    dangerVisible=true;r.revealed=true
    if(r.loop)closeBtn.disabled=true
+   else{
+    // The visible reveal, close control and deadline start on the same frame.
+    resolveSpot(i,spot,true)
+   }
    if(ctx&&bus){
     const pan=spot[1]>50?.4:-.4,near=layer(bus,pan)
     near(view==='locker'?435:950,120,.32,.068,'noise',0,.035)
@@ -2571,6 +2806,7 @@ async function inspect(i){
    }
   }
   requestAnimationFrame(revealed)
+  if(!r.loop)return
  }
  actionTimer=setTimeout(()=>{
  if(id!==inspectId)return
@@ -2620,7 +2856,7 @@ function draft(){
  tone(1950,770,.13,.047,'noise',d,bus)
  }
 }
-function resolveSpot(i,spot){
+function resolveSpot(i,spot,fromDen=false){
  if(r.kind=='e'||r.target!=i){
  const loot=r.slot===i&&r.item
  if(loot){
@@ -2678,7 +2914,7 @@ function resolveSpot(i,spot){
  function show(src,x,bottom,height,tilt,light,opacity=1,clip=0,target=actor){
  // Match the first wide shot to the actual bunk, floor opening or cabinet.
  if(ghost&&src===r.far&&target===actor){
-  const t=Math.max(0,gameTime()-t0),p=Math.min(1,t/(r.loop?540:Math.min(365,period*.21)))
+  const t=Math.max(0,gameTime()-t0-(fromDen?release:0)),p=Math.min(1,t/(r.loop?540:Math.min(365,period*.25)))
   if(p<1){
    const box=scene.getBoundingClientRect(),w=box.width,h=box.height
    const x0=box.x+w*xx,y0=box.y+h*((spot[2]+spot[4])/100-(locker?.025:.008))
@@ -2842,7 +3078,7 @@ function resolveSpot(i,spot){
  })
  near=ramp(cut,1)**1.55
  }else if(r.route==='feint'){
- const advance=ease(0,.24),retreat=ease(.24,.49),rush=ramp(.55,.77)**1.6
+ const advance=ease(0,.21),retreat=ease(.21,.38),rush=ramp(.49,.73)**1.6
  const travel=.58*advance-.51*retreat+.93*rush
  x=mid+(sx-mid)*(1-travel)
  y=ground+(.99-depth)*travel
@@ -2853,7 +3089,7 @@ function resolveSpot(i,spot){
  hit(.24,()=>sound(850,90,.48,.13))
  hit(.45,()=>sound(210,100,.27,.08,'triangle'))
  hit(.55,()=>{sound(220,2100,.38,.16);sound(100,32,.44,.23,'sine')})
- cut=.77;near=ramp(cut,1)**1.2
+ cut=.73;near=ramp(cut,1)**1.2
  }else{
  // A single brownout obscures the jump. The HUD and controls stay lit.
  const outage=ease(.25,.34)-ease(.42,.54)
@@ -2903,9 +3139,34 @@ function resolveSpot(i,spot){
  }
 
  let lastWidth,lastHeight
+ let lastFrame61=t0,allowance61=260
+ stall61=ghost?()=>{
+  const now=gameTime(),gap=now-lastFrame61
+  if(gap>150&&allowance61>0){
+   const give=Math.min(allowance61,gap-85)
+   t0+=give;r.walkStart=t0;deadline=t0+period;allowance61-=give
+  }
+  lastFrame61=now
+ }:null
+ let withdrawing=false,denVisible=fromDen
+ const release=fromDen?(under?118:locker?88:68):0
+ function leaveDen(t){
+  if(!denVisible||t<release)return
+  if(!withdrawing){
+   withdrawing=true
+   detail.classList.add('returning')
+   scene.getAnimations().forEach(a=>a.cancel())
+   scene.animate([{scale:'1.18'},{scale:'1'}],{duration:195,easing:'ease-out'})
+  }
+  if(t>=release+165){
+   denVisible=false;clearDen();detail.hidden=true;detail.className=''
+  }
+ }
  function move(now){
  if(paused){tick=requestAnimationFrame(move);return}
- let t=Math.max(0,now-offset-t0),p=Math.min(1,t/period),w=innerWidth,h=innerHeight
+ if(ghost)stall61?.()
+ let t=Math.max(0,(ghost?gameTime():now-offset)-t0),p=Math.min(1,t/period),w=innerWidth,h=innerHeight
+ if(denVisible)leaveDen(t)
  const box=scene.getBoundingClientRect(),sx=box.x+box.width*stride(0).x
  if(r.need&&!comforted&&t>=r.gate){cower();return}
  if(r.hesitate&&t>=960){
@@ -2950,7 +3211,10 @@ function resolveSpot(i,spot){
  }
  const fear=state=='attack'
  if(fear){
- const q=ghost?p:Math.max(0,Math.min(1,(t-turn-freeze)/grace))
+ // Motion can hesitate, but the one real clock never stops.
+ const travel=Math.max(0,(t-release)/(period-release))
+ const chase=r.pace===3?(travel<.42?travel*.52:.2184+(travel-.42)*.7816/.58):travel
+ const q=ghost?Math.min(1,chase):Math.max(0,Math.min(1,(t-turn-freeze)/grace))
  if(ghost&&r.route!=='normal')special(q,box,sx)
  else{
  const type=ghost?(r.form<12?r.form:r.form+4):12+r.form
@@ -3091,10 +3355,13 @@ function behindDoor(){
  }
  knockTimer=setTimeout(impact,570+Math.random()*360)
 }
+// One bounded allowance for a dropped frame. Input and rendering share this clock.
+let stall61=null
 function shut(auto=false){
  if(state==='end'||!r.locks||closeBtn.disabled||!game.classList.contains('inside'))return
  if(paused)return
 
+ if(state==='attack'&&r.kind==='g')stall61?.()
  const left=deadline-gameTime()
  if(auto!==true&&state==='attack'){
  if(left<=0)return safeguard()
@@ -3236,7 +3503,7 @@ function returnHome(){
  run++;openingId++;cancelAnimationFrame(tick);clearTimeout(interlude)
  clearTrap();stopReel();leaveDoor();stopKnocking();cancelInspection()
  introBus?.disconnect();introBus=null
- for(const id of ['pause','photo','reader','end'])$(id).close()
+ for(const id of ['pause','photo','reader','end','supply62'])$(id).close()
  for(const id of ['door','flash'])$(id).getAnimations().forEach(a=>a.cancel())
  for(const id of ['flight','play','prologue'])$(id).hidden=true
  $('room').style.transform='';actor.style.display='none';actor.className=''
@@ -3363,7 +3630,7 @@ function prologue(full){
 $('start').onclick=()=>loadNight(false)
 $('story').onclick=()=>loadNight(true)
 $('again').onclick=()=>loadNight(storyMode,true)
-document.onkeydown=e=>{if(paused||state==='intro'||state==='breach')return;if(state==='attack'&&e.code==='Space'&&e.target!==closeBtn){e.preventDefault();return}if(state==='menu'&&e.code==='Escape'&&!$('routes').hidden)$('returnCover').onclick();if(!paused&&!reader.open&&!$('photo').open&&e.code=='Space'&&state!='menu'&&state!='end'){e.preventDefault();if(!e.repeat)shut()}}
+document.onkeydown=e=>{if(card62.open||paused||state==='intro'||state==='breach')return;if(state==='attack'&&e.code==='Space'&&e.target!==closeBtn){e.preventDefault();return}if(state==='menu'&&e.code==='Escape'&&!$('routes').hidden)$('returnCover').onclick();if(!paused&&!reader.open&&!$('photo').open&&e.code=='Space'&&state!='menu'&&state!='end'){e.preventDefault();if(!e.repeat)shut()}}
 
 const maps=[
  [['衣柜',26.5,19,6,51],['左下铺棉被',10,60,13,14],['右下铺棉被',77,58,15,14],['左侧床',10,73,15,19],['右上铺棉被',76,17,16,11]],
@@ -3385,6 +3652,7 @@ function installLanguages55(){
  const translations={"退出本局":["退出本局","Exit this run","巡回を終了"],"返回主页":["返回主頁","Main menu","タイトルへ"],"退出":["退出","Exit","終了"],"声音":["聲音","Sound","音声"],"全屏":["全螢幕","Full screen","全画面"],"夜巡":["夜巡","Night Watch","夜巡"],"四号楼":["四號樓","Block 4","四号棟"],"千禧年":["千禧年","2000","2000年"],"大学宿舍怪谈":["大學宿舍怪談","Dormitory Tales","学生寮怪談"],"首页":["首頁","Home","タイトル"],"开始夜巡":["開始夜巡","Start patrol","巡回開始"],"值班须知":["值班須知","Duty notes","当直心得"],"选择夜巡模式":["選擇夜巡模式","Choose a mode","モード選択"],"体验版":["體驗版","Quick","体験版"],"间":["間","rooms","室"],"剧情版":["劇情版","Story","物語版"],"鬼怪与变异后的伪人仅显示马赛克轮廓":["鬼怪與變異後的偽人僅顯示馬賽克輪廓","Ghosts and transformed mimics appear as pixelated silhouettes","幽霊と変身後の擬態者をモザイクで表示"],"和谐版":["和諧版","Mosaic mode","モザイク"],"两种模式均适用":["兩種模式均適用","Both modes","両モード共通"],"返回":["返回","Back","戻る"],"查看指引":["查看指引","Inspect hint","手掛かりを見る"],"异常个体观察记录":["異常個體觀察記錄","Anomaly log","異常個体観察記録"],"编号":["編號","File","番号"],"观察对象":["觀察對象","Subject","観察対象"],"楼内留存个体":["樓內留存個體","The one still inside","棟内に残った個体"],"年":["年","/","年"],"月":["月","/","月"],"日":["日","","日"],"门外人员经核实为王建国本人":["門外人員經覈實為王建國本人","The person outside was confirmed to be Wang Jianguo","扉の外にいた人物は王建国本人と確認された"],"楼内个体取走钥匙":["樓內個體取走鑰匙","The one inside took the keys","棟内の個体は鍵を持ち去り"],"沿原路线逐间清点人数":["沿原路線逐間清點人數","and retraced the route to count each room","同じ順路で各室の人数を確認した"],"每夜":["每夜","Every night at","毎晩"],"重复巡查":["重復巡查","it repeats the patrol","に巡回を繰り返す"],"无人指派":["無人指派","Without orders","指示もないのに"],"仍主动搜救六名学生":["仍主動搜救六名學生","it keeps searching for the six students","今も六人の学生を捜し続けている"],"未见伤人行为":["未見傷人行為","No aggression observed","危害を加えた形跡なし"],"该个体尚未意识到自己并非人类":["該個體尚未意識到自己並非人類","It still does not know it is not human","この個体はまだ自分が人間でないことに気づいていない"],"它似乎真的认为":["它似乎真的認為","It seems to believe","どうやら本気で"],"自己有责任把他们带出去":["自己有責任把他們帶出去","it must get them out","彼らを連れ出すのが自分の務めだと信じている"],"开门":["開門","Open","開ける"],"门栓":["門栓","Bolt","かんぬき"],"手电":["手電筒","Light","ライト"],"钥匙":["鑰匙","Key","鍵"],"紧急关门":["緊急關門","Slam shut","緊急閉鎖"],"敲门":["敲門","Knock","ノック"],"安抚":["安撫","Calm","なだめる"],"关门":["關門","Close","閉める"],"下一间":["下一間","Next","次の部屋"],"接听内线":["接聽內線","Answer phone","内線に出る"],"下楼":["下樓","Downstairs","下の階へ"],"跳过":["跳過","Skip","スキップ"],"夜巡准备":["夜巡準備","Preparing patrol","巡回準備中"],"加载进度":["載入進度","Loading","読み込み状況"],"重新加载":["重新載入","Retry","再試行"],"返回首页":["返回首頁","Main menu","タイトルへ"],"极限关门":["極限關門","Perfect close","間一髪"],"开场动画":["開場動畫","Opening","オープニング"],"接听电话":["接聽電話","Answer phone","電話に出る"],"拿起钥匙串":["拿起鑰匙串","Take the keys","鍵束を取る"],"佩戴耳机以获得最佳游戏体验":["佩戴耳機以獲得最佳遊戲體驗","Headphones recommended","ヘッドホンの使用をおすすめします"],"跳过开场":["跳過開場","Skip intro","冒頭をスキップ"],"收起照片":["收起照片","Put away","写真をしまう"],"你是今晚的值班宿管":["你是今晚的值班宿管","You are on duty tonight","今夜の当直はあなたです"],"逐间检查宿舍":["逐間檢查宿舍","Search each room","部屋を一つずつ調べ"],"把学生安全带下楼":["把學生安全帶下樓","and lead the students downstairs","学生を無事に下の階へ導いてください"],"开门后":["開門後","Open the door","扉を開けたら"],"点白圈搜查":["點白圈搜查","then tap the white circles","白い丸をタップして捜索します"],"有人蹲下时":["有人蹲下時","If someone crouches","誰かがうずくまったら"],"按提示安抚":["按提示安撫","calm them","指示に従ってなだめ"],"等他走出房门":["等他走出房門","and wait until they get out","部屋を出るまで待ってください"],"每间门锁只能关三次":["每間門鎖只能關三次","Each lock lasts three closes","各部屋の扉を閉められるのは三回まで"],"留意剩余耐久":["留意剩餘耐久","Watch its condition","鍵の耐久度に注意"],"敲门后别久留":["敲門後別久留","Do not linger after knocking","ノックの後は立ち止まらないこと"],"遇险及时关门":["遇險及時關門","Close the door in danger","危険を感じたら扉を閉めること"],"过早关门会消耗理智":["過早關門會消耗理智","Closing too early costs sanity","早すぎると正気を失います"],"理智耗尽则迷失":["理智耗盡則迷失","Lose it all and you lose yourself","ゼロになると帰れません"],"我知道了":["我知道了","Understood","了解"],"宿舍拾遗":["宿舍拾遺","Dorm files","寮の記録"],"上一页":["上一頁","Prev","前へ"],"收好":["收好","Put away","しまう"],"下一页":["下一頁","Next","次へ"],"夜巡已暂停":["夜巡已暫停","Paused","巡回中断中"],"回到游戏后继续计时":["回到遊戲後繼續計時","The clock resumes when you return","再開すると時間が進みます"],"继续夜巡":["繼續夜巡","Resume","再開する"],"退出到主页":["退出到主頁","Exit to menu","タイトルへ"],"夜间值班记录":["夜間值班記錄","Night duty log","夜間当直記録"],"和谐版通关":["和諧版通關","Mosaic clear","モザイクでクリア"],"回放结局":["回放結局","Replay ending","結末を再生"],"重新夜巡":["重新夜巡","Play again","もう一度"],"跳过结局演出":["跳過結局演出","Skip ending","結末をスキップ"],"轻触跳过":["輕觸跳過","Tap to skip","タップでスキップ"],"谢谢老师":["謝謝老師","Thank you","先生、ありがとう"],"吓死我了":["嚇死我了","I was terrified","怖かった"],"我先下去":["我先下去","I’ll head down","先に下ります"],"老师":["老師","Sir","先生"],"小心":["小心","be careful","気をつけて"],"我没事":["我沒事","I’m okay","大丈夫です"],"总算出来了":["總算出來了","I made it","やっと出られた"],"谢谢":["謝謝","Thanks","ありがとう"],"快走":["快走","Hurry","早く"],"柜":["櫃","locker","ロッカー"],"被":["被","quilt","布団"],"床":["床","bed","ベッド"],"可以重新敲门":["可以重新敲門","Knock again","もう一度ノックできます"],"请重新检查刚才的位置":["請重新檢查剛才的位置","Check that spot again","先ほどの場所を再確認してください"],"是你吗":["是你嗎","is that you","あなたですか"],"我在里面":["我在裡面","I’m in here","中にいます"],"救救我":["救救我","help me","助けて"],"我不敢出来":["我不敢出來","I’m afraid to come out","怖くて出られない"],"你能进来吗":["你能進來嗎","Can you come in","入ってくれますか"],"这里就我一个人":["這裡就我一個人","I’m alone in here","ここには私一人だけです"],"我等你好久了":["我等你好久了","I’ve been waiting for you","ずっと待っていました"],"你怎么才来啊":["你怎麼才來啊","What took you so long","どうしてこんなに遅いんですか"],"别走":["別走","don’t go","行かないで"],"已封门":["已封門","Sealed","封鎖済み"],"门锁":["門鎖","Lock","鍵"],"门锁已坏":["門鎖已壞","Broken lock","鍵が壊れた"],"捡起":["撿起","Take ","拾う"],"请继续夜巡":["請繼續夜巡","Continue patrol","巡回を続ける"],"门板被重重拍响":["門板被重重拍響","Something pounds on the door","扉を強く叩く音がした"],"柜门在里面砰砰作响":["櫃門在裡面砰砰作響","Banging inside the locker","ロッカーの中から叩く音がする"],"铁床架震了几下":["鐵床架震了幾下","The bed frame rattles","鉄のベッドが揺れた"],"没有回应":["沒有回應","No answer","応答なし"],"身后传来一句":["身後傳來一句","Behind you","背後から声がした"],"理智":["理智","Sanity","正気"],"楼上传来一串脚步声":["樓上傳來一串腳步聲","Footsteps upstairs","上の階から足音がする"],"广播里响起旧录音":["廣播里響起舊錄音","An old recording plays","古い校内放送が流れた"],"各寝室":["各寢室","All rooms","各部屋"],"开始点名":["開始點名","begin roll call","点呼を始めてください"],"室传来一声":["室傳來一聲"," calls out","号室から声がした"],"我在这儿":["我在這兒","I’m here","ここです"],"的人都下楼了":["的人都下樓了"," has been evacuated","号室は全員下りた"],"室":["室","Room","号室"],"查查":["查查","check the ","調べてください"],"内线":["內線","Phone","内線"],"已获救":["已獲救","safe","救出"],"看看那边":["看看那邊","look over there","あそこを見て"],"已经撤空了":["已經撤空了","is empty now","は避難済み"],"隔壁有两个人":["隔壁有兩個人","Two people next door","隣に二人いる"],"长得一模一样":["長得一模一樣","They look identical","そっくりなんです"],"还有同学没出来":["還有同學沒出來","still has a student inside","にまだ学生がいます"],"别信隔壁的声音":["別信隔壁的聲音","Don’t trust the voice next door","隣の声を信じないで"],"三":["三","3","三"],"二":["二","2","二"],"楼":["樓","F","階"],"三楼":["三樓","3F","三階"],"它在学习":["它在學習","It’s learning","学んでいる"],"二楼":["二樓","2F","二階"],"去年的夜巡":["去年的夜巡","Last year’s patrol","去年の巡回"],"照片上有七个人":["照片上有七個人","Seven people in the photo","写真には七人いる"],"楼下也有脚步声":["樓下也有腳步聲","Footsteps below, too","下からも足音がする"],"最后几行":["最後幾行","The last few lines","最後の数行"],"笔迹变了":["筆跡變了","different handwriting","筆跡が違う"],"楼下的钟也停在":["樓下的鐘也停在","The clock downstairs also stopped at","下の時計も止まっている"],"交班":["交班","Sign out","引継ぎ"],"已到":["已到","Safe","避難済み"],"人":["人","","人"],"开":["開","Open","開ける"],"门":["門","",""],"翻阅桌上档案":["翻閱桌上檔案","Read the file","机の資料を読む"],"合上档案":["合上檔案","Close file","資料を閉じる"],"第七个人":["第七個人","The Seventh","七人目"],"迷失":["迷失","Lost","迷失"],"夜巡中断":["夜巡中斷","Patrol Cut Short","巡回中断"],"失职":["失職","Left Behind","任務失敗"],"天亮之前":["天亮之前","Before Dawn","夜明け前"],"一个都没少":["一個都沒少","No One Left Behind","全員無事"],"多出来的一个人":["多出來的一個人","One Too Many","余分な一人"],"第零号宿管":["第零號宿管","Warden Zero","零号寮監"],"玻璃门外":["玻璃門外","Outside the glass doors","ガラス扉の外で"],"王建国正走向校门":["王建國正走向校門","Wang Jianguo walks toward the gate","王建国が校門に向かって歩く"],"玻璃门内的你":["玻璃門內的你","Inside","ガラス扉の内側であなたは"],"拿起了他的钥匙":["拿起了他的鑰匙","you pick up his keys","彼の鍵を手に取った"],"我们寝室好像多了一个人":["我們寢室好像多了一個人","I think there’s an extra person in our room","部屋に一人多いみたいです"],"你往楼下跑了很久":["你往樓下跑了很久","You run downstairs for what feels like hours","長いこと階段を駆け下りた"],"拐过楼梯":["拐過樓梯","Around the bend","踊り場を曲がると"],"又是":["又是","there’s","また"],"门里传出你的声音":["門裡傳出你的聲音","Your own voice comes through the door","扉の向こうから自分の声がする"],"画面停在最后一扇门前":["畫面停在最後一扇門前","The tape stops at the last door","最後の扉の前で映像が止まる"],"值班室的电话一直在响":["值班室的電話一直在響","The office phone keeps ringing","当直室の電話が鳴り続けている"],"没有人接":["沒有人接","No one answers","誰も出ない"],"天亮了":["天亮了","Daybreak","夜が明けた"],"楼门口还站着几个学生":["樓門口還站著幾個學生","Several students still stand outside","入口にはまだ学生が立っている"],"他们在等没下楼的舍友":["他們在等沒下樓的捨友","They’re waiting for their roommates","下りてこない同室の仲間を待っている"],"交班簿上":["交班簿上","In the log","引継ぎ簿には"],"几个名字依旧空着":["幾個名字依舊空著","some names remain unchecked","まだ印のない名前がある"],"楼道里的灯一盏接一盏亮了":["樓道里的燈一盞接一盞亮了","The corridor lights come on one by one","廊下の明かりが一つずつ灯る"],"你把最后一个学生送到门口":["你把最後一個學生送到門口","You lead the last student to the door","最後の学生を出口まで送った"],"天快亮了":["天快亮了","Dawn breaks","夜が明ける"],"楼上终于安静下来":["樓上終於安靜下來","Upstairs is finally quiet","上の階もようやく静かになった"],"清晨":["清晨","At dawn","早朝"],"钥匙回到值班室":["鑰匙回到值班室","the keys are back in the office","鍵は当直室に戻った"],"每个名字后面":["每個名字後面","Every name","全員の名前に"],"都打了勾":["都打了勾","has a check mark","印がついている"],"门缝里多了一封信":["門縫里多了一封信","A letter slides under the door","扉の下に手紙が届いた"],"谢谢您":["謝謝您","thank you","ありがとうございました"],"值班室的桌上有两串钥匙":["值班室的桌上有兩串鑰匙","Two sets of keys lie on the desk","机には鍵束が二つある"],"你翻开排班表":["你翻開排班表","You open the duty roster","当番表を開く"],"今晚只轮到你":["今晚只輪到你","Only you are on tonight","今夜の当直はあなただけ"],"撤离名单背面":["撤離名單背面","On the back of the evacuation list","避難者名簿の裏に"],"有人给你留了言":["有人給你留了言","someone left you a message","誰かが伝言を残した"],"监控回放":["監視器回放","CCTV","監視映像"],"你一次次等到最后才关门":["你一次次等到最後才關門","You always waited until the last instant","毎回ぎりぎりまで扉を閉めなかった"],"失踪登记":["失蹤登記","Missing","失踪記録"],"四号楼值班员":["四號樓值班員","Block 4 warden","四号棟の寮監"],"凌晨两点十七分失联":["凌晨兩點十七分失聯","last seen at 02:17","午前二時十七分に消息を絶つ"],"学生辨认记录":["學生辨認記錄","Witnesses","学生の証言"],"给我们开门的那个人":["給我們開門的那個人","The one who opened the door","扉を開けた人は"],"没见过":["沒見過","we didn’t know him","見たことがない"],"零号楼":["零號樓","Block 0","零号棟"],"相纸":["相紙","Film","フィルム"],"现有":["現有","now","現在"],"张":["張","","枚"],"本间已查完":["本間已查完","Room clear","捜索完了"],"可继续夜巡":["可繼續夜巡","Continue patrol","巡回を続ける"],"人间":["人間","beds","人部屋"],"获救":["獲救","Saved","救出"],"挡不住了":["擋不住了","It won’t hold","防げない"],"开门后无法关上":["開門後無法關上","You won’t be able to close it","開けると閉められない"],"三声客":["三聲客","Three Knocks","三声の客"],"百眼童":["百眼童","The Watcher","百眼童"],"噬心花":["噬心花","Heartbloom","心喰い花"],"倒行者":["倒行者","Backwalker","逆歩き"],"渊瞳":["淵瞳","The Abyss","深淵の瞳"],"人蜈":["人蜈","Centipede","人百足"],"捧面人":["捧面人","Face Bearer","顔持ち"],"浮魂":["浮魂","Drifter","浮遊霊"],"纵口":["縱口","Vertical Maw","縦の口"],"长臂客":["長臂客","Long Arms","長腕"],"人面树":["人面樹","Face Tree","人面樹"],"叠面":["疊面","Layered Faces","重なる顔"],"裂面纸人":["裂面紙人","Paper Split","裂けた紙人形"],"倒面新娘":["倒面新娘","Inverted Bride","逆さ花嫁"],"帐中人":["帳中人","Veiled One","帳の中の人"],"画皮":["畫皮","Painted Skin","画皮"],"水祟":["水祟","Water Wraith","水鬼"],"听筒蛛":["聽筒蛛","Receiver Spider","受話器蜘蛛"],"辘轳首":["轆轤首","Long Neck","ろくろ首"],"无面客":["無面客","Faceless","顔なし"],"鸦天狗":["鴉天狗","Crow Tengu","烏天狗"],"络新妇":["絡新婦","Spider Bride","絡新婦"],"笔仙":["筆仙","Pen Spirit","筆仙"],"回身女":["回身女","Turnaround","振り向く女"],"雨衣客":["雨衣客","Raincoat","雨合羽"],"谢幕小丑":["謝幕小丑","Curtain Call","道化師"],"折颈":["折頸","Bent Neck","折れ首"],"千眼":["千眼","Thousand Eyes","千眼"],"反骨":["反骨","Twisted Bones","逆骨"],"花口":["花口","Flower Mouth","花の口"],"陈杰":["陳傑","Chen Jie","陳傑"],"林小梅":["林小梅","Lin Xiaomei","林小梅"],"徐磊":["徐磊","Xu Lei","徐磊"],"何静":["何靜","He Jing","何静"],"张涛":["張濤","Zhang Tao","張涛"],"方敏":["方敏","Fang Min","方敏"],"李鹏":["李鵬","Li Peng","李鵬"],"周芸":["周芸","Zhou Yun","周芸"],"上铺":["上鋪","Upper bunk","上段"],"鬼打墙":["鬼打牆","The Loop","堂々巡り"],"重影":["重影","Double","二重影"],"寝室合照":["寢室合照","Dorm photo","寮の集合写真"],"四号楼前的合影":["四號樓前的合影","Photo outside Block 4","四号棟前の集合写真"],"晴":["晴","Clear","晴れ"],"终于搬到一起了":["終於搬到一起了","At last, we’re all moved in","やっと一緒に暮らせる！"],"陈浩":["陳浩","Chen Hao","陳浩"],"林远":["林遠","Lin Yuan","林遠"],"周明":["周明","Zhou Ming","周明"],"许文博":["許文博","Xu Wenbo","許文博"],"沈川":["沈川","Shen Chuan","沈川"],"全体留念":["全體留念","Group photo","全員で記念撮影"],"东门彩扩":["東門彩擴","East Gate Prints","東門写真店"],"入住登记表":["入住登記表","Room register","入寮届"],"后勤管理处":["後勤管理處","Housing Office","学生寮管理課"],"宿字第":["宿字第","Dorm No.","寮第"],"号":["號","","号"],"学生宿舍入住登记表":["學生宿舍入住登記表","Residence register","学生寮入寮登録票"],"核定床位":["核定床位","Beds approved","定員"],"床号":["床號","Bed","ベッド"],"姓名":["姓名","Name","氏名"],"出生年":["出生年","Born","生年"],"籍贯":["籍貫","From","出身地"],"江苏南通":["江蘇南通","Nantong","江蘇・南通"],"浙江嘉兴":["浙江嘉興","Jiaxing","浙江・嘉興"],"安徽芜湖":["安徽蕪湖","Wuhu","安徽・蕪湖"],"江苏徐州":["江蘇徐州","Xuzhou","江蘇・徐州"],"上海":["上海","Shanghai","上海"],"江苏扬州":["江蘇揚州","Yangzhou","江蘇・揚州"],"室申请增领一套床上用品":["室申請增領一套床上用品"," requested an extra set of bedding","号室が寝具一組の追加を申請"],"实住人数与核定人数相符":["實住人數與核定人數相符","Occupancy matches capacity","入居者数は定員通りのため"],"未予批准":["未予批准","Request denied","却下"],"许文博的练习本":["許文博的練習本","Xu Wenbo’s notebook","許文博のノート"],"英语练习":["英語練習","English exercises","英語の練習"],"第":["第","No.","第"],"页":["頁","p.","頁"],"记得":["記得","recall","覚える"],"忘记":["忘記","lose a memory","忘れる"],"模仿":["模仿","copy","まねる"],"恐惧":["恐懼","dread","恐怖"],"人害怕的时候会发抖":["人害怕的時候會發抖","People shake when they’re afraid","怖いと人は震える"],"人害怕的时候会哭":["人害怕的時候會哭","People cry when they’re afraid","怖いと人は泣く"],"人害怕的时候会躲起来":["人害怕的時候會躲起來","People hide when they’re afraid","怖いと人は隠れる"],"人害怕的时候":["人害怕的時候","When people are afraid","人は怖い時"],"会笑吗":["會笑嗎","do they smile","笑うのだろうか"],"今天学会了":["今天學會了","I learned how today","今日、覚えた"],"心理咨询记录":["心理咨詢記錄","Counseling notes","相談記録"],"校心理咨询室":["校心理咨詢室","Campus Counseling","学生相談室"],"第二联":["第二聯","Copy 2","第二票"],"留存":["留存","File copy","保管用"],"学生心理咨询记录":["學生心理咨詢記錄","Student counseling record","学生相談記録"],"来访原因":["來訪原因","Reason for visit","来談理由"],"连续失眠":["連續失眠","persistent insomnia","不眠が続き"],"夜间惊醒":["夜間驚醒","waking in fright","夜中に飛び起きる"],"自述搬入新寝室后":["自述搬入新寢室後","Since moving into the dorm","入寮してから"],"常觉得有人盯着他":["常覺得有人盯著他","he often feels watched","よく視線を感じるという"],"近三日反复梦见一张布满眼睛的脸":["近三日反復夢見一張布滿眼睛的臉","For three nights he has dreamed of a face covered in eyes","ここ三日、目に覆われた顔の夢を繰り返し見る"],"昨夜":["昨夜","Last night","昨夜"],"同寝一名学生画出了相同的面孔":["同寢一名學生畫出了相同的面孔","a roommate drew that same face","同室の学生が同じ顔を描いた"],"林远称自己从未向他提起这个梦":["林遠稱自己從未向他提起這個夢","Lin Yuan says he never told him about the dream","林遠はその夢について話したことがないという"],"建议暂时调寝":["建議暫時調寢","Temporary transfer recommended","一時的な部屋替えを勧める"],"继续观察":["繼續觀察","Monitor closely","経過観察"],"日补记":["日補記","Addendum","日追記"],"调寝未获批准":["調寢未獲批准","Transfer denied","部屋替えは却下された"],"旧值班记录":["舊值班記錄","Old duty log","古い当直日誌"],"一九九九年九月十四日":["一九九九年九月十四日","14 Sep 1999","一九九九年九月十四日"],"星期二":["星期二","Tuesday","火曜日"],"检查楼道照明":["檢查樓道照明","Corridor lights checked","廊下の照明を確認"],"正常":["正常","normal","異常なし"],"三楼反映楼上有拖拽声":["三樓反映樓上有拖拽聲","Third floor reports dragging sounds overhead","三階から上で何かを引きずる音がすると連絡"],"来电":["來電","called","から電話"],"称寝室多出一人":["稱寢室多出一人","reported one extra person","一人多いとのこと"],"上楼核查":["上樓核查","Checked upstairs","現場を確認"],"未见陌生人":["未見陌生人","No strangers found","見知らぬ者はなし"],"学生情绪异常":["學生情緒異常","Students distressed","学生が動揺"],"开始疏散":["開始疏散","Evacuation started","避難開始"],"返回值班室":["返回值班室","Returned to the office","当直室に戻る"],"有人敲值班室的门":["有人敲值班室的門","A knock at the office door","当直室の扉を叩く音"],"他说他是来接班的":["他說他是來接班的","He said he was here to take over","交代に来たと言った"],"值班员":["值班員","On duty","当直者"],"王建国":["王建國","Wang Jianguo","王建国"],"失踪人员通报":["失蹤人員通報","Missing persons","行方不明者の通報"],"寻人通报":["尋人通報","Missing persons notice","尋ね人"],"各系":["各系","To all departments","各学科"],"各有关单位":["各有關單位","and offices","関係部署各位"],"九月十四日凌晨":["九月十四日凌晨","Early on September 14","九月十四日未明"],"我校四号学生宿舍楼有七人失联":["我校四號學生宿舍樓有七人失聯","seven people disappeared from Block 4","本学の四号寮で七名が消息を絶ちました"],"经核实":["經覈實","We have confirmed","確認の結果"],"以下人员至今未归":["以下人員至今未歸","the following are still missing","以下の方々がまだ戻っていません"],"学生":["學生","Student","学生"],"教职工":["教職工","Staff","職員"],"男":["男","male","男性"],"四十二岁":["四十二歲","42","四十二歳"],"四号楼宿舍管理员":["四號樓宿舍管理員","warden of Block 4","四号寮の寮監"],"如有线索":["如有線索","If you have information","お心当たりの方は"],"请速与校保卫处联系":["請速與校保衛處聯繫","contact campus security at once","至急警備室までご連絡ください"],"校保卫处":["校保衛處","Campus Security","大学警備室"],"封存的实验报告":["封存的實驗報告","Sealed study","封印された実験報告"],"心理学系":["心理學系","Psychology Dept.","心理学科"],"睡眠研究组":["睡眠研究組","Sleep Research","睡眠研究班"],"封":["封","SEA","封"],"存":["存","LED","印"],"集体记忆实验报告":["集體記憶實驗報告","Collective memory study","集団記憶実験報告"],"一九九七年九月十四日":["一九九七年九月十四日","14 Sep 1997","一九九七年九月十四日"],"第六次":["第六次","Session 6","第六回"],"地点":["地點","Location","場所"],"受试者":["受試者","Participants","被験者"],"六人":["六人","six","六名"],"分室访谈":["分室訪談","interviewed separately","個別に面談"],"醒来后":["醒來後","On waking","起床後"],"请各人画出昨夜的座次":["請各人畫出昨夜的座次","each drew last night’s seating plan","昨夜の座席を描かせた"],"六张图上":["六張圖上","All six drawings","六枚とも"],"靠窗的位置都多了一把椅子":["靠窗的位置都多了一把椅子","showed an extra chair by the window","窓際に椅子が一脚多かった"],"六人都说":["六人都說","All six said","六人全員が"],"椅子上那个人替他们点过名":["椅子上那個人替他們點過名","the person in that chair had taken roll","その椅子の人が点呼を取ったと答えた"],"没人记得他的名字":["沒人記得他的名字","No one recalled his name","名前を覚えている者はいない"],"复核原始录像":["復核原始錄像","On reviewing the original tape","元の映像を確認したところ"],"靠窗处仅有一面墙":["靠窗處僅有一面牆","we saw only a wall there","窓際には壁しかなかった"],"即日起中止实验":["即日起中止實驗","Suspend the study immediately","実験は即時中止"],"原件封存":["原件封存","Seal the originals","原本を封印する"],"咨询录音转写稿":["咨詢錄音轉寫稿","Session transcript","相談録音の書き起こし"],"咨询室":["咨詢室","Counseling","相談室"],"附件":["附件","Appendix","添付"],"限阅":["限閱","Restricted","閲覧制限"],"谈话录音转写稿":["談話錄音轉寫稿","Interview transcript","面談録音の書き起こし"],"林远复访":["林遠復訪","Lin Yuan, follow-up","林遠・再来談"],"问":["問","Q.","問"],"你室友画的那张脸":["你室友畫的那張臉","That face your roommate drew","同室の人が描いた顔を"],"后来还看见过吗":["後來還看見過嗎","did you see it again","また見ましたか"],"答":["答","A.","答"],"看见了":["看見了","Yes","はい"],"白天":["白天","In daylight","昼間"],"在床底下":["在床底下","under the bed","ベッドの下で"],"可他往里一看":["可他往里一看","But when he looked","でも彼がのぞくと"],"说那是他小时候最怕的纸人":["說那是他小時候最怕的紙人","he saw the paper figure he feared most as a child","子供の頃に一番怖かった紙人形だと言いました"],"后来呢":["後來呢","What happened next","それから"],"我哭了":["我哭了","I cried","僕は泣きました"],"它也跟着哭":["它也跟著哭","It cried too","それも泣きました"],"我停了":["我停了","I stopped","僕がやめても"],"它还在学":["它還在學","It kept copying me","まだまねしていました"],"被撤回的事故调查报告":["被撤回的事故調查報告","Withdrawn report","撤回された調査報告"],"保字":["保字","Security","警備第"],"撤回":["撤回","Withdrawn","撤回"],"四号楼事故调查报告":["四號樓事故調查報告","Block 4 incident report","四号棟事故調査報告"],"九月十五日":["九月十五日","15 Sep","九月十五日"],"录像复核摘录":["錄像復核摘錄","Footage review","録画確認抜粋"],"王建国返回值班室":["王建國返回值班室","Wang Jianguo returns to the office","王建国が当直室に戻り"],"将钥匙搁在桌上":["將鑰匙擱在桌上","puts the keys on the desk","机に鍵を置く"],"门外有人敲门":["門外有人敲門","Someone knocks","来客が扉を叩く"],"王建国起身开门":["王建國起身開門","Wang gets up to answer","王建国が立って扉を開ける"],"门外人员抬头":["門外人員抬頭","The visitor looks up","来客が顔を上げる"],"两人的面部":["兩人的面部","Their faces","二人の顔も"],"衣着均一致":["衣著均一致","and clothes are identical","服装も同じ"],"左袖口有同一处补丁":["左袖口有同一處補丁","Both left cuffs bear the same patch","左袖の同じ場所に継ぎ当てがある"],"一人走出楼门":["一人走出樓門","One leaves the building","一人は寮を出て"],"一人拿起钥匙":["一人拿起鑰匙","the other takes the keys","一人は鍵を手に"],"沿楼梯上行":["沿樓梯上行","and climbs the stairs","階段を上る"],"原结论撤回":["原結論撤回","Original finding withdrawn","当初の結論を撤回"],"两人身份待核":["兩人身份待核","Identities unconfirmed","両者の身元は未確認"],"手记":["筆記","Log","手帳"],"照片里站了七个人":["照片里站了七個人","Seven people in the photo","写真には七人いる"],"第七套被褥是给谁的":["第七套被褥是給誰的","Who needed a seventh set of bedding","七組目の寝具は誰のため"],"这几行是谁写的":["這幾行是誰寫的","Who wrote these lines","この数行を書いたのは誰だ"],"他们做过同一个梦":["他們做過同一個夢","Did they share a dream","同じ夢を見たのか"],"我的名字也在上面":["我的名字也在上面","My name is here too","私の名前もある"],"两年前":["兩年前","Two years ago","二年前も"],"还是这间寝室":["還是這間寢室","the very same room","この部屋だった"],"每个人看见的都不一样":["每個人看見的都不一樣","Everyone saw something different","見えたものは人によって違う"],"谁拿走了钥匙":["誰拿走了鑰匙","Who took the keys","鍵を持ち去ったのは誰だ"],"巡查记录":["巡查記錄","Patrol log","巡回記録"],"夜巡手记":["夜巡筆記","Night log","巡回手帳"],"待查":["待查","Missing","未確認"],"普通物证":["普通物證","Clues","通常の証拠"],"关键物证":["關鍵物證","Key evidence","重要証拠"],"尚未找到物证":["尚未找到物證","No evidence yet","証拠はまだない"],"发现关键物证":["發現關鍵物證","Key evidence found","重要証拠を発見"],"翻回正面":["翻回正面","Front","表に戻す"],"翻看背面":["翻看背面","Turn over","裏返す"],"查看手记":["查看筆記","View log","手帳を見る"],"备用相纸":["備用相紙","Spare film","予備フィルム"],"备用钥匙":["備用鑰匙","Spare key","予備鍵"],"铁门栓":["鐵門栓","Iron bolt","鉄のかんぬき"],"强光手电":["強光手電筒","Flashlight","強力ライト"],"点":["點","Tap ","タップ"],"拍照":["拍照","Photo","撮影"],"再选白圈":["再選白圈","then select a circle","白い丸を選ぶ"],"关门后可返回上一间未查完的宿舍":["關門後可返回上一間未查完的宿舍","Close the door to revisit the last unfinished room","扉を閉めると一つ前の未捜索の部屋に戻れます"],"门栓已装好":["門栓已裝好","Bolt fitted","かんぬき装着済み"],"手电已接通":["手電已接通","Light ready","ライト準備完了"],"无相纸":["無相紙","No film","残りなし"],"取消":["取消","Cancel","取消"],"选择要拍摄的白圈":["選擇要拍攝的白圈","Choose a circle to photograph","撮影する白い丸を選ぶ"],"点击白圈搜查":["點擊白圈搜查","Tap a circle to search","白い丸を調べる"],"异常":["異常","Anomaly","異常"],"无人":["無人","Empty","無人"],"相纸剩":["相紙剩","Film left","残り"],"门栓挡住了撞击":["門栓擋住了撞擊","The bolt held","かんぬきが衝撃を受け止めて"],"已经断了":["已經斷了","It snapped","折れた"],"床头小柜":["床頭小櫃","Nightstand","枕元の棚"],"四楼":["四樓","4F","四階"],"开门检查":["開門檢查","Open to check","扉を開けて確認"],"至少救出":["至少救出","Rescue at least","最低救出人数"],"遇到异常立即关门":["遇到異常立即關門","Close the door at any sign of danger","異変があればすぐ閉める"],"已收好":["已收好"," collected","を入手"],"正在加载宿舍":["正在載入宿舍","Loading room","部屋を読み込み中"],"网络不稳":["網路不穩","Unstable connection","通信が不安定です"],"点击开门重试":["點選開門重試","Tap Open to retry","もう一度開けてください"],"门后有动静":["門後有動靜","Movement behind the door","扉の向こうに気配がする"],"加载中断":["載入中斷","Loading failed","読み込み失敗"],"请重试":["請重試","Try again","再試行"],"剩":["剩","Left","残り"],"处":["處","","か所"],"拉开柜门":["拉開櫃門","Opening locker","ロッカーを開ける"],"俯身查看床底":["俯身查看床底","Looking under the bed","ベッドの下をのぞく"],"掀开棉被":["掀開棉被","Lifting the quilt","布団をめくる"],"正在加载画面":["正在載入畫面","Loading scene","読み込み中"],"请再点一次白圈":["請再點一次白圈","Tap the circle again","もう一度丸をタップ"],"摸到了一样东西":["摸到了一樣東西","I felt something","何かに触れた"],"有张旧纸":["有張舊紙","An old piece of paper","古い紙がある"],"有动静":["有動靜","Something moved","何か動いた"],"床底没人":["床底沒人","No one under the bed","ベッドの下にはいない"],"柜子里没人":["櫃子里沒人","Locker empty","ロッカーは空だ"],"被子里没人":["被子里沒人","No one under the quilt","布団の中にはいない"],"窗帘动了一下":["窗簾動了一下","The curtain moved","カーテンが揺れた"],"是风":["是風","just the wind","風だ"],"窗框轻响了两声":["窗框輕響了兩聲","Two taps at the window","窓枠が二度鳴った"],"风吹动了蚊帐":["風吹動了蚊帳","The net stirs in the breeze","風で蚊帳が揺れた"],"风掠过窗台":["風掠過窗台","Wind brushes the sill","窓辺を風が通る"],"阳台门响了一下":["陽台門響了一下","The balcony door rattles","ベランダの扉が鳴った"],"窗玻璃轻轻震动":["窗玻璃輕輕震動","The glass trembles","窓ガラスが震えた"],"这里没人":["這裡沒人","No one here","誰もいない"],"收进了手记":["收進了手記","Added to log","手帳に記録した"],"还剩":["還剩","Left","残り"],"同学已获救":["同學已獲救","Student safe","救出済み"],"已经查完":["已經查完","Search complete","捜索完了"],"是空房":["是空房","Room empty","空き部屋だ"],"有人走出来了":["有人走出來了","Someone’s coming out","誰かが出てくる"],"门推不动了":["門推不動了","The door won’t move","扉が動かない"],"门松开了":["門松開了","The door is free","扉が動いた"],"已出门":["已出門","is out","が出た"],"扶我一下":["扶我一下","Help me up","起こして"],"我":["我","I","もう"],"走不动了":["走不動了","can’t walk","歩けない"],"搀扶":["攙扶","Help up","起こす"],"别丢下我":["別丟下我","Don’t leave me","置いていかないで"],"我害怕":["我害怕","I’m scared","怖い"],"我跟你走":["我跟你走","I’ll follow you","ついていきます"],"脚步声停了":["腳步聲停了","The footsteps stopped","足音が止まった"],"可继续搜查":["可繼續搜查","Keep searching","捜索を続ける"],"可以去下一间了":["可以去下一間了","Next room available","次へ進める"],"手电亮了":["手電亮了","Light on","ライト点灯"],"快关门":["快關門","Close now","早く閉めて"],"立刻关门":["立刻關門","Close the door now","すぐ扉を閉めて"],"门已关上":["門已關上","Door closed","扉を閉めた"],"可以重新检查":["可以重新檢查","Check again","再確認できます"],"惊险关门":["驚險關門","Close calls","危機一髪"],"次":["次","","回"],"走廊里的东西撞开了":["走廊里的東西撞開了","Something broke through door ","廊下の何かが"],"的门":["的門","","号室の扉を破った"],"室的":["室的"," — ","号室の"],"闯了出来":["闖了出來"," burst through","が飛び出した"],"值班簿上的名字都打上了勾":["值班簿上的名字都打上了勾","All names are checked","全員の名前に印がついた"],"天亮时":["天亮時","At dawn","夜明けに"],"学生们把一封联名感谢信塞进了值班室":["學生們把一封聯名感謝信塞進了值班室","the students slid a thank-you letter under the office door","学生たちが当直室に連名の礼状を届けた"],"今晚你做得很好":["今晚你做得很好","Well done","お疲れさま"],"你把他们平安带到了楼下":["你把他們平安帶到了樓下","You brought them downstairs safely","無事に下まで送り届けた"],"值班簿上还有":["值班簿上還有","The log still has","当直簿にはまだ"],"个名字没能划去":["個名字沒能划去"," unchecked names","人の名前が残っている"],"带回的学生不足一半":["帶回的學生不足一半","You rescued fewer than half","半数も救出できなかった"],"楼上又响起了敲门声":["樓上又響起了敲門聲","Knocking starts again upstairs","上の階でまたノックが聞こえる"],"理智耗尽":["理智耗盡","Sanity depleted","正気を失った"],"你带出了":["你帶出了","You brought out","救出したのは"],"名学生":["名學生"," students","人"],"却没能走出四号楼":["卻沒能走出四號樓","but never escaped Block 4","自分は四号棟を出られなかった"],"六个人都出去了":["六個人都出去了","All six got out","六人全員が出た"],"值班簿上":["值班簿上","In the log","当直簿には"],"只有你的名字没有划掉":["只有你的名字沒有划掉","only your name remains","あなただけ名前が残った"],"毫厘之间":["毫釐之間","By a Hair","紙一重"],"回看手记":["查看筆記","Review log","手帳を見る"],"仅剩":["僅剩","Just","残り"],"毫秒":["毫秒","ms","ミリ秒"],"本局第":["本局第","Perfect #","今回の記録"],"连接中断":["連接中斷","Connection lost","通信が切れました"],"值班室":["值班室","Duty office","当直室"],"我是":["我是","I’m from room ","こちら"],"的":["的","","号室です"],"我们寝室明明只有六个人":["我們寢室明明只有六個人","There are only six of us in this room","この部屋は六人しかいないのに"],"可刚才点名":["可剛才點名","But at roll call","さっき点呼を取ったら"],"有七个人答应了":["有七個人答應了","seven voices answered","七人が返事をしたんです"],"多出来的人":["多出來的人","One Too Many","余分な一人"],"四号宿舍楼":["四號宿舍樓","Block 4","四号寮"],"带学生下楼":["帶學生下樓","Bring the students downstairs","学生を下まで連れていく"],"衣柜":["衣櫃","Wardrobe","衣装棚"],"左下铺棉被":["左下鋪棉被","Lower left quilt","左下段の布団"],"右下铺棉被":["右下鋪棉被","Lower right quilt","右下段の布団"],"左侧床":["左側床","Under left bed","左ベッド下"],"右上铺棉被":["右上鋪棉被","Upper right quilt","右上段の布団"],"木柜":["木櫃","Wooden locker","木製ロッカー"],"左上铺棉被":["左上鋪棉被","Upper left quilt","左上段の布団"],"右侧床":["右側床","Under right bed","右ベッド下"],"后排上铺棉被":["後排上鋪棉被","Rear upper quilt","奥の上段の布団"],"后排下铺棉被":["後排下鋪棉被","Rear lower quilt","奥の下段の布団"],"铁柜":["鐵櫃","Metal locker","金属ロッカー"],"千禧年 · 大学宿舍怪谈":["千禧年 · 大學宿舍怪談","Campus Legends · 2000","2000年・学生寮怪談"],"你是今晚的值班宿管。逐间检查宿舍，把学生安全带下楼。":["你是今晚的值班宿管。逐間檢查宿舍，把學生安全帶下樓。","You’re on duty tonight. Search each room and get the students downstairs safely.","今夜の寮監はあなたです。各部屋を調べ、学生を無事に下の階へ連れて行きましょう。"],"开门后，点白圈搜查。有人蹲下时，按提示安抚，等他走出房门。":["開門後，點白圈搜查。有人蹲下時，按提示安撫，等他走出房門。","Open a door and tap the white circles. If a student crouches, calm them when prompted and wait for them to leave.","扉を開け、白い丸をタップして調べます。うずくまった学生は指示に従ってなだめ、部屋を出るまで待ちます。"],"每间门锁只能关三次，留意剩余耐久。敲门后别久留。":["每間門鎖只能關三次，留意剩餘耐久。敲門後別久留。","Each lock lasts three closes. Watch the lock gauge and don’t linger after knocking.","各部屋の扉を閉められるのは三回まで。鍵の耐久度に注意し、ノックの後は長居しないこと。"],"遇险及时关门。过早关门会消耗理智，理智耗尽则迷失。":["遇險及時關門。過早關門會消耗理智，理智耗盡則迷失。","Close the door when danger strikes. Closing too early costs sanity. At zero, you’re lost.","危険を感じたら扉を閉めます。早すぎると正気を失い、ゼロになると帰れません。"],"你是今晚的值班宿管。带学生下楼。":["你是今晚的值班宿管。帶學生下樓。","You’re on duty tonight. Get the students downstairs.","今夜の当直はあなたです。学生を下の階へ。"],"「老师，我是401的。」":["「老師，我是401的。」","“Sir? I’m calling from Room 401.”","「先生、401号室です。」"],"「我们寝室明明只有六个人……」":["「我們寢室明明只有六個人……」","“There are only six of us in this room…”","「この部屋は六人しかいないのに……」"],"「可刚才点名，有七个人答应了。」":["「可剛才點名，有七個人答應了。」","“But seven voices answered roll call.”","「さっきの点呼で、七人が返事をしたんです。」"],"四号楼　／　异常个体观察记录":["四號樓　／　異常個體觀察記錄","Block 4 / Anomaly log","四号棟　／　異常個体観察記録"],"编号　07　　观察对象　楼内留存个体":["編號　07　　觀察對象　樓內留存個體","No. 07 · Subject remaining inside","番号 07　観察対象　棟内に残った個体"],"1999 年 9 月 14 日，门外人员经核实为王建国本人。楼内个体取走钥匙，沿原路线逐间清点人数。":["1999 年 9 月 14 日，門外人員經覈實為王建國本人。樓內個體取走鑰匙，沿原路線逐間清點人數。","14 Sep 1999. The man outside was confirmed to be Wang Jianguo. The one inside took the keys and retraced the patrol route, counting heads in every room.","1999年9月14日、扉の外の人物が王建国本人と確認された。棟内の個体は鍵を取り、同じ順路で各室の人数を数えた。"],"每夜 02:17 重复巡查。无人指派，仍主动搜救六名学生。未见伤人行为。":["每夜 02:17 重復巡查。無人指派，仍主動搜救六名學生。未見傷人行為。","Every night at 02:17 it repeats the patrol. Without orders, it still tries to rescue the six students. No aggression observed.","毎晩02:17に巡回を繰り返す。指示もないのに六人の学生を救おうとする。危害を加えた形跡なし。"],"它似乎真的认为，自己有责任把他们带出去。":["它似乎真的認為，自己有責任把他們帶出去。","It really seems to believe it’s responsible for getting them out.","六人を連れ出すのが自分の務めだと、本気で信じているようだ。"],"四号楼　/　夜间值班记录":["四號樓　/　夜間值班記錄","Block 4 / Night duty log","四号棟　/　夜間当直記録"],"开 门":["開 門","Open","開ける"],"封　存":["封　存","Sealed","封印"],"老师，我是401的。":["老師，我是401的。","Sir, I’m calling from Room 401.","先生、401号室です。"],"我……走不动了。":["我……走不動了。","I… can’t walk.","もう……歩けない。"],"照片里站了七个人。":["照片里站了七個人。","There are seven people in this photo.","写真には七人写っている。"],"最后几行，笔迹变了。":["最後幾行，筆跡變了。","The handwriting changes at the end.","最後の数行は筆跡が違う。"],"楼下的钟也停在 02:17。":["樓下的鐘也停在 02:17。","This clock stopped at 02:17 too.","ここの時計も02:17で止まっている。"],"三楼　·　它在学习":["三樓　·　它在學習","3F · It’s Learning","三階　·　学んでいる"],"二楼　·　去年的夜巡":["二樓　·　去年的夜巡","2F · Last Year’s Patrol","二階　·　去年の巡回"],"四楼　 /　 多出来的人":["四樓　 /　 多出來的人","4F / One Too Many","四階　／　余分な一人"],"点「拍照」，再选白圈":["點「拍照」，再選白圈","Tap Photo, then a white circle.","「撮影」を押し、白い丸を選ぶ"],"翻看背面　↻":["翻看背面　↻","Turn over ↻","裏返す ↻"],"第七套被褥是给谁的？":["第七套被褥是給誰的？","Who was the seventh set of bedding for?","七組目の寝具は誰のため？"],"六个人都出去了。值班簿上，只有你的名字没有划掉。":["六個人都出去了。值班簿上，只有你的名字沒有划掉。","All six got out. Yours is the only name left in the log.","六人全員が外に出た。当直簿に残されたのは、あなただけだ。"],"门栓挡住了撞击，已经断了":["門栓擋住了撞擊，已經斷了","The bolt held, then snapped.","かんぬきが衝撃を受け止めて折れた"],"已封门　·　请继续夜巡":["已封門　·　請繼續夜巡","Sealed · Continue patrol","封鎖済み　·　巡回を続ける"],"「老师，我们寝室好像多了一个人。」":["「老師，我們寢室好像多了一個人。」","“Sir, there’s one too many in our room.”","「先生、部屋に一人多いみたいです。」"],"你往楼下跑了很久。":["你往樓下跑了很久。","You keep running down the stairs.","ずっと階段を駆け下りた。"],"拐过楼梯，又是 401 室。":["拐過樓梯，又是 401 室。","Around the bend, there’s Room 401 again.","踊り場を曲がると、また401号室。"],"清晨，钥匙回到值班室。":["清晨，鑰匙回到值班室。","By morning the keys are back in the office.","朝、鍵は当直室に戻った。"],"每个名字后面，都打了勾。":["每個名字後面，都打了勾。","Every name has been checked off.","全員の名前に印がついている。"],"玻璃门内的你，拿起了他的钥匙。":["玻璃門內的你，拿起了他的鑰匙。","Inside, you pick up his keys.","扉の内側で、あなたは彼の鍵を拾った。"],"值班簿上的名字都打上了勾。天亮时，学生们把一封联名感谢信塞进了值班室。今晚你做得很好。":["值班簿上的名字都打上了勾。天亮時，學生們把一封聯名感謝信塞進了值班室。今晚你做得很好。","Every name is checked off. At dawn, a thank-you letter signed by all the students slips under the office door. Well done.","全員の名前に印がついた。夜明けに、学生たちから連名のお礼の手紙が届いた。お疲れさま。"],"已经查完，是空房。":["已經查完，是空房。","Room clear. Nobody here.","捜索完了。空き部屋だ。"],"班":["班","shift","班"],"第一":["第一","First","第一"],"9 月 8 日，401 室申请增领一套床上用品。实住人数与核定人数相符，未予批准。":["9 月 8 日，401 室申請增領一套床上用品。實住人數與核定人數相符，未予批准。","Sept 8. Room 401 requested an extra set of bedding. Denied. The headcount matches the register.","9月8日、401号室から寝具一組の追加申請。入居者数が定員と一致するため却下。"],"六人都说，椅子上那个人替他们点过名。没人记得他的名字。":["六人都說，椅子上那個人替他們點過名。沒人記得他的名字。","All six said the person in the chair had taken roll. No one remembers his name.","六人とも、椅子に座っていた男が点呼を取ったと言う。彼の名前を覚えている者はいない。"]}
  const sel=$('lang55'),original=new WeakMap(),codes=['zh-CN','zh-TW','en','ja']
  let locale=0
+ Object.assign(translations,{'铁门栓 · 自动挡下一次撞击':['鐵門栓 · 自動擋下一次撞擊','Door bolt · Blocks one attack automatically','かんぬき · 一度だけ自動で防ぐ'],'强光手电 · 自动定住伪人一秒':['強光手電 · 自動定住偽人一秒','Torch · Freezes a mimic for 1 second automatically','懐中電灯 · 偽物を自動で1秒止める'],'备用钥匙':['備用鑰匙','Spare key','予備の鍵'],'备用相纸':['備用相紙','Film','フィルム'],'铁门栓':['鐵門栓','Door bolt','かんぬき'],'强光手电':['強光手電','Torch','懐中電灯'],'自动':['自動','Auto','自動']})
  const terms=new RegExp(Object.keys(translations).filter(x=>/^[一-鿿]+$/.test(x)).sort((a,b)=>b.length-a.length).join('|'),'g')
  const han=/[一-鿿]+/g
  function translate(s){
@@ -3414,6 +3682,7 @@ function installLanguages55(){
  }
  const attrs=['aria-label','aria-description','title','alt']
  function apply(n){
+  if(n===card62||n.parentElement?.closest?.('#supply62'))return
   if(n.nodeType===3){
    let s=n.data
    if(!original.has(n)&&!/[一-鿿]/.test(s))return
